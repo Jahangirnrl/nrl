@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DPSmaster · WZ5005 Compact</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; user-select: none; }
+    body { background: #1b2a3a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .dps-window {
+      width: 920px;
+      background: linear-gradient(145deg, #313e4e, #1e2a36);
+      border-radius: 18px;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, .8), inset 0 0 8px rgba(255, 255, 255, .08);
+      padding: 12px 16px 14px;
+      border: 1px solid #5b6f82;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .logo-area {
+      display: flex; align-items: center; gap: 8px; background: #1e2833; padding: 5px 12px 5px 7px;
+      border-radius: 40px; border: 1px solid #5a6e80; box-shadow: inset 0 1px 4px #0b0f14;
+    }
+    .logo-dot {
+      width: 24px; height: 24px; background: #dc3545; border-radius: 7px; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 14px; color: #fff; box-shadow: 0 0 6px #dc3545;
+    }
+    .logo-text { font-weight: 700; font-size: 14px; color: #eef3fc; text-shadow: 0 1px 2px #000; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .lock-btn {
+      background: #2b3d4f; border: 1px solid #68819b; color: #dbe9fa; font-weight: 700; font-size: 12px;
+      padding: 5px 12px; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 0 #0f171f; transition: .08s;
+    }
+    .lock-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .lock-btn.on { background: #d97706; border-color: #fbbf24; color: #000; box-shadow: 0 0 10px #f59e0b; }
+    .win-controls { display: flex; gap: 12px; color: #8f9eb0; font-size: 15px; font-weight: 600; }
+
+    .main-panel { display: grid; grid-template-columns: 300px 1fr; gap: 12px; margin-bottom: 6px; }
+    .left-col { display: flex; flex-direction: column; gap: 10px; }
+    .scope-panel {
+      background: #0a0e12; border-radius: 10px; border: 1px solid #3f4d5c; padding: 8px 8px 10px;
+      box-shadow: inset 0 0 0 1px #1f262e, 0 6px 10px rgba(0, 0, 0, .6);
+    }
+    .scope-header {
+      display: flex; justify-content: space-between; color: #8e9fb1; font-size: 9px; font-weight: 600;
+      letter-spacing: .5px; margin-bottom: 4px; padding: 0 4px;
+    }
+    .scope-canvas { width: 100%; height: 120px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+    .scope-footer {
+      display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px;
+      font-family: Consolas, monospace; color: #adc0d4; padding: 0 4px;
+    }
+    .scope-footer span { color: #e1ecf7; background: #1a232e; padding: 1px 5px; border-radius: 8px; }
+
+    .conn-panel {
+      background: linear-gradient(145deg, #28333f, #1b232c); border-radius: 9px; border: 1px solid #506273;
+      padding: 10px 12px; box-shadow: inset 0 0 6px #0b1117;
+    }
+    .conn-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .conn-label { width: 64px; font-size: 11px; font-weight: 600; color: #cbd7e4; text-shadow: 0 1px 1px #000; }
+    select, input[type=number], input[type=text] {
+      background: #11181f; border: 1px solid #4c5f70; color: #eaf0f8;
+      font-family: Consolas, monospace; font-size: 12px; padding: 4px 6px; border-radius: 5px; box-shadow: inset 0 1px 6px #000;
+    }
+    .connect-btn {
+      background: #43627c; border: 1px solid #7f9bb3; color: #fff; font-weight: 700; font-size: 12px;
+      padding: 5px 12px; border-radius: 7px; cursor: pointer; box-shadow: 0 3px 0 #1d2a35, 0 3px 8px #000; transition: .08s linear;
+    }
+    .connect-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d2a35, 0 3px 8px #000; }
+    .connect-btn.red { background: #a33; border-color: #e88; }
+    .connect-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .right-col { display: flex; flex-direction: column; gap: 8px; }
+
+    /* --- mode bar (extended with watt / bar) --- */
+    .mode-bar {
+      display: flex; gap: 8px; align-items: center; background: #0c131a; border: 1px solid #3b5166;
+      border-radius: 10px; padding: 6px 12px; box-shadow: inset 0 0 10px #000; flex-wrap: wrap;
+    }
+    .mode-pill {
+      display: flex; align-items: center; gap: 6px; padding: 5px 16px; border-radius: 20px;
+      font-size: 14px; font-weight: 800; letter-spacing: 1px; transition: .15s; border: 1px solid transparent;
+    }
+    .mode-pill.cv { background: #0f2a1e; color: #4ade80; border-color: #2e7d4f; }
+    .mode-pill.cv.on { background: #16a34a; color: #fff; box-shadow: 0 0 14px #16a34a; }
+    .mode-pill.cc { background: #2a1a0c; color: #f9a826; border-color: #8a5a10; }
+    .mode-pill.cc.on { background: #f59e0b; color: #000; box-shadow: 0 0 14px #f59e0b; }
+    .mode-pill .led { width: 10px; height: 10px; border-radius: 50%; background: #2a3e4f; box-shadow: inset 0 0 5px #000; }
+    .mode-pill.on .led { background: #fff; box-shadow: 0 0 8px #fff; }
+    .mode-spacer { flex: 1; }
+    .mode-btn {
+      background: #2b3d4f; border: 1px solid #68819b; color: #dbe9fa; font-weight: 700; font-size: 11px;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 0 #0f171f;
+    }
+    .mode-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .mode-btn.on { background: #3a7bd5; border-color: #9cf; }
+    .mode-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .flag-inline { font-family: Consolas, monospace; font-size: 9px; color: #5a7a94; margin-left: 6px; letter-spacing: 0; }
+
+    /* --- NEW: Watt / V / A mini bar cluster --- */
+    .meter-strip {
+      display: flex; align-items: center; gap: 12px; background: #0e161e; border-radius: 8px;
+      padding: 4px 10px; border: 1px solid #2c4052; box-shadow: inset 0 0 8px #000;
+      flex: 2 1 200px; min-width: 200px;
+    }
+    .meter-item {
+      display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0;
+    }
+    .meter-label {
+      font-size: 8px; font-weight: 700; color: #7f99b3; letter-spacing: .5px; display: flex; justify-content: space-between;
+    }
+    .meter-label span:last-child { color: #cbd7e4; font-family: monospace; }
+    .meter-bar-bg {
+      width: 100%; height: 6px; background: #1e2a36; border-radius: 4px; overflow: hidden;
+      box-shadow: inset 0 1px 3px #000;
+    }
+    .meter-bar-fill {
+      height: 100%; width: 0%; background: #4ade80; border-radius: 4px; transition: width 0.15s;
+    }
+    .meter-bar-fill.volt { background: #ffd966; }
+    .meter-bar-fill.amp { background: #3fcb6b; }
+    .meter-bar-fill.watt { background: #60a5fa; }
+
+    /* output & setpoint blocks */
+    .output-block {
+      display: flex; gap: 12px; background: linear-gradient(145deg, #212f3d, #1a232e); border-radius: 12px;
+      border: 1px solid #526c84; padding: 10px 14px; box-shadow: inset 0 0 10px #0b1117; align-items: center;
+    }
+    .out-meter { background: #000; border-radius: 8px; border: 2px solid #3e5d78; padding: 6px 12px; flex: 1; }
+    .out-val {
+      font-family: 'Courier New', monospace; font-size: 48px; font-weight: 800; letter-spacing: 6px; color: #d9ecff;
+      text-shadow: 0 0 12px #6d9fd8; text-align: right; line-height: 1.1; white-space: nowrap;
+    }
+    .out-unit { font-size: 22px; color: #99b8d6; margin-left: 4px; }
+    .out-lbl { font-size: 10px; color: #7f99b3; font-weight: 600; padding-left: 4px; margin-top: 2px; }
+
+    .setpoint-card { background: #1c2530; border: 1px solid #435a6e; border-radius: 9px; padding: 7px 10px; }
+    .gin {
+      display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 5px 8px; align-items: center;
+      font-size: 11px; font-weight: 600; color: #b3c9df;
+    }
+    .gin input { width: 100%; text-align: right; }
+    .gin input:disabled { opacity: .4; }
+
+    .preset-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .preset-btn {
+      background: #2b3d4f; border: 1px solid #68819b; border-radius: 5px; padding: 5px 0; flex: 1 0 42px;
+      text-align: center; font-size: 10px; font-weight: 700; color: #dbe9fa; box-shadow: 0 2px 0 #0f171f; cursor: pointer; transition: .06s;
+    }
+    .preset-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .preset-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    .start-btn {
+      background: #426280; border: 2px solid #aac2db; color: #fff; font-weight: 800; font-size: 18px;
+      padding: 10px 0; border-radius: 8px; width: 100%; letter-spacing: 2px; text-shadow: 0 2px 4px #000;
+      box-shadow: 0 5px 0 #17222d, 0 5px 12px #000; cursor: pointer; transition: .07s;
+    }
+    .start-btn:active { transform: translateY(5px); box-shadow: 0 0 0 #17222d, 0 5px 12px #000; }
+    .start-btn.on { background: #2e7d4f; border-color: #9fe; }
+    .start-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    .energy-row {
+      display: flex; gap: 14px; padding: 5px 14px; background: #111a22; border-radius: 8px;
+      border: 1px solid #2f4355; font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700;
+      color: #b8d8ff; justify-content: space-between; align-items: center;
+    }
+    .energy-row span { color: #fff; background: #1b2b3a; padding: 1px 8px; border-radius: 5px; letter-spacing: 1px; }
+
+    .dbg {
+      background: #0a0e12; color: #7a8a9a; font-family: Consolas, monospace; font-size: 10px;
+      padding: 4px 10px; border-radius: 5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .footer-actions { display: flex; gap: 6px; margin-top: 4px; }
+    .footer-actions button {
+      flex: 1; background: #2b3d4f; border: 1px solid #68819b; color: #dbe9fa;
+      font-weight: 700; font-size: 11px; padding: 6px; border-radius: 5px; cursor: pointer; box-shadow: 0 2px 0 #0f171f;
+    }
+    .footer-actions button:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .footer-actions button.rec { background: #8a2d3d; border-color: #e88; }
+    .footer-actions button:disabled { opacity: .35; cursor: not-allowed; }
+
+    .locked .main-panel,
+    .locked .start-btn,
+    .locked .setpoint-card,
+    .locked .preset-row,
+    .locked .conn-panel,
+    .locked .footer-actions button,
+    .locked .mode-btn,
+    .locked .meter-strip { pointer-events: none; opacity: .5; filter: grayscale(.5); }
+
+    .lock-banner {
+      display: none; background: #7f1d1d; color: #fecaca; text-align: center; font-size: 11px;
+      font-weight: 700; padding: 3px; border-radius: 5px; margin-bottom: 6px; letter-spacing: 1px;
+    }
+    .locked .lock-banner { display: block; }
+
+    /* remote status pill */
+    .remote-pill {
+      font-family: Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: .5px;
+      padding: 3px 8px; border-radius: 10px; border: 1px solid #33495c; color: #7f99b3;
+      background: #0e1822; transition: .2s;
+    }
+    .remote-pill.active {
+      color: #000; background: #fbbf24; border-color: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+    }
+  </style>
+</head>
+<body>
+<div class="dps-window" id="dpsWindow">
+  <div class="top-bar">
+    <div class="logo-area"><div class="logo-dot">D</div><div class="logo-text">DPSmaster</div></div>
+    <div class="top-right">
+      <button class="lock-btn" id="lockBtn" onclick="toggleLock()">🔒 Lock</button>
+      <div class="win-controls"><span>—</span><span>□</span><span>✕</span></div>
+    </div>
+  </div>
+
+  <div class="lock-banner" id="lockBanner">INTERFACE LOCKED — click 🔓 Unlock to edit</div>
+
+  <div class="main-panel">
+    <!-- LEFT -->
+    <div class="left-col">
+      <div class="scope-panel">
+        <div class="scope-header">
+          <span>OSCILLOSCOPE</span><span style="color:#ffd966">● V</span><span style="color:#3fcb6b">● A</span>
+        </div>
+        <canvas id="scopeCanvas" width="280" height="120" class="scope-canvas"></canvas>
+        <div class="scope-footer"><span>1V/div · 0V</span><span>0.02A/div · 0A</span></div>
+      </div>
+
+      <div class="conn-panel">
+        <div class="conn-row"><div class="conn-label">Connection</div></div>
+        <div class="conn-row">
+          <select id="portSelect" style="flex:1">
+            <option>COM6</option><option>COM3</option><option>COM1</option>
+          </select>
+          <select id="baudSelect">
+            <option value="9600">9600</option><option value="115200">115200</option>
+          </select>
+          <button class="connect-btn" id="connectBtn">Connect</button>
+        </div>
+        <div class="conn-row">
+          <span style="font-size:11px;color:#adc5df">Addr</span>
+          <input id="addrInput" type="number" value="1" min="1" max="255" style="width:60px">
+          <button class="connect-btn" id="disconnectBtn" style="background:#4a5d71">Disconnect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-col">
+      <!-- MODE BAR WITH INTEGRATED WATT / V / A METERS -->
+      <div class="mode-bar">
+        <div class="mode-pill cv" id="cvPill"><span class="led"></span>CV</div>
+        <div class="mode-pill cc" id="ccPill"><span class="led"></span>CC</div>
+        <div class="mode-btn" id="forceCvBtn" onclick="forceMode('cv')">Force CV</div>
+        <div class="mode-btn" id="forceCcBtn" onclick="forceMode('cc')">Force CC</div>
+        <div class="mode-btn on" id="autoBtn" onclick="forceMode('auto')">Auto</div>
+        <div class="flag-inline" id="flagDebug">b14=00 b17=00 · —</div>
+
+        <!-- NEW: Watt / V / A bar cluster (no scrollbars) -->
+        <div class="meter-strip">
+          <div class="meter-item">
+            <div class="meter-label"><span>V</span><span id="meterVoltVal">0.00</span></div>
+            <div class="meter-bar-bg"><div class="meter-bar-fill volt" id="meterVoltBar" style="width:0%"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>A</span><span id="meterAmpVal">0.000</span></div>
+            <div class="meter-bar-bg"><div class="meter-bar-fill amp" id="meterAmpBar" style="width:0%"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>W</span><span id="meterWattVal">0.00</span></div>
+            <div class="meter-bar-bg"><div class="meter-bar-fill watt" id="meterWattBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="output-block">
+        <div class="out-meter">
+          <div class="out-val" id="outVolt">00.00<span class="out-unit">V</span></div>
+          <div class="out-lbl" id="vinLabel">Vin: 0.00 V</div>
+        </div>
+        <div class="out-meter">
+          <div class="out-val" id="outAmp">0.000<span class="out-unit">A</span></div>
+          <div class="out-lbl">OUTPUT CURRENT</div>
+        </div>
+      </div>
+
+      <div class="setpoint-card">
+        <div class="gin">
+          <span>V-SET</span><input id="vs" type="number" step="0.01" value="5.00">
+          <span>I-SET</span><input id="is" type="number" step="0.001" value="2.000">
+          <span>OVP</span><input id="ov" type="number" step="0.01" value="30.00">
+          <span>OCP</span><input id="oc" type="number" step="0.001" value="5.200">
+        </div>
+        <button class="connect-btn" id="applyBtn" style="width:100%;margin-top:6px;background:#3a7bd5" onclick="applySet()">APPLY SETTINGS</button>
+      </div>
+
+      <div class="preset-row">
+        <div class="preset-btn" onclick="setPre(3.3,1)">3.3V/1A</div>
+        <div class="preset-btn" onclick="setPre(5,2)">5V/2A</div>
+        <div class="preset-btn" onclick="setPre(9,2)">9V/2A</div>
+        <div class="preset-btn" onclick="setPre(12,3)">12V/3A</div>
+        <div class="preset-btn" onclick="setPre(19,3)">19V/3A</div>
+        <div class="preset-btn" onclick="setPre(24,2)">24V/2A</div>
+      </div>
+
+      <div class="energy-row">
+        <div id="timeDisplay">00:00:00</div>
+        <div><span id="ahDisplay">0.000</span> Ah</div>
+        <div><span id="whDisplay">0.00</span> Wh</div>
+        <div><span id="wDisplay">0.00</span> W</div>
+      </div>
+
+      <button class="start-btn" id="startBtn">START</button>
+
+      <div class="footer-actions">
+        <button onclick="resetAhWh()">Reset Ah/Wh</button>
+        <button id="csvBtn" class="rec" onclick="toggleLog()">Start CSV</button>
+        <button id="remoteBtn" class="rec" onclick="toggleRemote()" style="background:#2a5d4a;border-color:#5fe8b0;">Take Remote</button>
+      </div>
+
+      <div class="dbg" id="dbg">RX: Waiting for connection...</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =========================================================================
+     GLOBAL STATE
+     ========================================================================= */
+  let port, writer, reader, run = 0, tmr, on = 0, ah = 0, wh = 0, sec = 0, t0 = Date.now(), log = 0, rows = [];
+  let vH = Array(100).fill(0), iH = Array(100).fill(0);
+  let modeOverride = 'auto';
+  let interfaceLocked = false;
+  let remoteHeld = false;              // true = PC has control, device buttons locked
+  const $ = id => document.getElementById(id);
+
+  let latestVo = 0, latestIo = 0, latestWo = 0;
+
+  /* =========================================================================
+     PACKET HELPERS
+     ========================================================================= */
+  function mkPkt(cmd, pl) {
+    const a = parseInt($('addrInput').value || '1') & 255, p = new Uint8Array(20);
+    p.set(Array.of(0xAA, a, cmd & 255), 0);
+    if (pl) p.set(pl.slice(0, 16), 3);
+    let s = 0;
+    for (let i = 0; i < 19; i++) s += p.at(i);
+    p.set(Array.of(s & 255), 19);
+    return p;
+  }
+
+  async function tx(p) {
+    if (writer) { try { await writer.write(p) } catch (e) {} }
+  }
+
+  /* =========================================================================
+     CONNECTION
+     ========================================================================= */
+  async function toggleConn() {
+    if (interfaceLocked) return;
+
+    /* ---- DISCONNECT ---- */
+    if (port) {
+      run = 0; clearInterval(tmr);
+      // release remote so device buttons come back
+      try { await tx(mkPkt(0x20, Array.of(0))); } catch (e) {}
+      try { await reader.cancel(); } catch (e) {}
+      try { writer.releaseLock(); } catch (e) {}
+      try { await port.close(); } catch (e) {}
+      port = writer = reader = null;
+      remoteHeld = false;
+      updateRemoteUI();
+      $('connectBtn').textContent = 'Connect';
+      $('connectBtn').classList.remove('red');
+      $('dbg').textContent = 'RX: Disconnected.';
+      return;
+    }
+
+    /* ---- CONNECT ---- */
+    try {
+      port = await navigator.serial.requestPort();
+      await port.open({ baudRate: parseInt($('baudSelect').value) });
+      writer = port.writable.getWriter();
+      run = 1; t0 = Date.now();
+      $('connectBtn').textContent = 'Disconnect';
+      $('connectBtn').classList.add('red');
+
+      // start reader
+      rxLoop();
+
+      // IMPORTANT: do NOT send 0x20 01 here — that would steal device buttons.
+      // We only poll for telemetry. Buttons stay live until user clicks "Take Remote".
+      remoteHeld = false;
+      updateRemoteUI();
+
+      // start polling
+      tmr = setInterval(() => tx(mkPkt(0x29)), 250);
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
+  /* =========================================================================
+     RECEIVE LOOP
+     ========================================================================= */
+  async function rxLoop() {
+    let b = Array.of();
+    while (port && port.readable && run) {
+      reader = port.readable.getReader();
+      try {
+        while (1) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          for (const x of value) {
+            if (!b.length && x !== 0xAA) continue;
+            b.push(x);
+            if (b.length === 20) {
+              const hex = b.map(v => v.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+              $('dbg').textContent = 'RX: ' + hex;
+              if ((b.slice(0, 19).reduce((a, c) => a + c, 0) & 255) === b.at(19)) parse(b);
+              b = Array.of();
+            }
+          }
+        }
+      } catch (e) {} finally { try { reader.releaseLock(); } catch (e) {} }
+    }
+  }
+
+  /* =========================================================================
+     PARSE TELEMETRY
+     ========================================================================= */
+  function parse(r) {
+    if (r.at(2) !== 0x29) return;
+
+    const vi = ((r.at(3) << 8) | r.at(4)) / 100;
+    const vo = ((r.at(5) << 8) | r.at(6)) / 100;
+    const io = ((r.at(7) << 8) | r.at(8)) / 1000;
+    const rawW = ((r.at(9) << 24) >>> 0) + ((r.at(10) << 16) | (r.at(11) << 8) | r.at(12));
+    const wo = rawW / 1000;
+
+    if (vo > 0.05) on = 1;
+    else if (r.at(16) === 0 && vo < 0.05) on = 0;
+
+    latestVo = vo; latestIo = io; latestWo = wo;
+
+    const now = Date.now(), dt = (now - t0) / 1000;
+    t0 = now;
+    if (on) { sec += dt; ah += io * (dt / 3600); wh += (vo * io) * (dt / 3600); }
+
+    vH.push(vo); vH.shift();
+    iH.push(io); iH.shift();
+
+    /* --- main readouts --- */
+    $('outVolt').innerHTML = vo.toFixed(2).padStart(5, '0') + '<span class="out-unit">V</span>';
+    $('outAmp').innerHTML  = io.toFixed(3) + '<span class="out-unit">A</span>';
+    $('vinLabel').textContent = 'Vin: ' + vi.toFixed(2) + ' V';
+    $('wDisplay').textContent = wo.toFixed(2);
+
+    /* --- V/A/W meter bars --- */
+    const maxV = 30, maxI = 5.0, maxW = 150;
+    $('meterVoltBar').style.width = Math.min(100, (vo / maxV) * 100) + '%';
+    $('meterVoltVal').textContent = vo.toFixed(2);
+    $('meterAmpBar').style.width  = Math.min(100, (io / maxI) * 100) + '%';
+    $('meterAmpVal').textContent  = io.toFixed(3);
+    $('meterWattBar').style.width = Math.min(100, (wo / maxW) * 100) + '%';
+    $('meterWattVal').textContent = wo.toFixed(2);
+
+    /* --- CC / CV inference --- */
+    const b14 = r.at(14), b17 = r.at(17);
+    const setV = parseFloat($('vs').value) || 0;
+    const setI = parseFloat($('is').value) || 0;
+    const flagA = (b14 & 1) === 1;
+    const flagB = (b17 & 1) === 1;
+
+    let inferred;
+    if (setI > 0 && io > setI * 0.95) inferred = 'cc';
+    else if (setV > 0 && vo > setV * 0.95) inferred = 'cv';
+    else inferred = 'cv';
+
+    let isCC;
+    if (modeOverride === 'cc') isCC = true;
+    else if (modeOverride === 'cv') isCC = false;
+    else isCC = (inferred === 'cc');
+
+    $('ccPill').classList.toggle('on', isCC);
+    $('cvPill').classList.toggle('on', !isCC);
+
+    $('flagDebug').textContent =
+      `b14=${b14.toString(16).padStart(2, '0')} b17=${b17.toString(16).padStart(2, '0')}`
+      + ` A=${flagA ? 1 : 0} B=${flagB ? 1 : 0} → ${inferred} [${modeOverride}]`;
+
+    /* --- energy counters --- */
+    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(Math.floor(sec % 60)).padStart(2, '0');
+    $('timeDisplay').textContent = `${h}:${m}:${s}`;
+    $('ahDisplay').textContent = ah.toFixed(3);
+    $('whDisplay').textContent = wh.toFixed(2);
+
+    /* --- start button --- */
+    const btn = $('startBtn');
+    btn.textContent = on ? 'STOP' : 'START';
+    btn.classList.toggle('on', !!on);
+
+    /* --- CSV --- */
+    if (log) rows.push(Array.of(
+      new Date().toLocaleTimeString(), vi.toFixed(2), vo.toFixed(2),
+      io.toFixed(3), wo.toFixed(2), ah.toFixed(4), wh.toFixed(3)
+    ).join(','));
+
+    drawScope();
+  }
+
+  /* =========================================================================
+     SCOPE
+     ========================================================================= */
+  function drawScope() {
+    const c = $('scopeCanvas'), x = c.getContext('2d'), w = c.width, h = c.height;
+    x.clearRect(0, 0, w, h);
+    x.strokeStyle = '#1e2a36'; x.lineWidth = .8;
+    for (let i = 0; i <= 10; i++) { const px = (i / 10) * w; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, h); x.stroke(); }
+    for (let i = 0; i <= 6; i++)  { const py = (i / 6) * h;  x.beginPath(); x.moveTo(0, py); x.lineTo(w, py); x.stroke(); }
+    const mv = Math.max(...vH, 5) * 1.15, mi = Math.max(...iH, 1) * 1.15;
+    const pl = (a, m, col) => {
+      x.strokeStyle = col; x.lineWidth = 2.2; x.beginPath();
+      a.forEach((v, i) => {
+        const px = (i / (a.length - 1)) * w, py = h - (v / m) * (h - 12) - 6;
+        i ? x.lineTo(px, py) : x.moveTo(px, py);
+      });
+      x.stroke();
+    };
+    pl(vH, mv, '#ffd966');
+    pl(iH, mi, '#3fcb6b');
+  }
+
+  /* =========================================================================
+     REMOTE CONTROL HANDOFF
+     ========================================================================= */
+  function updateRemoteUI() {
+    const btn = $('remoteBtn');
+    btn.textContent = remoteHeld ? 'Release Remote' : 'Take Remote';
+    btn.classList.toggle('rec', !remoteHeld);
+    btn.style.background = remoteHeld ? '#a33' : '#2a5d4a';
+    btn.style.borderColor = remoteHeld ? '#e88' : '#5fe8b0';
+
+    // dim setpoint inputs / presets / start when remote NOT held
+    const disable = !remoteHeld;
+    ['vs','is','ov','oc'].forEach(id => { $(id).disabled = disable; });
+    $('applyBtn').disabled = disable;
+    $('startBtn').disabled = disable;
+    document.querySelectorAll('.preset-btn').forEach(b => b.disabled = disable);
+    ['forceCvBtn','forceCcBtn','autoBtn'].forEach(id => { $(id).disabled = disable; });
+  }
+
+  async function toggleRemote() {
+    if (interfaceLocked) return;
+    if (!port) { alert('Connect first.'); return; }
+    remoteHeld = !remoteHeld;
+    // 0x20 01 = take remote (lock device buttons)
+    // 0x20 00 = release   (give buttons back)
+    await tx(mkPkt(0x20, Array.of(remoteHeld ? 1 : 0)));
+    updateRemoteUI();
+    $('dbg').textContent = remoteHeld
+      ? 'Remote: PC holds control (device buttons locked).'
+      : 'Remote: released (device buttons live).';
+  }
+
+  /* =========================================================================
+     SETTINGS
+     ========================================================================= */
+  async function applySet() {
+    if (interfaceLocked || !remoteHeld) return;   // only allow when remote held
+    const ov = Math.round(parseFloat($('ov').value) * 100);
+    const oc = Math.round(parseFloat($('oc').value) * 1000);
+    const vs = Math.round(parseFloat($('vs').value) * 100);
+    const is = Math.round(parseFloat($('is').value) * 1000);
+    await tx(mkPkt(0x2C, Array.of(
+      (ov >> 8) & 255, ov & 255, (oc >> 8) & 255, oc & 255,
+      (vs >> 8) & 255, vs & 255, (is >> 8) & 255, is & 255,
+      0, 0, 0, 0x42, 0, 0, 0, 0
+    )));
+  }
+
+  function setPre(v, i) {
+    if (interfaceLocked || !remoteHeld) return;
+    $('vs').value = v.toFixed(2);
+    $('is').value = i.toFixed(3);
+    applySet();
+  }
+
+  async function toggleOut() {
+    if (interfaceLocked || !remoteHeld) return;
+    const nxt = on ? 0 : 1;
+    on = nxt;
+    await tx(mkPkt(0x20, Array.of(1)));           // keep remote active
+    setTimeout(() => tx(mkPkt(0x22, Array.of(nxt))), 50);
+    const btn = $('startBtn');
+    btn.textContent = nxt ? 'STOP' : 'START';
+    btn.classList.toggle('on', !!nxt);
+  }
+
+  function forceMode(m) {
+    if (interfaceLocked || !remoteHeld) return;
+    modeOverride = m;
+    const isCC = (m === 'cc');
+    $('ccPill').classList.toggle('on', isCC);
+    $('cvPill').classList.toggle('on', !isCC);
+    $('forceCvBtn').classList.toggle('on', m === 'cv');
+    $('forceCcBtn').classList.toggle('on', m === 'cc');
+    $('autoBtn').classList.toggle('on', m === 'auto');
+  }
+
+  function resetAhWh() {
+    if (interfaceLocked) return;
+    ah = 0; wh = 0; sec = 0; t0 = Date.now();
+    $('ahDisplay').textContent = '0.000';
+    $('whDisplay').textContent = '0.00';
+    $('timeDisplay').textContent = '00:00:00';
+  }
+
+  function toggleLog() {
+    if (interfaceLocked) return;
+    if (!log) {
+      rows = ['Time,Vin,Vout,Iout,Wout,Ah,Wh']; log = 1;
+      $('csvBtn').textContent = 'Save CSV';
+    } else {
+      log = 0;
+      $('csvBtn').textContent = 'Start CSV';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+      a.download = 'wz5005.csv';
+      a.click();
+    }
+  }
+
+  function toggleLock() {
+    interfaceLocked = !interfaceLocked;
+    $('dpsWindow').classList.toggle('locked', interfaceLocked);
+    const b = $('lockBtn');
+    b.textContent = interfaceLocked ? '🔓 Unlock' : '🔒 Lock';
+    b.classList.toggle('on', interfaceLocked);
+  }
+
+  /* =========================================================================
+     INIT
+     ========================================================================= */
+  $('connectBtn').onclick = toggleConn;
+  $('disconnectBtn').onclick = toggleConn;
+  $('startBtn').onclick = toggleOut;
+  drawScope();
+  updateRemoteUI();   // start with local buttons enabled
+</script>
+</body>
+</html>
