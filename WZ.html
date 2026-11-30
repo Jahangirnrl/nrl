@@ -60,17 +60,17 @@
       background: #11181f; border: 1px solid #4c5f70; color: #eaf0f8;
       font-family: Consolas, monospace; font-size: 12px; padding: 4px 6px; border-radius: 5px; box-shadow: inset 0 1px 6px #000;
     }
+    
     .connect-btn {
       background: #43627c; border: 1px solid #7f9bb3; color: #fff; font-weight: 700; font-size: 12px;
       padding: 5px 12px; border-radius: 7px; cursor: pointer; box-shadow: 0 3px 0 #1d2a35, 0 3px 8px #000; transition: .08s linear;
     }
     .connect-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d2a35, 0 3px 8px #000; }
-    .connect-btn.red { background: #a33; border-color: #e88; }
+    .connect-btn.red { background: #a33; border-color: #e88; color: #fff; box-shadow: 0 3px 0 #551515, 0 3px 8px #000; }
     .connect-btn:disabled { opacity: .4; cursor: not-allowed; }
 
-    .right-col { display: flex; flex-direction: column; gap: 8px; }
+    .right-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-    /* --- mode bar (extended with watt / bar) --- */
     .mode-bar {
       display: flex; gap: 8px; align-items: center; background: #0c131a; border: 1px solid #3b5166;
       border-radius: 10px; padding: 6px 12px; box-shadow: inset 0 0 10px #000; flex-wrap: wrap;
@@ -95,7 +95,6 @@
     .mode-btn:disabled { opacity: .35; cursor: not-allowed; }
     .flag-inline { font-family: Consolas, monospace; font-size: 9px; color: #5a7a94; margin-left: 6px; letter-spacing: 0; }
 
-    /* --- NEW: Watt / V / A mini bar cluster --- */
     .meter-strip {
       display: flex; align-items: center; gap: 12px; background: #0e161e; border-radius: 8px;
       padding: 4px 10px; border: 1px solid #2c4052; box-shadow: inset 0 0 8px #000;
@@ -119,7 +118,6 @@
     .meter-bar-fill.amp { background: #3fcb6b; }
     .meter-bar-fill.watt { background: #60a5fa; }
 
-    /* output & setpoint blocks */
     .output-block {
       display: flex; gap: 12px; background: linear-gradient(145deg, #212f3d, #1a232e); border-radius: 12px;
       border: 1px solid #526c84; padding: 10px 14px; box-shadow: inset 0 0 10px #0b1117; align-items: center;
@@ -140,13 +138,34 @@
     .gin input { width: 100%; text-align: right; }
     .gin input:disabled { opacity: .4; }
 
-    .preset-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .preset-row {
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: stretch;
+      padding: 6px 8px; background: #14202b; border: 1px solid #33495c; border-radius: 8px;
+    }
     .preset-btn {
       background: #2b3d4f; border: 1px solid #68819b; border-radius: 5px; padding: 5px 0; flex: 1 0 42px;
-      text-align: center; font-size: 10px; font-weight: 700; color: #dbe9fa; box-shadow: 0 2px 0 #0f171f; cursor: pointer; transition: .06s;
+      text-align: center; font-size: 10px; font-weight: 700; color: #dbe9fa; box-shadow: 0 2px 0 #0f171f;
+      cursor: pointer; transition: .06s; position: relative; min-width: 52px;
     }
     .preset-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
     .preset-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .preset-btn.seq-active { background: #d97706; border-color: #fbbf24; color: #000; box-shadow: 0 0 10px #f59e0b; }
+    .preset-btn.edit-mode { background: #2e2a1f; border-color: #fbbf24; color: #fde68a; cursor: text; }
+    .preset-btn.edit-mode::after {
+      content: "✎"; position: absolute; top: -4px; right: -4px;
+      font-size: 9px; background: #fbbf24; color: #000; border-radius: 50%;
+      width: 13px; height: 13px; line-height: 13px; text-align: center;
+    }
+    .preset-row .edit-toggle {
+      flex: 0 0 auto; background: #1e2833; border: 1px solid #68819b; color: #dbe9fa;
+      font-size: 10px; font-weight: 700; padding: 5px 8px; border-radius: 5px;
+      cursor: pointer; box-shadow: 0 2px 0 #0f171f;
+    }
+    .preset-row .edit-toggle.on {
+      background: #fbbf24; color: #000; border-color: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b, 0 2px 0 #0f171f;
+    }
+    .preset-row .edit-toggle:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
 
     .start-btn {
       background: #426280; border: 2px solid #aac2db; color: #fff; font-weight: 800; font-size: 18px;
@@ -166,8 +185,13 @@
 
     .dbg {
       background: #0a0e12; color: #7a8a9a; font-family: Consolas, monospace; font-size: 10px;
-      padding: 4px 10px; border-radius: 5px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding: 4px 10px; border-radius: 5px; margin-top: 4px;
+      height: 22px; line-height: 14px;
+      width: 100%; min-width: 0;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+      display: block; box-sizing: border-box;
     }
+    .dbg.seq { color: #fbbf24; }
 
     .footer-actions { display: flex; gap: 6px; margin-top: 4px; }
     .footer-actions button {
@@ -193,7 +217,6 @@
     }
     .locked .lock-banner { display: block; }
 
-    /* remote status pill */
     .remote-pill {
       font-family: Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: .5px;
       padding: 3px 8px; border-radius: 10px; border: 1px solid #33495c; color: #7f99b3;
@@ -203,6 +226,16 @@
       color: #000; background: #fbbf24; border-color: #f59e0b;
       box-shadow: 0 0 10px #f59e0b;
     }
+
+    .conn-status {
+      font-family: Consolas, monospace; font-size: 10px; margin-top: 4px;
+      padding: 3px 6px; border-radius: 4px; text-align: center;
+      background: #0e1822; border: 1px solid #2c4052; color: #7f99b3;
+      min-height: 20px;
+    }
+    .conn-status.try  { color: #fbbf24; border-color: #5a4716; }
+    .conn-status.ok   { color: #4ade80; border-color: #2e7d4f; }
+    .conn-status.fail { color: #f87171; border-color: #7f1d1d; }
   </style>
 </head>
 <body>
@@ -218,7 +251,6 @@
   <div class="lock-banner" id="lockBanner">INTERFACE LOCKED — click 🔓 Unlock to edit</div>
 
   <div class="main-panel">
-    <!-- LEFT -->
     <div class="left-col">
       <div class="scope-panel">
         <div class="scope-header">
@@ -241,15 +273,21 @@
         </div>
         <div class="conn-row">
           <span style="font-size:11px;color:#adc5df">Addr</span>
-          <input id="addrInput" type="number" value="1" min="1" max="255" style="width:60px">
-          <button class="connect-btn" id="disconnectBtn" style="background:#4a5d71">Disconnect</button>
+          <input id="addrInput" type="number" value="1" min="1" max="255" style="width:40px">
+          <span style="font-size:11px;color:#adc5df;margin-left:4px">Boot</span>
+          <select id="bootPresetSelect" style="flex:1">
+            <option value="last">Last Use</option>
+            <option value="3.3">3.3V</option>
+            <option value="5">5V</option>
+            <option value="12">12V</option>
+          </select>
         </div>
+        <!-- Status line so the user always sees WHY auto-connect did or didn't work -->
+        <div class="conn-status" id="connStatus">—</div>
       </div>
     </div>
 
-    <!-- RIGHT -->
     <div class="right-col">
-      <!-- MODE BAR WITH INTEGRATED WATT / V / A METERS -->
       <div class="mode-bar">
         <div class="mode-pill cv" id="cvPill"><span class="led"></span>CV</div>
         <div class="mode-pill cc" id="ccPill"><span class="led"></span>CC</div>
@@ -258,7 +296,6 @@
         <div class="mode-btn on" id="autoBtn" onclick="forceMode('auto')">Auto</div>
         <div class="flag-inline" id="flagDebug">b14=00 b17=00 · —</div>
 
-        <!-- NEW: Watt / V / A bar cluster (no scrollbars) -->
         <div class="meter-strip">
           <div class="meter-item">
             <div class="meter-label"><span>V</span><span id="meterVoltVal">0.00</span></div>
@@ -296,13 +333,14 @@
         <button class="connect-btn" id="applyBtn" style="width:100%;margin-top:6px;background:#3a7bd5" onclick="applySet()">APPLY SETTINGS</button>
       </div>
 
-      <div class="preset-row">
-        <div class="preset-btn" onclick="setPre(3.3,1)">3.3V/1A</div>
-        <div class="preset-btn" onclick="setPre(5,2)">5V/2A</div>
-        <div class="preset-btn" onclick="setPre(9,2)">9V/2A</div>
-        <div class="preset-btn" onclick="setPre(12,3)">12V/3A</div>
-        <div class="preset-btn" onclick="setPre(19,3)">19V/3A</div>
-        <div class="preset-btn" onclick="setPre(24,2)">24V/2A</div>
+      <div class="preset-row" id="presetRow">
+        <button class="preset-btn" data-idx="0"></button>
+        <button class="preset-btn" data-idx="1"></button>
+        <button class="preset-btn" data-idx="2"></button>
+        <button class="preset-btn" data-idx="3"></button>
+        <button class="preset-btn" data-idx="4"></button>
+        <button class="preset-btn" data-idx="5"></button>
+        <button class="edit-toggle" id="editToggle" onclick="toggleEditMode()" title="Click to edit preset values">✎ Edit</button>
       </div>
 
       <div class="energy-row">
@@ -333,10 +371,82 @@
   let vH = Array(100).fill(0), iH = Array(100).fill(0);
   let modeOverride = 'auto';
   let interfaceLocked = false;
-  let remoteHeld = false;              // true = PC has control, device buttons locked
+  let remoteHeld = false;
+  let presetBusy = false;
+  let presetEditMode = false;
   const $ = id => document.getElementById(id);
 
   let latestVo = 0, latestIo = 0, latestWo = 0;
+
+  const PRE_DELAY_MS = 1000;
+  const POST_STOP_MS = 6000;
+
+  /* =========================================================================
+     USER-EDITABLE PRESETS
+     ========================================================================= */
+  const PRESET_STORAGE_KEY = 'dpsmaster_presets_v1';
+  const DEFAULT_PRESETS = [
+    { v: 3.3, i: 1.0 }, { v: 5.0, i: 2.0 }, { v: 9.0, i: 2.0 },
+    { v: 12.0, i: 3.0 }, { v: 19.0, i: 3.0 }, { v: 24.0, i: 2.0 },
+  ];
+  let presets = loadPresets();
+  function loadPresets() {
+    try {
+      const raw = localStorage.getItem(PRESET_STORAGE_KEY);
+      if (!raw) return DEFAULT_PRESETS.slice();
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length !== 6) return DEFAULT_PRESETS.slice();
+      return arr.map(p => ({
+        v: Math.max(0, Math.min(30, parseFloat(p.v) || 0)),
+        i: Math.max(0, Math.min(5.2, parseFloat(p.i) || 0)),
+      }));
+    } catch (e) { return DEFAULT_PRESETS.slice(); }
+  }
+  function savePresets() {
+    try { localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
+  }
+  function renderPresets() {
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      const idx = parseInt(btn.dataset.idx, 10);
+      const p = presets[idx];
+      btn.textContent = `${p.v.toFixed(1)}V/${p.i.toFixed(2)}A`;
+      btn.title = presetEditMode ? 'Click to edit this preset' : 'Click to apply this preset';
+    });
+  }
+  function toggleEditMode() {
+    if (interfaceLocked) return;
+    if (presetBusy) { alert('Preset sequence running, please wait.'); return; }
+    presetEditMode = !presetEditMode;
+    const t = $('editToggle');
+    t.classList.toggle('on', presetEditMode);
+    t.textContent = presetEditMode ? '✓ Done' : '✎ Edit';
+    document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.toggle('edit-mode', presetEditMode));
+    updateRemoteUI();
+    renderPresets();
+  }
+  function onPresetClick(e) {
+    const btn = e.currentTarget;
+    const idx = parseInt(btn.dataset.idx, 10);
+    if (presetEditMode) {
+      const cur = presets[idx];
+      const newV = prompt(`Preset ${idx + 1} — Voltage (V, 0–30):`, cur.v.toFixed(2));
+      if (newV === null) return;
+      const newI = prompt(`Preset ${idx + 1} — Current (A, 0–5.2):`, cur.i.toFixed(3));
+      if (newI === null) return;
+      const v = parseFloat(newV);
+      const i = parseFloat(newI);
+      if (!isFinite(v) || !isFinite(i) || v < 0 || v > 30 || i < 0 || i > 5.2) {
+        alert('Invalid value. Voltage 0–30 V, Current 0–5.2 A.'); return;
+      }
+      presets[idx] = { v, i };
+      savePresets(); renderPresets();
+      $('dbg').textContent = `Preset ${idx + 1} saved: ${v.toFixed(2)}V / ${i.toFixed(3)}A`;
+      return;
+    }
+    const p = presets[idx];
+    setPre(p.v, p.i);
+  }
+  document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', onPresetClick));
 
   /* =========================================================================
      PACKET HELPERS
@@ -350,9 +460,81 @@
     p.set(Array.of(s & 255), 19);
     return p;
   }
-
   async function tx(p) {
     if (writer) { try { await writer.write(p) } catch (e) {} }
+  }
+
+  /* =========================================================================
+     AUTO-CONNECT & BOOT PRESET STORAGE
+     ========================================================================= */
+  const LAST_PORT_KEY = 'dpsmaster_last_port';
+  const LAST_BAUD_KEY = 'dpsmaster_last_baud';
+  const LAST_IDS_KEY  = 'dpsmaster_last_port_ids';
+  const BOOT_PRESET_KEY = 'dpsmaster_boot_preset';
+  let autoConnectTried = false;
+
+  function setConnStatus(text, cls) {
+    const el = $('connStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'conn-status' + (cls ? ' ' + cls : '');
+  }
+
+  /* =========================================================================
+     BOOT PRESET LOGIC
+     ========================================================================= */
+  function updateUIFromBootPreset() {
+    const savedVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+    $('bootPresetSelect').value = savedVal;
+    if (savedVal === 'last') return;
+    
+    let targetIdx = -1;
+    if (savedVal === '3.3') targetIdx = 0;
+    if (savedVal === '5')   targetIdx = 1;
+    if (savedVal === '12')  targetIdx = 3;
+
+    if (targetIdx >= 0 && presets[targetIdx]) {
+      $('vs').value = presets[targetIdx].v.toFixed(2);
+      $('is').value = presets[targetIdx].i.toFixed(3);
+    }
+  }
+
+  $('bootPresetSelect').addEventListener('change', (e) => {
+    const val = e.target.value;
+    localStorage.setItem(BOOT_PRESET_KEY, val);
+    updateUIFromBootPreset();
+
+    // If already connected, fire the sequence immediately
+    if (port && remoteHeld && val !== 'last' && !presetBusy) {
+      let targetIdx = -1;
+      if (val === '3.3') targetIdx = 0;
+      if (val === '5')   targetIdx = 1;
+      if (val === '12')  targetIdx = 3;
+      
+      if (targetIdx >= 0 && presets[targetIdx]) {
+        setPre(presets[targetIdx].v, presets[targetIdx].i);
+      }
+    }
+  });
+
+  /* Trigger the boot preset sequence right after auto-connection */
+  function applyBootPreset() {
+    const bootVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+    if (bootVal === 'last') return;
+
+    let targetIdx = -1;
+    if (bootVal === '3.3') targetIdx = 0;
+    if (bootVal === '5')   targetIdx = 1;
+    if (bootVal === '12')  targetIdx = 3;
+
+    if (targetIdx >= 0 && presets[targetIdx]) {
+      // Small delay to let the device settle after remote command
+      setTimeout(() => {
+        if (port && remoteHeld && !presetBusy) {
+          setPre(presets[targetIdx].v, presets[targetIdx].i);
+        }
+      }, 600);
+    }
   }
 
   /* =========================================================================
@@ -361,44 +543,151 @@
   async function toggleConn() {
     if (interfaceLocked) return;
 
-    /* ---- DISCONNECT ---- */
     if (port) {
+      /* ---- DISCONNECT ---- */
       run = 0; clearInterval(tmr);
-      // release remote so device buttons come back
       try { await tx(mkPkt(0x20, Array.of(0))); } catch (e) {}
       try { await reader.cancel(); } catch (e) {}
       try { writer.releaseLock(); } catch (e) {}
       try { await port.close(); } catch (e) {}
       port = writer = reader = null;
       remoteHeld = false;
+      presetBusy = false;
+      clearPresetHighlight();
       updateRemoteUI();
       $('connectBtn').textContent = 'Connect';
       $('connectBtn').classList.remove('red');
       $('dbg').textContent = 'RX: Disconnected.';
+      setConnStatus('Disconnected.', '');
       return;
     }
 
-    /* ---- CONNECT ---- */
+    await connectSerial({ auto: false });
+  }
+
+  /* -------------------------------------------------------------------------
+     connectSerial
+     ------------------------------------------------------------------------- */
+  async function connectSerial({ auto }) {
+    if (auto) {
+      /* ---------------- AUTO-CONNECT PATH ---------------- */
+      setConnStatus('Auto-connecting to saved port…', 'try');
+
+      if (!('serial' in navigator)) {
+        setConnStatus('Web Serial not supported in this browser. Use Chrome/Edge.', 'fail');
+        $('dbg').textContent = 'Auto-connect: Web Serial unsupported.';
+        return;
+      }
+
+      const savedBaud = parseInt(localStorage.getItem(LAST_BAUD_KEY) || '9600');
+      const savedIdsRaw = localStorage.getItem(LAST_IDS_KEY);
+      const hasSaved = localStorage.getItem(LAST_PORT_KEY) === 'granted';
+
+      if (!hasSaved) {
+        setConnStatus('No previous port saved. Click Connect to choose one (first time only).', '');
+        $('dbg').textContent = 'Auto-connect: no saved port. Click Connect manually.';
+        return;
+      }
+
+      let granted = [];
+      try { granted = await navigator.serial.getPorts(); }
+      catch (e) { granted = []; }
+
+      if (!granted || granted.length === 0) {
+        setConnStatus('Saved port not yet authorized in this browser session. Click Connect once to grant permission.', 'fail');
+        $('dbg').textContent = 'Auto-connect: no authorized ports found.';
+        return;
+      }
+
+      let chosen = null;
+      if (savedIdsRaw) {
+        try {
+          const saved = JSON.parse(savedIdsRaw);
+          if (saved && saved.usbVendorId != null) {
+            chosen = granted.find(p => {
+              const info = p.getInfo ? p.getInfo() : {};
+              return info.usbVendorId === saved.usbVendorId &&
+                     info.usbProductId === saved.usbProductId;
+            });
+          }
+        } catch (e) {}
+      }
+      if (!chosen) chosen = granted[0];
+
+      try {
+        port = chosen;
+        await port.open({ baudRate: savedBaud });
+        writer = port.writable.getWriter();
+        run = 1; t0 = Date.now();
+
+        $('connectBtn').textContent = 'Disconnect';
+        $('connectBtn').classList.add('red');
+
+        rxLoop();
+
+        remoteHeld = true;
+        updateRemoteUI();
+        await tx(mkPkt(0x20, Array.of(1)));
+
+        tmr = setInterval(() => tx(mkPkt(0x29)), 250);
+
+        setConnStatus(`Auto-connected at ${savedBaud} baud — Remote mode active.`, 'ok');
+        $('dbg').textContent = `Auto-connected (${savedBaud} baud) + Remote mode active.`;
+        
+        applyBootPreset();
+      } catch (e) {
+        port = writer = reader = null;
+        remoteHeld = false;
+        updateRemoteUI();
+        setConnStatus('Auto-connect failed: ' + (e.message || e) + '. Click Connect to select manually.', 'fail');
+        $('dbg').textContent = 'Auto-connect failed. Click Connect to select port manually.';
+      }
+      return;
+    }
+
+    /* ---------------- MANUAL CONNECT PATH ---------------- */
+    setConnStatus('Waiting for port selection…', 'try');
     try {
       port = await navigator.serial.requestPort();
       await port.open({ baudRate: parseInt($('baudSelect').value) });
       writer = port.writable.getWriter();
       run = 1; t0 = Date.now();
+
+      try {
+        const info = port.getInfo ? port.getInfo() : {};
+        localStorage.setItem(LAST_PORT_KEY, 'granted');
+        localStorage.setItem(LAST_BAUD_KEY, $('baudSelect').value);
+        if (info && info.usbVendorId != null) {
+          localStorage.setItem(LAST_IDS_KEY, JSON.stringify({
+            usbVendorId: info.usbVendorId,
+            usbProductId: info.usbProductId
+          }));
+        } else {
+          localStorage.removeItem(LAST_IDS_KEY);
+        }
+      } catch (e) {}
+
       $('connectBtn').textContent = 'Disconnect';
       $('connectBtn').classList.add('red');
 
-      // start reader
       rxLoop();
 
-      // IMPORTANT: do NOT send 0x20 01 here — that would steal device buttons.
-      // We only poll for telemetry. Buttons stay live until user clicks "Take Remote".
+      remoteHeld = true;
+      updateRemoteUI();
+      await tx(mkPkt(0x20, Array.of(1)));
+
+      tmr = setInterval(() => tx(mkPkt(0x29)), 250);
+
+      setConnStatus(`Connected at ${$('baudSelect').value} baud — Remote mode active.`, 'ok');
+      $('dbg').textContent = 'Connected + Remote mode active.';
+
+      applyBootPreset();
+    } catch (e) {
+      port = writer = reader = null;
       remoteHeld = false;
       updateRemoteUI();
-
-      // start polling
-      tmr = setInterval(() => tx(mkPkt(0x29)), 250);
-    } catch (e) {
-      alert(e.message);
+      setConnStatus('Connection failed: ' + (e.message || e), 'fail');
+      alert('Connection failed: ' + (e.message || e));
     }
   }
 
@@ -418,7 +707,7 @@
             b.push(x);
             if (b.length === 20) {
               const hex = b.map(v => v.toString(16).padStart(2, '0').toUpperCase()).join(' ');
-              $('dbg').textContent = 'RX: ' + hex;
+              if (!presetBusy) $('dbg').textContent = 'RX: ' + hex;
               if ((b.slice(0, 19).reduce((a, c) => a + c, 0) & 255) === b.at(19)) parse(b);
               b = Array.of();
             }
@@ -452,13 +741,11 @@
     vH.push(vo); vH.shift();
     iH.push(io); iH.shift();
 
-    /* --- main readouts --- */
     $('outVolt').innerHTML = vo.toFixed(2).padStart(5, '0') + '<span class="out-unit">V</span>';
     $('outAmp').innerHTML  = io.toFixed(3) + '<span class="out-unit">A</span>';
     $('vinLabel').textContent = 'Vin: ' + vi.toFixed(2) + ' V';
     $('wDisplay').textContent = wo.toFixed(2);
 
-    /* --- V/A/W meter bars --- */
     const maxV = 30, maxI = 5.0, maxW = 150;
     $('meterVoltBar').style.width = Math.min(100, (vo / maxV) * 100) + '%';
     $('meterVoltVal').textContent = vo.toFixed(2);
@@ -467,7 +754,6 @@
     $('meterWattBar').style.width = Math.min(100, (wo / maxW) * 100) + '%';
     $('meterWattVal').textContent = wo.toFixed(2);
 
-    /* --- CC / CV inference --- */
     const b14 = r.at(14), b17 = r.at(17);
     const setV = parseFloat($('vs').value) || 0;
     const setI = parseFloat($('is').value) || 0;
@@ -491,7 +777,6 @@
       `b14=${b14.toString(16).padStart(2, '0')} b17=${b17.toString(16).padStart(2, '0')}`
       + ` A=${flagA ? 1 : 0} B=${flagB ? 1 : 0} → ${inferred} [${modeOverride}]`;
 
-    /* --- energy counters --- */
     const h = String(Math.floor(sec / 3600)).padStart(2, '0');
     const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
     const s = String(Math.floor(sec % 60)).padStart(2, '0');
@@ -499,12 +784,12 @@
     $('ahDisplay').textContent = ah.toFixed(3);
     $('whDisplay').textContent = wh.toFixed(2);
 
-    /* --- start button --- */
-    const btn = $('startBtn');
-    btn.textContent = on ? 'STOP' : 'START';
-    btn.classList.toggle('on', !!on);
+    if (!presetBusy) {
+      const btn = $('startBtn');
+      btn.textContent = on ? 'STOP' : 'START';
+      btn.classList.toggle('on', !!on);
+    }
 
-    /* --- CSV --- */
     if (log) rows.push(Array.of(
       new Date().toLocaleTimeString(), vi.toFixed(2), vo.toFixed(2),
       io.toFixed(3), wo.toFixed(2), ah.toFixed(4), wh.toFixed(3)
@@ -545,21 +830,22 @@
     btn.style.background = remoteHeld ? '#a33' : '#2a5d4a';
     btn.style.borderColor = remoteHeld ? '#e88' : '#5fe8b0';
 
-    // dim setpoint inputs / presets / start when remote NOT held
     const disable = !remoteHeld;
     ['vs','is','ov','oc'].forEach(id => { $(id).disabled = disable; });
     $('applyBtn').disabled = disable;
-    $('startBtn').disabled = disable;
-    document.querySelectorAll('.preset-btn').forEach(b => b.disabled = disable);
-    ['forceCvBtn','forceCcBtn','autoBtn'].forEach(id => { $(id).disabled = disable; });
+    $('startBtn').disabled = disable || presetBusy;
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.disabled = presetBusy || (!remoteHeld && !presetEditMode);
+    });
+    $('editToggle').disabled = presetBusy;
+    ['forceCvBtn','forceCcBtn','autoBtn'].forEach(id => { $(id).disabled = disable || presetBusy; });
   }
 
   async function toggleRemote() {
     if (interfaceLocked) return;
     if (!port) { alert('Connect first.'); return; }
+    if (presetBusy) { alert('Preset sequence running, please wait.'); return; }
     remoteHeld = !remoteHeld;
-    // 0x20 01 = take remote (lock device buttons)
-    // 0x20 00 = release   (give buttons back)
     await tx(mkPkt(0x20, Array.of(remoteHeld ? 1 : 0)));
     updateRemoteUI();
     $('dbg').textContent = remoteHeld
@@ -571,7 +857,10 @@
      SETTINGS
      ========================================================================= */
   async function applySet() {
-    if (interfaceLocked || !remoteHeld) return;   // only allow when remote held
+    if (interfaceLocked || !remoteHeld || presetBusy) return;
+    await applySetNow();
+  }
+  async function applySetNow() {
     const ov = Math.round(parseFloat($('ov').value) * 100);
     const oc = Math.round(parseFloat($('oc').value) * 1000);
     const vs = Math.round(parseFloat($('vs').value) * 100);
@@ -583,18 +872,86 @@
     )));
   }
 
+  /* =========================================================================
+     PRESET SEQUENCE
+     ========================================================================= */
   function setPre(v, i) {
-    if (interfaceLocked || !remoteHeld) return;
-    $('vs').value = v.toFixed(2);
-    $('is').value = i.toFixed(3);
-    applySet();
+    if (interfaceLocked) return;
+    if (!port) { alert('Connect first.'); return; }
+    if (!remoteHeld) { alert('Click "Take Remote" first to control the output.'); return; }
+    if (presetBusy) return;
+    if (presetEditMode) { alert('Exit edit mode first.'); return; }
+    runPresetSequence(v, i);
+  }
+  function clearPresetHighlight() {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('seq-active'));
+  }
+  function highlightPreset(v, i) {
+    clearPresetHighlight();
+    const idx = presets.findIndex(p => p.v === v && p.i === i);
+    if (idx >= 0) {
+      const b = document.querySelector(`.preset-btn[data-idx="${idx}"]`);
+      if (b) b.classList.add('seq-active');
+    }
+  }
+  function setDbgSeq(msg) { const d = $('dbg'); d.textContent = msg; d.classList.add('seq'); }
+  function clearDbgSeq() { $('dbg').classList.remove('seq'); }
+  function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  async function runPresetSequence(v, i) {
+    presetBusy = true;
+    highlightPreset(v, i);
+    updateRemoteUI();
+    const btn = $('startBtn');
+    try {
+      setDbgSeq(`▶ Preset ${v}V / ${i}A — please wait (1s) before STOP…`);
+      await delay(PRE_DELAY_MS);
+
+      setDbgSeq(`▶ Preset ${v}V / ${i}A — applying setpoint & STOP…`);
+      $('vs').value = v.toFixed(2);
+      $('is').value = i.toFixed(3);
+      await applySetNow();
+      await delay(120);
+      await tx(mkPkt(0x20, Array.of(1)));
+      await tx(mkPkt(0x22, Array.of(0)));
+      on = 0;
+      btn.textContent = 'START';
+      btn.classList.remove('on');
+
+      const waitStart = Date.now();
+      const showCountdown = () => {
+        const elapsed = Date.now() - waitStart;
+        const remaining = Math.max(0, Math.ceil((POST_STOP_MS - elapsed) / 1000));
+        setDbgSeq(`▶ Preset ${v}V / ${i}A — please wait… ${remaining}s`);
+      };
+      showCountdown();
+      const cd = setInterval(showCountdown, 250);
+      await delay(POST_STOP_MS);
+      clearInterval(cd);
+
+      setDbgSeq(`▶ Preset ${v}V / ${i}A — START…`);
+      await tx(mkPkt(0x22, Array.of(1)));
+      on = 1;
+      btn.textContent = 'STOP';
+      btn.classList.add('on');
+
+      setDbgSeq(`✔ Preset ${v}V / ${i}A active.`);
+      setTimeout(clearDbgSeq, 1500);
+    } catch (e) {
+      setDbgSeq(`⛔ Preset error: ${e.message}`);
+      setTimeout(clearDbgSeq, 4000);
+    } finally {
+      presetBusy = false;
+      clearPresetHighlight();
+      updateRemoteUI();
+    }
   }
 
   async function toggleOut() {
-    if (interfaceLocked || !remoteHeld) return;
+    if (interfaceLocked || !remoteHeld || presetBusy) return;
     const nxt = on ? 0 : 1;
     on = nxt;
-    await tx(mkPkt(0x20, Array.of(1)));           // keep remote active
+    await tx(mkPkt(0x20, Array.of(1)));
     setTimeout(() => tx(mkPkt(0x22, Array.of(nxt))), 50);
     const btn = $('startBtn');
     btn.textContent = nxt ? 'STOP' : 'START';
@@ -602,7 +959,7 @@
   }
 
   function forceMode(m) {
-    if (interfaceLocked || !remoteHeld) return;
+    if (interfaceLocked || !remoteHeld || presetBusy) return;
     modeOverride = m;
     const isCC = (m === 'cc');
     $('ccPill').classList.toggle('on', isCC);
@@ -647,10 +1004,20 @@
      INIT
      ========================================================================= */
   $('connectBtn').onclick = toggleConn;
-  $('disconnectBtn').onclick = toggleConn;
   $('startBtn').onclick = toggleOut;
   drawScope();
-  updateRemoteUI();   // start with local buttons enabled
+  renderPresets();
+  updateUIFromBootPreset();
+  updateRemoteUI();
+  setConnStatus('Ready. Checking for saved port…', '');
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (autoConnectTried) return;
+      autoConnectTried = true;
+      connectSerial({ auto: true });
+    }, 400);
+  });
 </script>
 </body>
 </html>
