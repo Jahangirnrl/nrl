@@ -35,20 +35,33 @@
 
     .main-panel { display: grid; grid-template-columns: 300px 1fr; gap: 12px; margin-bottom: 6px; }
     .left-col { display: flex; flex-direction: column; gap: 10px; }
+    
+    /* ----------- OSCILLOSCOPE ----------- */
     .scope-panel {
-      background: #0a0e12; border-radius: 10px; border: 1px solid #3f4d5c; padding: 8px 8px 10px;
+      background: #0a0e12; border-radius: 10px; border: 1px solid #3f4d5c; padding: 8px 8px 6px;
       box-shadow: inset 0 0 0 1px #1f262e, 0 6px 10px rgba(0, 0, 0, .6);
+      position: relative;
     }
     .scope-header {
       display: flex; justify-content: space-between; color: #8e9fb1; font-size: 9px; font-weight: 600;
       letter-spacing: .5px; margin-bottom: 4px; padding: 0 4px;
     }
-    .scope-canvas { width: 100%; height: 120px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
-    .scope-footer {
-      display: flex; justify-content: space-between; margin-top: 4px; font-size: 9px;
-      font-family: Consolas, monospace; color: #adc0d4; padding: 0 4px;
+    .scope-legend {
+      display: flex; gap: 8px; font-family: monospace; font-size: 9px;
     }
-    .scope-footer span { color: #e1ecf7; background: #1a232e; padding: 1px 5px; border-radius: 8px; }
+    .scope-canvas { width: 100%; height: 120px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+    
+    /* Live values row */
+    .scope-live-values {
+      display: flex; justify-content: space-between; gap: 4px; margin-top: 4px; padding: 0 2px;
+    }
+    .scope-live-item {
+      flex: 1; text-align: center; font-family: Consolas, monospace; font-size: 10px; font-weight: 700;
+      background: #1a232e; border-radius: 4px; padding: 2px 0; border: 1px solid #2c4052;
+    }
+    .scope-live-item.volt { color: #ffd966; border-color: #5a4716; }
+    .scope-live-item.amp  { color: #3fcb6b; border-color: #1e5a34; }
+    .scope-live-item.watt { color: #f87171; border-color: #7f1d1d; }
 
     .conn-panel {
       background: linear-gradient(145deg, #28333f, #1b232c); border-radius: 9px; border: 1px solid #506273;
@@ -236,6 +249,71 @@
     .conn-status.try  { color: #fbbf24; border-color: #5a4716; }
     .conn-status.ok   { color: #4ade80; border-color: #2e7d4f; }
     .conn-status.fail { color: #f87171; border-color: #7f1d1d; }
+
+    /* ----------- COMPACT MODE ----------- */
+    .compact-btn {
+      background: #245b70; border: 1px solid #55a2bd; color: #e8f8ff;
+      font-weight: 700; font-size: 11px; padding: 5px 10px; border-radius: 6px;
+      cursor: pointer; box-shadow: 0 2px 0 #0f171f; white-space: nowrap;
+    }
+    .compact-btn:active { transform: translateY(2px); box-shadow: none; }
+    .compact-btn.on { background: #16734b; border-color: #57d69b; color: #fff; }
+
+    .dps-window.compact {
+      width: 760px; max-width: 100%; padding: 7px 9px 8px; border-radius: 12px;
+    }
+    .dps-window.compact .top-bar { margin-bottom: 6px; }
+    .dps-window.compact .logo-area { padding: 3px 9px 3px 5px; gap: 6px; }
+    .dps-window.compact .logo-dot { width: 20px; height: 20px; font-size: 12px; }
+    .dps-window.compact .logo-text { font-size: 12px; }
+    .dps-window.compact .top-right { gap: 7px; }
+    .dps-window.compact .main-panel {
+      grid-template-columns: 220px minmax(0, 1fr); gap: 8px; margin-bottom: 0;
+    }
+    .dps-window.compact .left-col { gap: 6px; }
+    .dps-window.compact .right-col { gap: 5px; }
+    .dps-window.compact .scope-panel { padding: 5px; }
+    .dps-window.compact .scope-canvas { height: 70px; }
+    .dps-window.compact .scope-live-item { font-size: 9px; padding: 1px 0; }
+    .dps-window.compact .conn-panel { padding: 6px 7px; }
+    .dps-window.compact .conn-row { gap: 4px; margin-bottom: 4px; }
+    .dps-window.compact .conn-label { width: 58px; font-size: 10px; }
+    .dps-window.compact select,
+    .dps-window.compact input[type=number],
+    .dps-window.compact input[type=text] { font-size: 10px; padding: 3px 4px; }
+    .dps-window.compact .connect-btn { font-size: 10px; padding: 4px 8px; }
+    .dps-window.compact .mode-bar { gap: 5px; padding: 4px 6px; border-radius: 7px; }
+    .dps-window.compact .mode-pill { gap: 4px; padding: 3px 9px; font-size: 11px; }
+    .dps-window.compact .mode-pill .led { width: 7px; height: 7px; }
+    .dps-window.compact .mode-btn { font-size: 9px; padding: 4px 6px; }
+    .dps-window.compact .flag-inline { font-size: 8px; margin-left: 2px; }
+    .dps-window.compact .meter-strip { gap: 7px; padding: 3px 6px; min-width: 145px; flex: 1 1 145px; }
+    .dps-window.compact .meter-label { font-size: 7px; }
+    .dps-window.compact .meter-bar-bg { height: 4px; }
+    .dps-window.compact .output-block { gap: 7px; padding: 6px 8px; border-radius: 8px; }
+    .dps-window.compact .out-meter { padding: 4px 7px; border-radius: 6px; }
+    .dps-window.compact .out-val { font-size: 34px; letter-spacing: 3px; line-height: 1; }
+    .dps-window.compact .out-unit { font-size: 15px; margin-left: 2px; }
+    .dps-window.compact .out-lbl { font-size: 8px; margin-top: 1px; }
+    .dps-window.compact .setpoint-card { padding: 5px 7px; border-radius: 7px; }
+    .dps-window.compact .gin { gap: 3px 5px; font-size: 9px; }
+    .dps-window.compact .gin input { min-width: 0; padding: 3px 4px; }
+    .dps-window.compact #applyBtn { margin-top: 4px !important; }
+    .dps-window.compact .preset-row { gap: 4px; padding: 4px 5px; }
+    .dps-window.compact .preset-btn { min-width: 40px; flex: 1 0 38px; font-size: 9px; padding: 4px 0; }
+    .dps-window.compact .preset-row .edit-toggle { font-size: 9px; padding: 4px 6px; }
+    .dps-window.compact .energy-row { gap: 6px; padding: 4px 8px; font-size: 11px; }
+    .dps-window.compact .energy-row span { padding: 1px 5px; }
+    .dps-window.compact .start-btn { font-size: 15px; padding: 7px 0; }
+    .dps-window.compact .footer-actions { gap: 4px; margin-top: 1px; }
+    .dps-window.compact .footer-actions button { font-size: 9px; padding: 5px 3px; }
+    .dps-window.compact .dbg { height: 18px; line-height: 12px; font-size: 9px; margin-top: 2px; }
+    @media (max-width: 780px) {
+      .dps-window.compact { width: 100%; }
+      .dps-window.compact .main-panel { grid-template-columns: 1fr; }
+      .dps-window.compact .scope-canvas { height: 65px; }
+    }
+
   </style>
 </head>
 <body>
@@ -243,6 +321,7 @@
   <div class="top-bar">
     <div class="logo-area"><div class="logo-dot">D</div><div class="logo-text">DPSmaster</div></div>
     <div class="top-right">
+      <button class="compact-btn" id="compactBtn" type="button" onclick="toggleCompactMode()">▣ Compact</button>
       <button class="lock-btn" id="lockBtn" onclick="toggleLock()">🔒 Lock</button>
       <div class="win-controls"><span>—</span><span>□</span><span>✕</span></div>
     </div>
@@ -252,12 +331,25 @@
 
   <div class="main-panel">
     <div class="left-col">
+      
+      <!-- UPDATED OSCILLOSCOPE PANEL -->
       <div class="scope-panel">
         <div class="scope-header">
-          <span>OSCILLOSCOPE</span><span style="color:#ffd966">● V</span><span style="color:#3fcb6b">● A</span>
+          <span>OSCILLOSCOPE</span>
+          <div class="scope-legend">
+            <span style="color:#ffd966">● V</span>
+            <span style="color:#3fcb6b">● A</span>
+            <span style="color:#f87171">● W</span>
+          </div>
         </div>
         <canvas id="scopeCanvas" width="280" height="120" class="scope-canvas"></canvas>
-        <div class="scope-footer"><span>1V/div · 0V</span><span>0.02A/div · 0A</span></div>
+        
+        <!-- New live values row -->
+        <div class="scope-live-values">
+          <div class="scope-live-item volt">V: <span id="scopeVoltVal">0.00</span></div>
+          <div class="scope-live-item amp">A: <span id="scopeAmpVal">0.000</span></div>
+          <div class="scope-live-item watt">W: <span id="scopeWattVal">0.00</span></div>
+        </div>
       </div>
 
       <div class="conn-panel">
@@ -368,7 +460,7 @@
      GLOBAL STATE
      ========================================================================= */
   let port, writer, reader, run = 0, tmr, on = 0, ah = 0, wh = 0, sec = 0, t0 = Date.now(), log = 0, rows = [];
-  let vH = Array(100).fill(0), iH = Array(100).fill(0);
+  let vH = Array(100).fill(0), iH = Array(100).fill(0), wH = Array(100).fill(0);
   let modeOverride = 'auto';
   let interfaceLocked = false;
   let remoteHeld = false;
@@ -740,6 +832,7 @@
 
     vH.push(vo); vH.shift();
     iH.push(io); iH.shift();
+    wH.push(wo); wH.shift();
 
     $('outVolt').innerHTML = vo.toFixed(2).padStart(5, '0') + '<span class="out-unit">V</span>';
     $('outAmp').innerHTML  = io.toFixed(3) + '<span class="out-unit">A</span>';
@@ -753,6 +846,11 @@
     $('meterAmpVal').textContent  = io.toFixed(3);
     $('meterWattBar').style.width = Math.min(100, (wo / maxW) * 100) + '%';
     $('meterWattVal').textContent = wo.toFixed(2);
+
+    // Update Scope Live Values
+    $('scopeVoltVal').textContent = vo.toFixed(2);
+    $('scopeAmpVal').textContent  = io.toFixed(3);
+    $('scopeWattVal').textContent = wo.toFixed(2);
 
     const b14 = r.at(14), b17 = r.at(17);
     const setV = parseFloat($('vs').value) || 0;
@@ -799,7 +897,7 @@
   }
 
   /* =========================================================================
-     SCOPE
+     SCOPE (V, A, W)
      ========================================================================= */
   function drawScope() {
     const c = $('scopeCanvas'), x = c.getContext('2d'), w = c.width, h = c.height;
@@ -807,7 +905,12 @@
     x.strokeStyle = '#1e2a36'; x.lineWidth = .8;
     for (let i = 0; i <= 10; i++) { const px = (i / 10) * w; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, h); x.stroke(); }
     for (let i = 0; i <= 6; i++)  { const py = (i / 6) * h;  x.beginPath(); x.moveTo(0, py); x.lineTo(w, py); x.stroke(); }
-    const mv = Math.max(...vH, 5) * 1.15, mi = Math.max(...iH, 1) * 1.15;
+    
+    // Auto-scale
+    const mv = Math.max(...vH, 5) * 1.15;
+    const mi = Math.max(...iH, 1) * 1.15;
+    const mw = Math.max(...wH, 10) * 1.15;
+
     const pl = (a, m, col) => {
       x.strokeStyle = col; x.lineWidth = 2.2; x.beginPath();
       a.forEach((v, i) => {
@@ -816,8 +919,10 @@
       });
       x.stroke();
     };
-    pl(vH, mv, '#ffd966');
-    pl(iH, mi, '#3fcb6b');
+    
+    pl(vH, mv, '#ffd966'); // Yellow - Volt
+    pl(iH, mi, '#3fcb6b'); // Green - Amp
+    pl(wH, mw, '#f87171'); // Red - Watt
   }
 
   /* =========================================================================
@@ -1000,6 +1105,28 @@
     b.classList.toggle('on', interfaceLocked);
   }
 
+
+  /* =========================================================================
+     COMPACT MODE
+     ========================================================================= */
+  const COMPACT_STORAGE_KEY = 'dpsmaster_compact_mode';
+
+  function setCompactMode(enabled) {
+    const active = !!enabled;
+    $('dpsWindow').classList.toggle('compact', active);
+    const btn = $('compactBtn');
+    btn.classList.toggle('on', active);
+    btn.textContent = active ? '▣ Full View' : '▣ Compact';
+    btn.title = active ? 'Switch to full-size layout' : 'Switch to compact layout';
+    try { localStorage.setItem(COMPACT_STORAGE_KEY, active ? '1' : '0'); } catch (e) {}
+    // Redraw the scope after its canvas/container dimensions have changed.
+    requestAnimationFrame(() => drawScope());
+  }
+
+  function toggleCompactMode() {
+    setCompactMode(!$('dpsWindow').classList.contains('compact'));
+  }
+
   /* =========================================================================
      INIT
      ========================================================================= */
@@ -1009,6 +1136,7 @@
   renderPresets();
   updateUIFromBootPreset();
   updateRemoteUI();
+  setCompactMode(localStorage.getItem(COMPACT_STORAGE_KEY) === '1');
   setConnStatus('Ready. Checking for saved port…', '');
 
   window.addEventListener('load', () => {
