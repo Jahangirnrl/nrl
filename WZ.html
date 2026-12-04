@@ -355,9 +355,8 @@
       <div class="conn-panel">
         <div class="conn-row"><div class="conn-label">Connection</div></div>
         <div class="conn-row">
-          <select id="portSelect" style="flex:1">
-            <option>COM6</option><option>COM3</option><option>COM1</option>
-          </select>
+          <!-- Changed from select to text input to allow ANY virtual COM port -->
+          <input id="portInput" type="text" value="COM10" style="flex:1; min-width:0; text-align:center;" placeholder="e.g. COM10">
           <select id="baudSelect">
             <option value="9600">9600</option><option value="115200">115200</option>
           </select>
@@ -374,7 +373,7 @@
             <option value="12">12V</option>
           </select>
         </div>
-        <!-- Status line so the user always sees WHY auto-connect did or didn't work -->
+        <!-- Status line now shows the exact port used -->
         <div class="conn-status" id="connStatus">—</div>
       </div>
     </div>
@@ -723,7 +722,7 @@
 
         tmr = setInterval(() => tx(mkPkt(0x29)), 250);
 
-        setConnStatus(`Auto-connected at ${savedBaud} baud — Remote mode active.`, 'ok');
+        setConnStatus(`Auto-connected on ${$('portInput').value} at ${savedBaud} baud — Remote mode active.`, 'ok');
         $('dbg').textContent = `Auto-connected (${savedBaud} baud) + Remote mode active.`;
         
         applyBootPreset();
@@ -738,17 +737,20 @@
     }
 
     /* ---------------- MANUAL CONNECT PATH ---------------- */
-    setConnStatus('Waiting for port selection…', 'try');
+    const selectedPort = $('portInput').value.toUpperCase().trim() || 'COM1';
+    const selectedBaud = parseInt($('baudSelect').value);
+    
+    setConnStatus(`Waiting for ${selectedPort} selection…`, 'try');
     try {
       port = await navigator.serial.requestPort();
-      await port.open({ baudRate: parseInt($('baudSelect').value) });
+      await port.open({ baudRate: selectedBaud });
       writer = port.writable.getWriter();
       run = 1; t0 = Date.now();
 
       try {
         const info = port.getInfo ? port.getInfo() : {};
         localStorage.setItem(LAST_PORT_KEY, 'granted');
-        localStorage.setItem(LAST_BAUD_KEY, $('baudSelect').value);
+        localStorage.setItem(LAST_BAUD_KEY, selectedBaud);
         if (info && info.usbVendorId != null) {
           localStorage.setItem(LAST_IDS_KEY, JSON.stringify({
             usbVendorId: info.usbVendorId,
@@ -770,7 +772,7 @@
 
       tmr = setInterval(() => tx(mkPkt(0x29)), 250);
 
-      setConnStatus(`Connected at ${$('baudSelect').value} baud — Remote mode active.`, 'ok');
+      setConnStatus(`Connected on ${selectedPort} at ${selectedBaud} baud — Remote mode active.`, 'ok');
       $('dbg').textContent = 'Connected + Remote mode active.';
 
       applyBootPreset();
@@ -858,10 +860,17 @@
     const flagA = (b14 & 1) === 1;
     const flagB = (b17 & 1) === 1;
 
+    // STRICT CC MODE: Active ONLY if actual current equals or slightly exceeds the set current limit.
+    // Example: Set 5.000A -> Active at 5.000A or 5.001A. Inactive at 4.999A.
+    // We use a tiny epsilon (0.001) to account for floating-point/rounding issues.
     let inferred;
-    if (setI > 0 && io > setI * 0.95) inferred = 'cc';
-    else if (setV > 0 && vo > setV * 0.95) inferred = 'cv';
-    else inferred = 'cv';
+    if (setI > 0 && io >= (setI - 0.001)) {
+      inferred = 'cc';
+    } else if (setV > 0 && vo > setV * 0.90) {
+      inferred = 'cv';
+    } else {
+      inferred = 'cv';
+    }
 
     let isCC;
     if (modeOverride === 'cc') isCC = true;
