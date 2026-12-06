@@ -19,17 +19,62 @@
       position: relative;
     }
     .out-val {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-shadow: none !important;
-    }
+  display: flex !important;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 0;          /* neutralise inherited font-size; digits use their own px */
+  letter-spacing: 0;     /* gap handled per-digit */
+  line-height: 1;
+  min-height: 52px;
+}
+.out-meter { display: flex; flex-direction: column; justify-content: center; }
+
+/* Make digits a bit larger than the default 22x40 for the big output area */
+/*.out-val .seg7-digit { width: 26px; height: 48px; margin: 0 1px; }*/
+.out-val .seg7-digit { 
+  width: 26px; 
+  height: 48px; 
+  margin: 0 2px; /* adds a tiny space between digits */
+}
+
+.out-val .seg7-digit span { border-radius: 3px; }
+.out-val .seg7-digit .a { top: 0;    left: 4px; width: 18px; height: 4px; }
+.out-val .seg7-digit .g { top: 22px; left: 4px; width: 18px; height: 4px; }
+.out-val .seg7-digit .d { bottom: 0; left: 4px; width: 18px; height: 4px; }
+.out-val .seg7-digit .f { top: 2px;    left: 0; width: 4px; height: 20px; }
+.out-val .seg7-digit .b { top: 2px;    right: 0; width: 4px; height: 20px; }
+.out-val .seg7-digit .e { bottom: 2px; left: 0; width: 4px; height: 20px; }
+.out-val .seg7-digit .c { bottom: 2px; right: 0; width: 4px; height: 20px; }
+.out-val .seg7-dot { width: 6px; height: 6px; margin: 0 2px 4px; }
+
+/* Unit label vertical centering */
+.out-val .out-unit { font-size: 22px; color: #99b8d6; margin-left: 8px; align-self: center; }
+
+
+.dps-window.compact .out-val { min-height: 34px; }
+.dps-window.compact .out-val .seg7-digit { width: 17px; height: 32px; }
+.dps-window.compact .out-val .seg7-digit .a,
+.dps-window.compact .out-val .seg7-digit .g,
+.dps-window.compact .out-val .seg7-digit .d { width: 11px; height: 3px; left: 3px; }
+.dps-window.compact .out-val .seg7-digit .g { top: 15px; }
+.dps-window.compact .out-val .seg7-digit .f,
+.dps-window.compact .out-val .seg7-digit .b,
+.dps-window.compact .out-val .seg7-digit .e,
+.dps-window.compact .out-val .seg7-digit .c { width: 3px; height: 13px; }
+.dps-window.compact .out-val .seg7-digit .b,
+.dps-window.compact .out-val .seg7-digit .c { right: 0; }
+.dps-window.compact .out-val .seg7-digit .f,
+.dps-window.compact .out-val .seg7-digit .e { left: 0; }
+.dps-window.compact .out-val .seg7-dot { width: 4px; height: 4px; margin: 0 1px 2px; }
+.dps-window.compact .out-val .out-unit { font-size: 14px; margin-left: 4px; }
+
+
     #outVolt { color: #00ff6a !important; }
     #outAmp  { color: #ffd400 !important; }
 
     /* Offline 7-Segment LED Geometry */
     .seg7-digit {
-      position: relative;
+      position: center;
       width: 22px;
       height: 40px;
       display: inline-block;
@@ -38,9 +83,19 @@
     .seg7-digit span {
       position: absolute;
       background: currentColor;
-      opacity: 0.10;
+      opacity: 0.05;
       border-radius: 2px;
     }
+
+/*    .seg7-digit span {
+  position: absolute;
+  background: currentColor;
+  opacity: 0.05;  Makes ghost segments very faint 
+  border-radius: 2px;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}*/
+
     .seg7-digit span.on {
       opacity: 1;
     }
@@ -115,7 +170,7 @@
     .scope-legend {
       display: flex; gap: 8px; font-family: monospace; font-size: 9px;
     }
-    .scope-canvas { width: 100%; height: 120px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+    .scope-canvas { width: 100%; height: 160px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
     
     /* Live values row */
     .scope-live-values {
@@ -458,7 +513,7 @@ AC-0B-FB-CF-B7-0D
   <div class="top-bar">
     <!-- <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div></div> -->
     <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div>
-    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.1  </span>
+    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.2  </span>
 </div>
     <div class="top-right">
       <button class="compact-btn" id="compactBtn" type="button" onclick="toggleCompactMode()">▣ Compact</button>
@@ -621,6 +676,54 @@ AC-0B-FB-CF-B7-0D
 </div>
 
 <script>
+
+  /* =========================================================================
+   7-SEGMENT DIGIT RENDERER
+   ========================================================================= */
+// Segment map: which of a,b,c,d,e,f,g are ON for each digit 0-9
+const SEG_MAP = {
+  '0': 'abcdef',   // no g
+  '1': 'bc',
+  '2': 'abged',    // a,b,g,e,d
+  '3': 'abgcd',    // a,b,g,c,d
+  '4': 'fgbc',     // f,g,b,c
+  '5': 'afgcd',    // a,f,g,c,d
+  '6': 'afgecd',   // a,f,g,e,c,d
+  '7': 'abc',
+  '8': 'abcdefg',
+  '9': 'abcdfg',   // a,b,c,d,f,g
+  '-': 'g',
+  ' ': ''
+};
+
+/**
+ * Build 7-seg HTML for a numeric string.
+ * @param {string} str        e.g. "05.00" or "1.234"
+ * @param {string} color      CSS color for currentColor
+ * @param {string} extraClass optional class on wrapper
+ */
+function seg7(str, color, extraClass) {
+  let html = `<span class="out-val" style="color:${color};gap:2px;">`;
+  for (const ch of str) {
+    if (ch === '.') {
+      html += `<span class="seg7-dot"></span>`;
+    } else {
+      const on = SEG_MAP[ch] || '';
+      html += `<span class="seg7-digit">`;
+      for (const seg of 'abcdefg') {
+        html += `<span class="${seg}${on.includes(seg) ? ' on' : ''}"></span>`;
+      }
+      html += `</span>`;
+    }
+  }
+  return html + `</span>`;
+}
+
+
+
+
+
+
   /* =========================================================================
      GLOBAL STATE
      ========================================================================= */
@@ -880,8 +983,8 @@ AC-0B-FB-CF-B7-0D
 
         tmr = setInterval(() => tx(mkPkt(0x29)), 250);
 
-        setConnStatus(`Auto-connected on ${$('portInput').value} at ${savedBaud} baud — Remote mode active.`, 'ok');
-        $('dbg').textContent = `Auto-connected (${savedBaud} baud) + Remote mode active.`;
+        setConnStatus(`Auto-connected on ${$('portInput').value} at ${savedBaud} baud Rate.`, 'ok');
+        $('dbg').textContent = `Auto-connected (${savedBaud} baud) + .`;
         
         applyBootPreset();
       } catch (e) {
@@ -929,8 +1032,8 @@ AC-0B-FB-CF-B7-0D
 
       tmr = setInterval(() => tx(mkPkt(0x29)), 250);
 
-      setConnStatus(`Connected on ${selectedPort} at ${selectedBaud} baud — Remote mode active.`, 'ok');
-      $('dbg').textContent = 'Connected + Remote mode active.';
+      setConnStatus(`Connected on ${selectedPort} at ${selectedBaud} baud Rate.`, 'ok');
+      $('dbg').textContent = 'Connected + .';
 
       applyBootPreset();
     } catch (e) {
@@ -1018,7 +1121,15 @@ AC-0B-FB-CF-B7-0D
     $('outVolt').innerHTML = vo.toFixed(2).padStart(5, '0') + '<span class="out-unit">V</span>';
     $('outAmp').innerHTML  = io.toFixed(3) + '<span class="out-unit">A</span>';
     $('vinLabel').textContent = 'Vin: ' + vi.toFixed(2) + ' V';
-    $('wDisplay').textContent = wo.toFixed(2);
+
+    $('outVolt').innerHTML =
+    seg7(vo.toFixed(2).padStart(5, '0'), '#00ff6a') +
+    '<span class="out-unit">V</span>';
+
+    $('outAmp').innerHTML =
+    seg7(io.toFixed(3), '#ffd400') +
+    '<span class="out-unit">A</span>';
+
 
     const maxV = 30, maxI = 5.0, maxW = 150;
     $('meterVoltBar').style.width = Math.min(100, (vo / maxV) * 100) + '%';
