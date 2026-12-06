@@ -2614,7 +2614,8 @@ function seg7(str, color, extraClass) {
 
 
 
-   const ESP_INFO_URL = ['http://192.168.0', '150/api/info'].join('.');
+   // const ESP_INFO_URL = ['http://192.168.0', '150/api/info'].join('.');
+   const ESP_INFO_URL = `http://${new URLSearchParams(location.search).get('ip') || 'wz5005.local'}/api/info`;
 
   function setNetField(label, text, color = '#eaf0f8') {
     document.querySelectorAll('.net-item').forEach(row => {
