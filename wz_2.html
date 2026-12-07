@@ -2,24 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>PSU WZ5005</title>
+  <title>WZ5005</title>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADp0lEQVR42u1bz2vUQBTOP6MgHoTexIMeCr0JHroH0ZNSl96qKIpFiiiiUtGDF/EHUqHoQe1tQaRFVnpRoYosoogHKdR2293ttttuszvm22Yhm7xJJrsv2dDJB4+QSTKZ92XmmzczGcMIwL4zy7BByyYty1u2ZJlpmUiYmXbZ8nZZUWaja9iOZy0rJNBZVSvYPoR2fsBmUuwRgy8Dqs5nElrFOZpIRsV5scct41ftTQ0IMD3NwRa8vAbOOzWhg4CsRs63Lev8+gUNCSi0aoEdMAhNbdCwoyZdCZjUTfw8YmjY8bOuBCwZmvT90pjA0Nj5lqUEpARILhy9WBRzX7dFtdZsHXHO+WIqf2calwWVXUoAHnQC55wEUPm707jgV3YpAWDPCbPRFPvP8jiPfJCfE+0vFgWQb2gCFn7XPRmduL7GQgDycQPvS1QNmJ7b9GQ0/nydhQDk4wbex6EBbmzVm2Lo6mp4AmSF5CAgCnJn5mvk17/yrNJdLyCrphwEcDeviRfrpPOvPtS67wYpoeIQQu58j0+sks7/WtwRB8/1GAiF/VKn75bErZfV1jGumvX5Z50k4NSdUu+RYJi2CsedwHnU2vI4t0E6f+91lScUDlPYlXKj4z6cRymAow/LpPOzC9t8YwHV6nr5aYUsDNKjEMDDYyviX6nhyae80RDHLhX5CFAVLFk7RHoUApj7tEW+b+xRhX80GPTFTt5e843CcJ1TAN1a08bU+81ohsNBbfbNx5ovAbjOJYDDN2myv//ZiW4+wK/QRy4UlWJx3MchgHCUAoiJjAC/anv/rbc6fiMKift6FUBUcQqy7paNAD/hWiyangJdm/LWGNzXiwBC3ChADGOZEqO+3HmiUBWrGzowstw6qtyvIoDo1spEfugG0R3GQgDVducL3rH7k9yuNuCocr+KACKwoYBAKLZJUUoIKQyN7467cVRBkAAipKWAEDjWWWFKCN1496WzPeI8CH4CiMGMSnAVCwGUgLkx8qBz9IVzP/gJIIaxGM5SwPC3L+sClBC28eMvHYggXQY/AcREBgVMfPRtYYQSwjZuTNMFQ7oMMgHEFBYFTHn1dWVIJoSYdDw0Sj+DdFxXFUBMXlL392VhRFUIgwYhsgiOEsBETYurCmGQKFFzdjIBTNTCCOdymepzia4BvSyYqj6XqMXR9P+AlAB9CND+Jyntf5PT/kdJ7X+V1f5nab1/l9d+w0S6ZSbdNJVum0s3TqZbZ9PN0/pun/8Py+9MMZNhW/gAAAAASUVORK5CYII=">
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; user-select: none; }
-    body { background: #080D16; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    body { background: #080D16; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 24px; overflow-x: hidden; }
     .dps-window {
-      width: 920px;
+      width: 950px;
+      zoom: 1.20;
+      max-width: calc((100vw - 48px) / 1.20);
       background: linear-gradient(145deg, #313e4e, #1e2a36);
       border-radius: 18px;
       box-shadow: 0 25px 40px rgba(0, 0, 0, .8), inset 0 0 8px rgba(255, 255, 255, .08);
-      padding: 12px 16px 14px;
+      padding: 12px 12px 10px;
       border: 1px solid #5b6f82;
     }
 
-    .out-meter {
-      position: relative;
-    }
-    .out-val {
+.out-meter {
+  position: relative;
+}
+.out-val {
   display: flex !important;
   justify-content: flex-end;
   align-items: center;
@@ -35,7 +37,7 @@
 .out-val .seg7-digit { 
   width: 26px; 
   height: 48px; 
-  margin: 0 2px; /* adds a tiny space between digits */
+  margin: 0 3px; /* adds a tiny space between digits */
 }
 
 .out-val .seg7-digit span { border-radius: 3px; }
@@ -88,15 +90,6 @@
       border-radius: 2px;
     }
 
-/*    .seg7-digit span {
-  position: absolute;
-  background: currentColor;
-  opacity: 0.05;  Makes ghost segments very faint 
-  border-radius: 2px;
-  box-sizing: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.5);
-}*/
-
     .seg7-digit span.on {
       opacity: 1;
     }
@@ -123,19 +116,6 @@
       margin-left: 6px;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .logo-area {
       display: flex; align-items: center; gap: 8px; background: #1e2833; padding: 5px 12px 5px 7px;
@@ -153,8 +133,7 @@
     }
     .lock-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
     .lock-btn.on { background: #d97706; border-color: #fbbf24; color: #000; box-shadow: 0 0 10px #f59e0b; }
-    .win-controls { display: flex; gap: 12px; color: #8f9eb0; font-size: 15px; font-weight: 600; }
-
+    
     .main-panel { display: grid; grid-template-columns: 300px 1fr; gap: 12px; margin-bottom: 6px; }
     .left-col { display: flex; flex-direction: column; gap: 10px; }
     
@@ -171,7 +150,7 @@
     .scope-legend {
       display: flex; gap: 8px; font-family: monospace; font-size: 9px;
     }
-    .scope-canvas { width: 100%; height: 160px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+    .scope-canvas { width: 100%; height: 190px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
     
     /* Live values row */
     .scope-live-values {
@@ -188,6 +167,84 @@
     .conn-panel {
       background: #181f26; border-radius: 9px; border: 1px solid #506273;
       padding: 10px 12px; box-shadow: inset 0 0 6px #0b1117;
+    }
+
+    /* Compact full-width connection bar below the main control area */
+    .conn-panel-bottom {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      margin-top: 2px;
+    }
+    .conn-panel-bottom .conn-row {
+      margin: 0;
+      flex-wrap: nowrap;
+      gap: 5px;
+    }
+    .conn-panel-bottom .conn-label {
+      width: auto;
+      white-space: nowrap;
+      font-size: 10px;
+    }
+    .conn-panel-bottom .conn-device-row {
+      flex: 0 1 260px;
+      min-width: 205px;
+    }
+    .conn-panel-bottom .conn-device-row input {
+      flex: 0 0 76px !important;
+      width: 76px;
+    }
+    .conn-panel-bottom .conn-device-row select {
+      flex: 0 0 76px;
+    }
+    .conn-panel-bottom .conn-extra-row {
+      flex: 0 1 205px;
+      min-width: 170px;
+    }
+    .conn-panel-bottom .conn-extra-row select {
+      min-width: 75px;
+    }
+    .conn-panel-bottom .connect-btn {
+      white-space: nowrap;
+      padding: 4px 10px;
+    }
+    .conn-panel-bottom .conn-status {
+      flex: 1 1 180px;
+      min-width: 130px;
+      margin: 0;
+      min-height: 23px;
+      padding: 3px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 1150px) {
+      .dps-window:not(.compact) {
+        zoom: 1.08;
+        max-width: calc((100vw - 32px) / 1.08);
+      }
+      body { padding: 16px; }
+    }
+    @media (max-width: 780px) {
+      .dps-window:not(.compact) {
+        zoom: 1;
+        width: 100%;
+        max-width: 100%;
+      }
+      body { padding: 8px; }
+    }
+
+    @media (max-width: 780px) {
+      .conn-panel-bottom {
+        flex-wrap: wrap;
+        gap: 5px 8px;
+      }
+      .conn-panel-bottom .conn-status {
+        flex-basis: 100%;
+      }
     }
     .conn-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
     .conn-label { width: 64px; font-size: 11px; font-weight: 600; color: #cbd7e4; text-shadow: 0 1px 1px #000; }
@@ -242,6 +299,38 @@ body.compact .net-split {
   border-bottom: 1px solid #2c4052;
   padding-bottom: 4px;
 }
+
+/* Timer and reset counter share the unused space in the panel heading */
+.net-title-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+}
+.net-title-label {
+  justify-self: start;
+  white-space: nowrap;
+}
+.net-head-counter {
+  justify-self: center;
+  transform: translateX(50px);
+  color: #36d399;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.net-head-time {
+  justify-self: end;
+  color: #62c5fd;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1;
+}
   .net-split {
   display: grid;
   grid-template-columns: 1fr;
@@ -267,9 +356,15 @@ body.compact .net-split {
   font-size: 11px;
   text-align: right;
   white-space: nowrap;
+}
+#infoConnTime {
+  color: #62c5fd;
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
 
-  Matrix-Clock-1
-AC-0B-FB-CF-B7-0D
+
+
 }
     .right-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
@@ -469,6 +564,9 @@ AC-0B-FB-CF-B7-0D
     .dps-window.compact .scope-canvas { height: 70px; }
     .dps-window.compact .scope-live-item { font-size: 9px; padding: 1px 0; }
     .dps-window.compact .conn-panel { padding: 6px 7px; }
+    .dps-window.compact .conn-panel-bottom { padding: 4px 7px; gap: 6px; }
+    .dps-window.compact .conn-panel-bottom .conn-label { font-size: 9px; }
+    .dps-window.compact .conn-panel-bottom .conn-status { min-height: 20px; font-size: 9px; }
     .dps-window.compact .conn-row { gap: 4px; margin-bottom: 4px; }
     .dps-window.compact .conn-label { width: 58px; font-size: 10px; }
     .dps-window.compact select,
@@ -514,12 +612,12 @@ AC-0B-FB-CF-B7-0D
   <div class="top-bar">
     <!-- <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div></div> -->
     <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div>
-    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.2  </span>
+    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.5  </span>
 </div>
     <div class="top-right">
       <button class="compact-btn" id="compactBtn" type="button" onclick="toggleCompactMode()">▣ Compact</button>
       <button class="lock-btn" id="lockBtn" onclick="toggleLock()">🔒 Lock</button>
-      <div class="win-controls"><span>—</span><span>□</span><span>✕</span></div>
+      
     </div>
   </div>
 
@@ -548,34 +646,13 @@ AC-0B-FB-CF-B7-0D
         </div>
       </div>
 
-      <div class="conn-panel">
-        <div class="conn-row"><div class="conn-label">Connection</div></div>
-        <div class="conn-row">
-          <!-- Changed from select to text input to allow ANY virtual COM port -->
-          <input id="portInput" type="text" value="COM12" style="flex:1; min-width:0; text-align:center;" placeholder="e.g. COM12">
-          <select id="baudSelect">
-            <option value="9600">9600</option><option value="115200">115200</option>
-          </select>
-          <button class="connect-btn" id="connectBtn">Connect</button>
-        </div>
-        <div class="conn-row">
-          <span style="font-size:11px;color:#adc5df">Addr</span>
-          <input id="addrInput" type="number" value="1" min="1" max="255" style="width:40px">
-          <span style="font-size:11px;color:#adc5df;margin-left:4px">Boot</span>
-          <select id="bootPresetSelect" style="flex:1">
-            <option value="last">Last Use</option>
-            <option value="3.3">3.3V</option>
-            <option value="5">5V</option>
-            <option value="12">12V</option>
-          </select>
-        </div>
-        <!-- Status line now shows the exact port used -->
-        <div class="conn-status" id="connStatus">—</div>
-      </div>
-
       <!-- DYNAMIC: Device & Network Info Panel -->
       <div class="net-panel">
-        <div class="net-title">DEVICE & NETWORK INFO</div>
+        <div class="net-title net-title-status">
+          <span class="net-title-label">DEVICE & NETWORK INFO</span>
+          <span id="infoConnResetCount" class="net-head-counter">0</span>
+          <span id="infoConnTime" class="net-head-time">00:00:00</span>
+        </div>
         <div class="net-split">
           
           <!-- Left Column: Device -->
@@ -674,6 +751,32 @@ AC-0B-FB-CF-B7-0D
       <div class="dbg" id="dbg">RX: Waiting for connection...</div>
     </div>
   </div>
+
+  <!-- Full-width compact connection controls, placed below the main controls -->
+  <div class="conn-panel conn-panel-bottom">
+    <div class="conn-row"><div class="conn-label">Connection</div></div>
+    <div class="conn-row conn-device-row">
+      <input id="portInput" type="text" value="COM12" style="flex:1; min-width:0; text-align:center;" placeholder="e.g. COM12">
+      <select id="baudSelect">
+        <option value="9600">9600</option><option value="115200">115200</option>
+      </select>
+      <button class="connect-btn" id="connectBtn">Connect</button>
+    </div>
+    <div class="conn-row conn-extra-row">
+      <span style="font-size:11px;color:#adc5df">Addr</span>
+      <input id="addrInput" type="number" value="1" min="1" max="255" style="width:40px">
+      <span style="font-size:11px;color:#adc5df;margin-left:4px">Boot</span>
+      <select id="bootPresetSelect" style="flex:1">
+        <option value="last">Last Use</option>
+        <option value="3.3">3.3V</option>
+        <option value="5">5V</option>
+        <option value="12">12V</option>
+        <!-- <option value="OFF">OFF</option> -->
+        <option value="0">OFF</option>
+      </select>
+    </div>
+    <div class="conn-status" id="connStatus">—</div>
+  </div>
 </div>
 
 <script>
@@ -721,10 +824,6 @@ function seg7(str, color, extraClass) {
 }
 
 
-
-
-
-
   /* =========================================================================
      GLOBAL STATE
      ========================================================================= */
@@ -734,7 +833,11 @@ function seg7(str, color, extraClass) {
   let interfaceLocked = false;
   let remoteHeld = false;
   let presetBusy = false;
+  let outputBusy = false;
   let presetEditMode = false;
+  let connStartTime = null; // <-- ADD THIS
+  let connTimer = null;     // <-- ADD THIS
+  let lastRxTime = 0; // <-- ADD THIS
   const $ = id => document.getElementById(id);
 
   let latestVo = 0, latestIo = 0, latestWo = 0;
@@ -747,9 +850,7 @@ function seg7(str, color, extraClass) {
      ========================================================================= */
   const PRESET_STORAGE_KEY = 'dpsmaster_presets_v1';
   const DEFAULT_PRESETS = [
-    { v: 3.3, i: 1.0 }, { v: 5.0, i: 2.0 }, { v: 9.0, i: 2.0 },
-    { v: 12.0, i: 3.0 }, { v: 19.0, i: 3.0 }, { v: 24.0, i: 2.0 },
-  ];
+    { v: 3.3, i: 1.0 }, { v: 5.0, i: 2.0 }, { v: 9.0, i: 2.0 }, { v: 12.0, i: 3.0 }, { v: 19.0, i: 3.0 }, { v: 24.0, i: 2.0 }, { v: 0.0, i: 0.0 } ];
   let presets = loadPresets();
   function loadPresets() {
     try {
@@ -841,9 +942,116 @@ function seg7(str, color, extraClass) {
     el.className = 'conn-status' + (cls ? ' ' + cls : '');
   }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // /* =========================================================================
+  //    BOOT PRESET LOGIC
+  //    ========================================================================= */
+  // function updateUIFromBootPreset() {
+  //   const savedVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+  //   $('bootPresetSelect').value = savedVal;
+  //   if (savedVal === 'last') return;
+    
+  //   let targetIdx = -1;
+  //   if (savedVal === '3.3') targetIdx = 0;
+  //   if (savedVal === '5')   targetIdx = 1;
+  //   if (savedVal === '12')  targetIdx = 3;
+  //   if (savedVal === '0')   targetIdx = 6;
+
+  //   if (targetIdx >= 0 && presets[targetIdx]) {
+  //     $('vs').value = presets[targetIdx].v.toFixed(2);
+  //     $('is').value = presets[targetIdx].i.toFixed(3);
+  //   }
+  // }
+
+  // $('bootPresetSelect').addEventListener('change', (e) => {
+  //   const val = e.target.value;
+  //   localStorage.setItem(BOOT_PRESET_KEY, val);
+  //   updateUIFromBootPreset();
+
+  //   if (port && remoteHeld && val !== 'last' && !presetBusy) {
+  //     let targetIdx = -1;
+  //     if (val === '3.3') targetIdx = 0;
+  //     if (val === '5')   targetIdx = 1;
+  //     if (val === '12')  targetIdx = 3;
+  //     if (val === '0')   targetIdx = 6;
+      
+  //     if (targetIdx >= 0 && presets[targetIdx]) {
+  //       setPre(presets[targetIdx].v, presets[targetIdx].i);
+  //     }
+  //   }
+  // });
+
+  // function applyBootPreset() {
+  //   const bootVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+  //   if (bootVal === 'last') return;
+
+  //   let targetIdx = -1;
+  //   if (bootVal === '3.3') targetIdx = 0;
+  //   if (bootVal === '5')   targetIdx = 1;
+  //   if (bootVal === '12')  targetIdx = 3;
+  //   if (bootVal === '0')   targetIdx = 6;
+
+  //   if (targetIdx >= 0 && presets[targetIdx]) {
+  //     setTimeout(() => {
+  //       if (port && remoteHeld && !presetBusy) {
+  //         setPre(presets[targetIdx].v, presets[targetIdx].i);
+  //       }
+  //     }, 600);
+  //   }
+  // }
+
+
+
+
+
+
+
+
+
   /* =========================================================================
-     BOOT PRESET LOGIC
+     BOOT PRESET LOGIC / NEW FOR 0,0 OR OFF 
      ========================================================================= */
+  async function turnOutputOff() {
+    if (!port || !remoteHeld || outputBusy) return;
+    const btn = $('startBtn');
+    outputBusy = true;
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+
+    try {
+      await tx(mkPkt(0x22, Array.of(0)));
+      on = 0;
+      btn.textContent = 'START';
+      btn.classList.remove('on');
+    } catch (e) {
+      $('dbg').textContent = 'Boot OFF command failed: ' + (e.message || e);
+    } finally {
+      outputBusy = false;
+      btn.style.opacity = '';
+      updateRemoteUI();
+    }
+  }
+
   function updateUIFromBootPreset() {
     const savedVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
     $('bootPresetSelect').value = savedVal;
@@ -853,6 +1061,7 @@ function seg7(str, color, extraClass) {
     if (savedVal === '3.3') targetIdx = 0;
     if (savedVal === '5')   targetIdx = 1;
     if (savedVal === '12')  targetIdx = 3;
+    if (savedVal === '0')   targetIdx = 6;
 
     if (targetIdx >= 0 && presets[targetIdx]) {
       $('vs').value = presets[targetIdx].v.toFixed(2);
@@ -860,19 +1069,25 @@ function seg7(str, color, extraClass) {
     }
   }
 
-  $('bootPresetSelect').addEventListener('change', (e) => {
+  $('bootPresetSelect').addEventListener('change', async (e) => {
     const val = e.target.value;
     localStorage.setItem(BOOT_PRESET_KEY, val);
     updateUIFromBootPreset();
 
     if (port && remoteHeld && val !== 'last' && !presetBusy) {
+      // If OFF is selected, turn output off directly without triggering setPre's 6s auto-start
+      if (val === '0') {
+        await turnOutputOff();
+        return;
+      }
+
       let targetIdx = -1;
       if (val === '3.3') targetIdx = 0;
       if (val === '5')   targetIdx = 1;
       if (val === '12')  targetIdx = 3;
       
       if (targetIdx >= 0 && presets[targetIdx]) {
-        setPre(presets[targetIdx].v, presets[targetIdx].i);
+        await setPre(presets[targetIdx].v, presets[targetIdx].i);
       }
     }
   });
@@ -881,19 +1096,49 @@ function seg7(str, color, extraClass) {
     const bootVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
     if (bootVal === 'last') return;
 
+    // If OFF is selected on boot, ensure output is OFF and skip setPre()
+    if (bootVal === '0') {
+      setTimeout(async () => {
+        if (port && remoteHeld && !presetBusy) {
+          await turnOutputOff();
+        }
+      }, 600);
+      return;
+    }
+
     let targetIdx = -1;
     if (bootVal === '3.3') targetIdx = 0;
     if (bootVal === '5')   targetIdx = 1;
     if (bootVal === '12')  targetIdx = 3;
 
     if (targetIdx >= 0 && presets[targetIdx]) {
-      setTimeout(() => {
+      setTimeout(async () => {
         if (port && remoteHeld && !presetBusy) {
-          setPre(presets[targetIdx].v, presets[targetIdx].i);
+          await setPre(presets[targetIdx].v, presets[targetIdx].i);
         }
       }, 600);
     }
   }
+
+
+//--------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   /* =========================================================================
      CONNECTION
@@ -923,6 +1168,15 @@ function seg7(str, color, extraClass) {
   }
 
   async function connectSerial({ auto }) {
+
+      // --- ADD THIS FIX: Ensure the port is actually closed before trying to open it ---
+    if (port) {
+      try { await port.close(); } catch(e) {}
+      port = writer = reader = null;
+    }
+    // --------------------------------------------------------------------------------
+
+
     if (auto) {
       setConnStatus('Auto-connecting to saved port…', 'try');
 
@@ -980,6 +1234,7 @@ function seg7(str, color, extraClass) {
 
         remoteHeld = true;
         updateRemoteUI();
+        lastRxTime = Date.now(); // <-- ADD THIS to reset the watchdog timer
         await tx(mkPkt(0x20, Array.of(1)));
 
         tmr = setInterval(() => tx(mkPkt(0x29)), 250);
@@ -1029,6 +1284,7 @@ function seg7(str, color, extraClass) {
 
       remoteHeld = true;
       updateRemoteUI();
+      lastRxTime = Date.now(); // <-- Ensure watchdog resets  //11111
       await tx(mkPkt(0x20, Array.of(1)));
 
       tmr = setInterval(() => tx(mkPkt(0x29)), 250);
@@ -1078,6 +1334,7 @@ function seg7(str, color, extraClass) {
   function parse(r) {
     // DYNAMIC INFO HANDLER (Command 0x99)
     if (r.at(2) === 0x99) {
+      lastRxTime = Date.now(); // <-- Watchdog sees Network Info packets
       try {
         // Convert ASCII bytes back to string, strip trailing nulls/spaces
         const rawStr = String.fromCharCode(...r.slice(3, 19)).replace(/\0/g, '').trim();
@@ -1088,6 +1345,7 @@ function seg7(str, color, extraClass) {
           const k = key.trim().toLowerCase();
           if (k === 'ssid') $('infoSsid').textContent = val.trim();
           if (k === 'rssi') $('infoRssi').textContent = val.trim();
+          // if (k === 'ip')$('infoIp').textContent = val.trim();
           if (k === 'ip') $('infoIp').textContent = val.trim();
           if (k === 'mac') $('infoMac').textContent = val.trim();
           if (k === 'fw') $('infoFw').textContent = val.trim();
@@ -1099,6 +1357,7 @@ function seg7(str, color, extraClass) {
     }
 
     if (r.at(2) !== 0x29) return;
+     lastRxTime = Date.now(); // <-- Watchdog sees Telemetry packets
 
     const vi = ((r.at(3) << 8) | r.at(4)) / 100;
     const vo = ((r.at(5) << 8) | r.at(6)) / 100;
@@ -1194,947 +1453,7 @@ function seg7(str, color, extraClass) {
     drawScope();
   }
 
-  /* =========================================================================
-     SCOPE (V, A, W)
-     ========================================================================= */
-  // function drawScope() {
-  //   const c = $('scopeCanvas'), x = c.getContext('2d'), w = c.width, h = c.height;
-  //   x.clearRect(0, 0, w, h);
-  //   x.strokeStyle = '#1e2a36'; x.lineWidth = .8;
-  //   for (let i = 0; i <= 10; i++) { const px = (i / 10) * w; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, h); x.stroke(); }
-  //   for (let i = 0; i <= 6; i++)  { const py = (i / 6) * h;  x.beginPath(); x.moveTo(0, py); x.lineTo(w, py); x.stroke(); }
-    
-  //   // Auto-scale
-  //   const mv = Math.max(...vH, 5) * 1.15;
-  //   const mi = Math.max(...iH, 1) * 1.15;
-  //   const mw = Math.max(...wH, 10) * 1.15;
 
-  //   const pl = (a, m, col) => {
-  //     x.strokeStyle = col; x.lineWidth = 1.2; x.beginPath();
-  //     a.forEach((v, i) => {
-  //       const px = (i / (a.length - 1)) * w, py = h - (v / m) * (h - 12) - 6;
-  //       i ? x.lineTo(px, py) : x.moveTo(px, py);
-  //     });
-  //     x.stroke();
-  //   };
-    
-  //   pl(vH, mv, '#3fcb6b'); // Green - Volt
-  //   pl(iH, mi, '#ffd966'); // Yellow - Amp
-  //   pl(wH, mw, '#f87171'); // Red - Watt
-  // }
-
-
-
-
-
-
-  // /* =========================================================================
-  //    PRO DSO OSCILLOSCOPE MONITOR (V, A, W)
-  //    ========================================================================= */
-  // let lastScopeTick = Date.now(), secPerDiv = 1.0;
-
-  // function drawScope() {
-  //   const c = $('scopeCanvas');
-  //   const dpr = window.devicePixelRatio || 1;
-  //   const w = 280, h = 120;
-
-  //   // Lock crisp HiDPI internal resolution once
-  //   if (c.width !== w * dpr || c.height !== h * dpr) {
-  //     c.width = w * dpr;
-  //     c.height = h * dpr;
-  //   }
-
-  //   const x = c.getContext('2d');
-  //   x.save();
-  //   x.scale(dpr, dpr);
-
-  //   // 1. Measure live Time/div (100 samples across 10 horizontal cols = 10 samples/div)
-  //   const now = Date.now();
-  //   const stepSec = (now - lastScopeTick) / 1000;
-  //   lastScopeTick = now;
-  //   if (stepSec > 0.02 && stepSec < 5) {
-  //     secPerDiv = secPerDiv * 0.8 + (stepSec * 10) * 0.2;
-  //   }
-
-  //   // 2. Deep Phosphor Screen Background + Subtle Vignette
-  //   const bg = x.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.65);
-  //   bg.addColorStop(0, '#0d151d');
-  //   bg.addColorStop(1, '#060a0f');
-  //   x.fillStyle = bg;
-  //   x.fillRect(0, 0, w, h);
-
-  //   const padL = 14, padR = 6, padT = 16, padB = 8;
-  //   const gw = w - padL - padR;
-  //   const gh = h - padT - padB;
-  //   const cols = 10, rows = 6;
-
-  //   // 3. Dashed Sub-Grid (10x6 divisions)
-  //   x.strokeStyle = 'rgba(56, 82, 108, 0.35)';
-  //   x.lineWidth = 0.6;
-  //   x.setLineDash([1.5, 2.5]);
-  //   for (let i = 0; i <= cols; i++) {
-  //     const px = padL + (i / cols) * gw;
-  //     x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows; i++) {
-  //     const py = padT + (i / rows) * gh;
-  //     x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
-  //   }
-  //   x.setLineDash([]);
-
-  //   // 4. Center Crosshair Axes + Fine Sub-Division Ticks
-  //   const midX = padL + gw / 2;
-  //   const midY = padT + gh / 2;
-  //   x.strokeStyle = 'rgba(94, 130, 166, 0.55)';
-  //   x.lineWidth = 0.7;
-  //   x.beginPath();
-  //   x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
-  //   x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
-  //   x.stroke();
-
-  //   // Horizontal & Vertical axis ticks (5 sub-ticks per division)
-  //   for (let i = 0; i <= cols * 5; i++) {
-  //     const tx = padL + (i / (cols * 5)) * gw;
-  //     x.beginPath(); x.moveTo(tx, midY - 1.5); x.lineTo(tx, midY + 1.5); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows * 5; i++) {
-  //     const ty = padT + (i / (rows * 5)) * gh;
-  //     x.beginPath(); x.moveTo(midX - 1.5, ty); x.lineTo(midX + 1.5, ty); x.stroke();
-  //   }
-
-  //   // Outer Graticule Frame
-  //   x.strokeStyle = '#263849';
-  //   x.lineWidth = 0.8;
-  //   x.strokeRect(padL, padT, gw, gh);
-
-  //   // 5. Auto-Scale Calculation
-  //   const mv = Math.max(...vH, 5) * 1.15;
-  //   const mi = Math.max(...iH, 1) * 1.15;
-  //   const mw = Math.max(...wH, 10) * 1.15;
-
-  //   // 6. Plot Crisp Thin Waveforms with Subtle Phosphor Glow & Live End-Dot
-  //   const plotChannel = (arr, maxVal, color) => {
-  //     x.save();
-  //     x.strokeStyle = color;
-  //     x.lineWidth = 0.85;
-  //     x.lineJoin = 'round';
-  //     x.shadowColor = color;
-  //     x.shadowBlur = 3;
-  //     x.beginPath();
-
-  //     let lastX = padL, lastY = padT + gh;
-  //     arr.forEach((val, idx) => {
-  //       const px = padL + (idx / (arr.length - 1)) * gw;
-  //       const py = padT + gh - Math.min(1, Math.max(0, val / maxVal)) * gh;
-  //       idx === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
-  //       lastX = px; lastY = py;
-  //     });
-  //     x.stroke();
-
-  //     // Live tracking dot at newest sample
-  //     x.fillStyle = color;
-  //     x.beginPath();
-  //     x.arc(lastX, lastY, 1.6, 0, Math.PI * 2);
-  //     x.fill();
-  //     x.restore();
-  //   };
-
-  //   plotChannel(wH, mw, '#f87171'); // CH3 Red - Watt
-  //   plotChannel(iH, mi, '#ffd966'); // CH2 Yellow - Amp
-  //   plotChannel(vH, mv, '#3fcb6b'); // CH1 Green - Volt
-
-  //   // 7. Left-Edge Channel Baseline Pointers (1▶ 2▶ 3▶)
-  //   x.font = '700 7px Consolas, monospace';
-  //   x.textAlign = 'left';
-  //   x.textBaseline = 'middle';
-  //   const baseY = padT + gh;
-  //   x.fillStyle = '#3fcb6b'; x.fillText('1▶', 2, baseY - 12);
-  //   x.fillStyle = '#ffd966'; x.fillText('2▶', 2, baseY - 6);
-  //   x.fillStyle = '#f87171'; x.fillText('3▶', 2, baseY);
-
-  //   // 8. Top HUD Bar: Channel Scales + Time/Div + RUN Status
-  //   x.font = '700 8.5px Consolas, monospace';
-  //   x.textBaseline = 'top';
-  //   x.textAlign = 'left';
-
-  //   x.fillStyle = '#3fcb6b';
-  //   x.fillText(`V:${(mv / rows).toFixed(2)}/d`, 4, 4);
-
-  //   x.fillStyle = '#ffd966';
-  //   x.fillText(`A:${(mi / rows).toFixed(2)}/d`, 64, 4);
-
-  //   x.fillStyle = '#f87171';
-  //   x.fillText(`W:${(mw / rows).toFixed(1)}/d`, 124, 4);
-
-  //   // Time/div + Trigger Status on Top-Right
-  //   const tLabel = secPerDiv < 1 ? `${Math.round(secPerDiv * 1000)}ms/d` : `${secPerDiv.toFixed(1)}s/d`;
-  //   x.textAlign = 'right';
-  //   x.fillStyle = '#94a3b8';
-  //   x.fillText(`T:${tLabel}`, w - 34, 4);
-
-  //   // Live RUN/STOP Pill
-  //   x.fillStyle = on ? '#22c55e' : '#eab308';
-  //   x.fillText(on ? '●RUN' : '❚❚STOP', w - 4, 4);
-
-  //   x.restore();
-  // }
-
-
-  // /* =========================================================================
-  //    HIGH-CONTRAST PRO DSO OSCILLOSCOPE MONITOR (V, A, W)
-  //    ========================================================================= */
-  // let lastScopeTick = Date.now(), secPerDiv = 1.0;
-
-  // function drawScope() {
-  //   const c = $('scopeCanvas');
-  //   const dpr = window.devicePixelRatio || 1;
-  //   const w = 280, h = 120;
-
-  //   if (c.width !== w * dpr || c.height !== h * dpr) {
-  //     c.width = w * dpr;
-  //     c.height = h * dpr;
-  //   }
-
-  //   const x = c.getContext('2d');
-  //   x.save();
-  //   x.scale(dpr, dpr);
-
-  //   // 1. Measure live Time/div
-  //   const now = Date.now();
-  //   const stepSec = (now - lastScopeTick) / 1000;
-  //   lastScopeTick = now;
-  //   if (stepSec > 0.02 && stepSec < 5) {
-  //     secPerDiv = secPerDiv * 0.8 + (stepSec * 10) * 0.2;
-  //   }
-
-  //   // 2. Deep Pure-Black Screen for Maximum Contrast
-  //   x.fillStyle = '#04070b';
-  //   x.fillRect(0, 0, w, h);
-
-  //   const padL = 14, padR = 6, padT = 16, padB = 8;
-  //   const gw = w - padL - padR;
-  //   const gh = h - padT - padB;
-  //   const cols = 10, rows = 6;
-
-  //   // 3. Crisp 10x6 Grid
-  //   x.strokeStyle = '#162330';
-  //   x.lineWidth = 0.7;
-  //   x.setLineDash([1.5, 2.5]);
-  //   for (let i = 0; i <= cols; i++) {
-  //     const px = Math.round(padL + (i / cols) * gw) + 0.5;
-  //     x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows; i++) {
-  //     const py = Math.round(padT + (i / rows) * gh) + 0.5;
-  //     x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
-  //   }
-  //   x.setLineDash([]);
-
-  //   // 4. Center Crosshair Axes + Ticks
-  //   const midX = Math.round(padL + gw / 2) + 0.5;
-  //   const midY = Math.round(padT + gh / 2) + 0.5;
-  //   x.strokeStyle = '#294056';
-  //   x.lineWidth = 0.8;
-  //   x.beginPath();
-  //   x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
-  //   x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
-  //   x.stroke();
-
-  //   for (let i = 0; i <= cols * 5; i++) {
-  //     const tx = padL + (i / (cols * 5)) * gw;
-  //     x.beginPath(); x.moveTo(tx, midY - 1.5); x.lineTo(tx, midY + 1.5); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows * 5; i++) {
-  //     const ty = padT + (i / (rows * 5)) * gh;
-  //     x.beginPath(); x.moveTo(midX - 1.5, ty); x.lineTo(midX + 1.5, ty); x.stroke();
-  //   }
-
-  //   // Outer Graticule Border
-  //   x.strokeStyle = '#324b63';
-  //   x.lineWidth = 1;
-  //   x.strokeRect(padL, padT, gw, gh);
-
-  //   // 5. Auto-Scale Calculation
-  //   const mv = Math.max(...vH, 5) * 1.15;
-  //   const mi = Math.max(...iH, 1) * 1.15;
-  //   const mw = Math.max(...wH, 10) * 1.15;
-
-  //   // 6. Plot Razor-Sharp Solid Lines (No Blur) + Faint Under-Tint
-  //   const plotChannel = (arr, maxVal, color, fillTint) => {
-  //     x.save();
-  //     x.beginPath();
-  //     let lastX = padL, lastY = padT + gh;
-
-  //     arr.forEach((val, idx) => {
-  //       const px = padL + (idx / (arr.length - 1)) * gw;
-  //       const py = padT + gh - Math.min(1, Math.max(0, val / maxVal)) * gh;
-  //       idx === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
-  //       lastX = px; lastY = py;
-  //     });
-
-  //     // Solid, sharp 1.0px stroke (shadowBlur = 0 prevents fading)
-  //     x.strokeStyle = color;
-  //     x.lineWidth = 1.0;
-  //     x.lineJoin = 'miter';
-  //     x.shadowBlur = 0;
-  //     x.stroke();
-
-  //     // Subtle translucent fill underneath for clear readability
-  //     x.lineTo(lastX, padT + gh);
-  //     x.lineTo(padL, padT + gh);
-  //     x.closePath();
-  //     x.fillStyle = fillTint;
-  //     x.fill();
-
-  //     // Crisp tracking dot at live edge
-  //     x.fillStyle = color;
-  //     x.beginPath();
-  //     x.arc(lastX, lastY, 1.8, 0, Math.PI * 2);
-  //     x.fill();
-  //     x.restore();
-  //   };
-
-  //   plotChannel(wH, mw, '#ff4545', 'rgba(255, 69, 69, 0.06)');   // CH3 Vivid Red - Watt
-  //   plotChannel(iH, mi, '#ffe600', 'rgba(255, 230, 0, 0.06)');   // CH2 Vivid Yellow - Amp
-  //   plotChannel(vH, mv, '#00ff6a', 'rgba(0, 255, 106, 0.07)');   // CH1 Vivid Green - Volt
-
-  //   // 7. Left-Edge Channel Baseline Pointers (1▶ 2▶ 3▶)
-  //   x.font = '700 7.5px Consolas, monospace';
-  //   x.textAlign = 'left';
-  //   x.textBaseline = 'middle';
-  //   const baseY = padT + gh;
-  //   x.fillStyle = '#00ff6a'; x.fillText('1▶', 2, baseY - 12);
-  //   x.fillStyle = '#ffe600'; x.fillText('2▶', 2, baseY - 6);
-  //   x.fillStyle = '#ff4545'; x.fillText('3▶', 2, baseY);
-
-  //   // 8. Top HUD Bar: High-Contrast Labels
-  //   x.font = '700 8.5px Consolas, monospace';
-  //   x.textBaseline = 'top';
-  //   x.textAlign = 'left';
-
-  //   x.fillStyle = '#00ff6a';
-  //   x.fillText(`V:${(mv / rows).toFixed(2)}/d`, 4, 4);
-
-  //   x.fillStyle = '#ffe600';
-  //   x.fillText(`A:${(mi / rows).toFixed(2)}/d`, 64, 4);
-
-  //   x.fillStyle = '#ff4545';
-  //   x.fillText(`W:${(mw / rows).toFixed(1)}/d`, 124, 4);
-
-  //   const tLabel = secPerDiv < 1 ? `${Math.round(secPerDiv * 1000)}ms/d` : `${secPerDiv.toFixed(1)}s/d`;
-  //   x.textAlign = 'right';
-  //   x.fillStyle = '#cbd5e1';
-  //   x.fillText(`T:${tLabel}`, w - 34, 4);
-
-  //   x.fillStyle = on ? '#00ff6a' : '#ffe600';
-  //   x.fillText(on ? '●RUN' : '❚❚STOP', w - 4, 4);
-
-  //   x.restore();
-  // }
-
-
-  // /* =========================================================================
-  //    HIGH-CONTRAST PRO DSO OSCILLOSCOPE MONITOR (V, A, W)
-  //    ========================================================================= */
-  // let lastScopeTick = Date.now(), secPerDiv = 1.0;
-
-  // function drawScope() {
-  //   const c = $('scopeCanvas');
-  //   const dpr = window.devicePixelRatio || 1;
-  //   const w = 280, h = 120;
-
-  //   if (c.width !== w * dpr || c.height !== h * dpr) {
-  //     c.width = w * dpr;
-  //     c.height = h * dpr;
-  //   }
-
-  //   const x = c.getContext('2d');
-  //   x.save();
-  //   x.scale(dpr, dpr);
-
-  //   // 1. Measure live Time/div
-  //   const now = Date.now();
-  //   const stepSec = (now - lastScopeTick) / 1000;
-  //   lastScopeTick = now;
-  //   if (stepSec > 0.02 && stepSec < 5) {
-  //     secPerDiv = secPerDiv * 0.8 + (stepSec * 10) * 0.2;
-  //   }
-
-  //   // 2. Deep Pure-Black Screen for Maximum Contrast
-  //   x.fillStyle = '#04070b';
-  //   x.fillRect(0, 0, w, h);
-
-  //   const padL = 14, padR = 6, padT = 16, padB = 8;
-  //   const gw = w - padL - padR;
-  //   const gh = h - padT - padB;
-  //   const cols = 10, rows = 6;
-
-  //   // 3. Crisp 10x6 Grid
-  //   x.strokeStyle = '#162330';
-  //   x.lineWidth = 0.7;
-  //   x.setLineDash([1.5, 2.5]);
-  //   for (let i = 0; i <= cols; i++) {
-  //     const px = Math.round(padL + (i / cols) * gw) + 0.5;
-  //     x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows; i++) {
-  //     const py = Math.round(padT + (i / rows) * gh) + 0.5;
-  //     x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
-  //   }
-  //   x.setLineDash([]);
-
-  //   // 4. Center Crosshair Axes + Ticks
-  //   const midX = Math.round(padL + gw / 2) + 0.5;
-  //   const midY = Math.round(padT + gh / 2) + 0.5;
-  //   x.strokeStyle = '#294056';
-  //   x.lineWidth = 0.8;
-  //   x.beginPath();
-  //   x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
-  //   x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
-  //   x.stroke();
-
-  //   for (let i = 0; i <= cols * 5; i++) {
-  //     const tx = padL + (i / (cols * 5)) * gw;
-  //     x.beginPath(); x.moveTo(tx, midY - 1.5); x.lineTo(tx, midY + 1.5); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows * 5; i++) {
-  //     const ty = padT + (i / (rows * 5)) * gh;
-  //     x.beginPath(); x.moveTo(midX - 1.5, ty); x.lineTo(midX + 1.5, ty); x.stroke();
-  //   }
-
-  //   // Outer Graticule Border
-  //   x.strokeStyle = '#324b63';
-  //   x.lineWidth = 1;
-  //   x.strokeRect(padL, padT, gw, gh);
-
-  //   // 5. Auto-Scale Calculation
-  //   const mv = Math.max(...vH, 5) * 1.15;
-  //   const mi = Math.max(...iH, 1) * 1.15;
-  //   const mw = Math.max(...wH, 10) * 1.15;
-
-  //   // 6. Plot Razor-Sharp Solid Lines (No Blur) + Faint Under-Tint
-  //   const plotChannel = (arr, maxVal, color, fillTint) => {
-  //     x.save();
-  //     x.beginPath();
-  //     let lastX = padL, lastY = padT + gh;
-
-  //     arr.forEach((val, idx) => {
-  //       const px = padL + (idx / (arr.length - 1)) * gw;
-  //       const py = padT + gh - Math.min(1, Math.max(0, val / maxVal)) * gh;
-  //       idx === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
-  //       lastX = px; lastY = py;
-  //     });
-
-  //     // Solid, sharp 1.0px stroke
-  //     x.strokeStyle = color;
-  //     x.lineWidth = 1.0;
-  //     x.lineJoin = 'miter';
-  //     x.shadowBlur = 0;
-  //     x.stroke();
-
-  //     // Subtle translucent fill underneath for clear readability
-  //     x.lineTo(lastX, padT + gh);
-  //     x.lineTo(padL, padT + gh);
-  //     x.closePath();
-  //     x.fillStyle = fillTint;
-  //     x.fill();
-
-  //     // Crisp tracking dot at live edge
-  //     x.fillStyle = color;
-  //     x.beginPath();
-  //     x.arc(lastX, lastY, 1.8, 0, Math.PI * 2);
-  //     x.fill();
-  //     x.restore();
-  //   };
-
-  //   plotChannel(wH, mw, '#ff4545', 'rgba(255, 69, 69, 0.06)');   // CH3 Vivid Red - Watt
-  //   plotChannel(iH, mi, '#ffe600', 'rgba(255, 230, 0, 0.06)');   // CH2 Vivid Yellow - Amp
-  //   plotChannel(vH, mv, '#00ff6a', 'rgba(0, 255, 106, 0.07)');   // CH1 Vivid Green - Volt
-
-  //   // 7. Left-Edge Channel Baseline Pointers (1▶ 2▶ 3▶)
-  //   x.font = '700 7.5px Consolas, monospace';
-  //   x.textAlign = 'left';
-  //   x.textBaseline = 'middle';
-  //   const baseY = padT + gh;
-  //   x.fillStyle = '#00ff6a'; x.fillText('1▶', 2, baseY - 12);
-  //   x.fillStyle = '#ffe600'; x.fillText('2▶', 2, baseY - 6);
-  //   x.fillStyle = '#ff4545'; x.fillText('3▶', 2, baseY);
-
-  //   // 8. Top HUD Bar: High-Contrast Labels
-  //   x.font = '700 8.5px Consolas, monospace';
-  //   x.textBaseline = 'top';
-  //   x.textAlign = 'left';
-
-  //   x.fillStyle = '#00ff6a';
-  //   x.fillText(`V:${(mv / rows).toFixed(2)}/d`, 4, 4);
-
-  //   x.fillStyle = '#ffe600';
-  //   x.fillText(`A:${(mi / rows).toFixed(2)}/d`, 64, 4);
-
-  //   x.fillStyle = '#ff4545';
-  //   x.fillText(`W:${(mw / rows).toFixed(1)}/d`, 124, 4);
-
-  //   // Bright Cyan Time/div Label
-  //   const tLabel = secPerDiv < 1 ? `${Math.round(secPerDiv * 1000)}ms/d` : `${secPerDiv.toFixed(1)}s/d`;
-  //   x.textAlign = 'right';
-  //   x.fillStyle = '#38bdf8';
-  //   x.fillText(`T:${tLabel}`, w - 42, 4);
-
-  //   // High-Contrast Pill Badge for RUN / STOP
-  //   const statusText = on ? '●RUN' : '❚❚STOP';
-  //   const badgeW = on ? 32 : 36;
-  //   const badgeX = w - badgeW - 3;
-  //   x.fillStyle = on ? '#00ff6a' : '#ffe600';
-  //   x.fillRect(badgeX, 2.5, badgeW, 11);
-
-  //   x.fillStyle = '#04070b';
-  //   x.textAlign = 'center';
-  //   x.fillText(statusText, badgeX + badgeW / 2, 4);
-
-  //   x.restore();
-  // }
-
-
-
-  //   /* =========================================================================
-  //    RAZOR-SHARP PRO DSO OSCILLOSCOPE MONITOR + MOUSE WHEEL/CLICK ZOOM
-  //    ========================================================================= */
-  // let lastScopeTick = Date.now(), secPerDiv = 1.0;
-  // let scopeTimeZoom = 1; // 1x, 2x, 4x, 8x (Mouse Wheel)
-  // let scopeVertZoom = 1; // 1x, 2x, 4x (Click to cycle, Double-click to reset)
-  // let scopeZoomInit = false;
-
-  // function initScopeZoom() {
-  //   if (scopeZoomInit) return;
-  //   const c = $('scopeCanvas');
-  //   if (!c) return;
-  //   scopeZoomInit = true;
-  //   c.style.cursor = 'zoom-in';
-  //   c.title = 'Scroll: Time Zoom | Click: Amplitude Zoom | Double-Click: Reset';
-
-  //   // Mouse wheel -> Horizontal Time/div Zoom (1x, 2x, 4x, 8x)
-  //   c.addEventListener('wheel', (e) => {
-  //     e.preventDefault();
-  //     if (e.deltaY < 0) {
-  //       scopeTimeZoom = Math.min(8, scopeTimeZoom * 2);
-  //     } else {
-  //       scopeTimeZoom = Math.max(1, scopeTimeZoom / 2);
-  //     }
-  //     drawScope();
-  //   }, { passive: false });
-
-  //   // Single click -> Vertical Amplitude Zoom (1x, 2x, 4x)
-  //   c.addEventListener('click', () => {
-  //     scopeVertZoom = scopeVertZoom >= 4 ? 1 : scopeVertZoom * 2;
-  //     drawScope();
-  //   });
-
-  //   // Double click -> Reset all zoom
-  //   c.addEventListener('dblclick', () => {
-  //     scopeTimeZoom = 1;
-  //     scopeVertZoom = 1;
-  //     drawScope();
-  //   });
-  // }
-
-  // function drawScope() {
-  //   initScopeZoom();
-  //   const c = $('scopeCanvas');
-  //   const dpr = window.devicePixelRatio || 1;
-  //   const w = 280, h = 120;
-
-  //   if (c.width !== w * dpr || c.height !== h * dpr) {
-  //     c.width = w * dpr;
-  //     c.height = h * dpr;
-  //   }
-
-  //   const x = c.getContext('2d');
-  //   x.save();
-  //   x.scale(dpr, dpr);
-
-  //   // 1. Measure live Time/div
-  //   const now = Date.now();
-  //   const stepSec = (now - lastScopeTick) / 1000;
-  //   lastScopeTick = now;
-  //   if (stepSec > 0.02 && stepSec < 5) {
-  //     secPerDiv = secPerDiv * 0.8 + (stepSec * 10) * 0.2;
-  //   }
-
-  //   // 2. Pure Black Screen
-  //   x.fillStyle = '#04070b';
-  //   x.fillRect(0, 0, w, h);
-
-  //   const padL = 14, padR = 6, padT = 16, padB = 8;
-  //   const gw = w - padL - padR;
-  //   const gh = h - padT - padB;
-  //   const cols = 10, rows = 6;
-
-  //   // 3. Crisp 10x6 Grid
-  //   x.strokeStyle = '#162330';
-  //   x.lineWidth = 0.7;
-  //   x.setLineDash([1.5, 2.5]);
-  //   for (let i = 0; i <= cols; i++) {
-  //     const px = Math.round(padL + (i / cols) * gw) + 0.5;
-  //     x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows; i++) {
-  //     const py = Math.round(padT + (i / rows) * gh) + 0.5;
-  //     x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
-  //   }
-  //   x.setLineDash([]);
-
-  //   // 4. Center Crosshair Axes + Ticks
-  //   const midX = Math.round(padL + gw / 2) + 0.5;
-  //   const midY = Math.round(padT + gh / 2) + 0.5;
-  //   x.strokeStyle = '#294056';
-  //   x.lineWidth = 0.8;
-  //   x.beginPath();
-  //   x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
-  //   x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
-  //   x.stroke();
-
-  //   for (let i = 0; i <= cols * 5; i++) {
-  //     const tx = padL + (i / (cols * 5)) * gw;
-  //     x.beginPath(); x.moveTo(tx, midY - 1.5); x.lineTo(tx, midY + 1.5); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows * 5; i++) {
-  //     const ty = padT + (i / (rows * 5)) * gh;
-  //     x.beginPath(); x.moveTo(midX - 1.5, ty); x.lineTo(midX + 1.5, ty); x.stroke();
-  //   }
-
-  //   // Outer Graticule Border
-  //   x.strokeStyle = '#324b63';
-  //   x.lineWidth = 1;
-  //   x.strokeRect(padL, padT, gw, gh);
-
-  //   // 5. Apply Time Zoom (Slice newest samples) & Vertical Zoom
-  //   const visibleCount = Math.max(10, Math.round(vH.length / scopeTimeZoom));
-  //   const vSlice = vH.slice(-visibleCount);
-  //   const iSlice = iH.slice(-visibleCount);
-  //   const wSlice = wH.slice(-visibleCount);
-
-  //   const mv = (Math.max(...vSlice, 5) * 1.15) / scopeVertZoom;
-  //   const mi = (Math.max(...iSlice, 1) * 1.15) / scopeVertZoom;
-  //   const mw = (Math.max(...wSlice, 10) * 1.15) / scopeVertZoom;
-
-  //   // 6. Plot Razor-Sharp Waveforms (Clipped inside graticule box)
-  //   x.save();
-  //   x.beginPath();
-  //   x.rect(padL, padT, gw, gh);
-  //   x.clip();
-
-  //   const plotChannel = (arr, maxVal, color, fillTint) => {
-  //     x.save();
-  //     x.beginPath();
-  //     let lastX = padL, lastY = padT + gh;
-
-  //     arr.forEach((val, idx) => {
-  //       const px = padL + (idx / (arr.length - 1)) * gw;
-  //       const py = padT + gh - Math.min(1, Math.max(0, val / maxVal)) * gh;
-  //       idx === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
-  //       lastX = px; lastY = py;
-  //     });
-
-  //     x.strokeStyle = color;
-  //     x.lineWidth = 1.0;
-  //     x.lineJoin = 'miter';
-  //     x.shadowBlur = 0;
-  //     x.stroke();
-
-  //     x.lineTo(lastX, padT + gh);
-  //     x.lineTo(padL, padT + gh);
-  //     x.closePath();
-  //     x.fillStyle = fillTint;
-  //     x.fill();
-
-  //     x.fillStyle = color;
-  //     x.beginPath();
-  //     x.arc(lastX, lastY, 1.8, 0, Math.PI * 2);
-  //     x.fill();
-  //     x.restore();
-  //   };
-
-  //   plotChannel(wSlice, mw, '#ff4545', 'rgba(255, 69, 69, 0.06)');
-  //   plotChannel(iSlice, mi, '#ffd400', 'rgba(255, 212, 0, 0.06)');
-  //   plotChannel(vSlice, mv, '#00ff6a', 'rgba(0, 255, 106, 0.07)');
-  //   x.restore();
-
-  //   // 7. Left-Edge Channel Baseline Pointers
-  //   x.font = '700 8px Consolas, monospace';
-  //   x.textAlign = 'left';
-  //   x.textBaseline = 'middle';
-  //   const baseY = padT + gh;
-  //   x.fillStyle = '#00ff6a'; x.fillText('1▶', 2, Math.round(baseY - 12));
-  //   x.fillStyle = '#ffd400'; x.fillText('2▶', 2, Math.round(baseY - 6));
-  //   x.fillStyle = '#ff4545'; x.fillText('3▶', 2, Math.round(baseY));
-
-  //   // 8. Top HUD Bar: Integer-Snapped Razor-Sharp Labels
-  //   x.font = '700 9px Consolas, monospace';
-  //   x.textBaseline = 'top';
-  //   x.textAlign = 'left';
-
-  //   x.fillStyle = '#00ff6a';
-  //   x.fillText(`V:${(mv / rows).toFixed(2)}/d`, 3, 3);
-
-  //   x.fillStyle = '#ffd400';
-  //   x.fillText(`A:${(mi / rows).toFixed(2)}/d`, 64, 3);
-
-  //   x.fillStyle = '#ff4545';
-  //   x.fillText(`W:${(mw / rows).toFixed(1)}/d`, 124, 3);
-
-  //   // Effective Time/div adjusted for Time Zoom
-  //   const effSecPerDiv = secPerDiv / scopeTimeZoom;
-  //   const tLabel = effSecPerDiv < 1 ? `${Math.round(effSecPerDiv * 1000)}ms/d` : `${effSecPerDiv.toFixed(1)}s/d`;
-  //   x.textAlign = 'right';
-  //   x.fillStyle = '#38e8ff';
-  //   x.fillText(`T:${tLabel}`, Math.round(w - 40), 3);
-
-  //   // High-Contrast Pill Badge for RUN / STOP
-  //   const statusText = on ? '●RUN' : '❚❚STOP';
-  //   const badgeW = on ? 32 : 36;
-  //   const badgeX = Math.round(w - badgeW - 3);
-  //   x.fillStyle = on ? '#00ff6a' : '#ffd400';
-  //   x.fillRect(badgeX, 2, badgeW, 11);
-
-  //   x.fillStyle = '#04070b';
-  //   x.textAlign = 'center';
-  //   x.fillText(statusText, Math.round(badgeX + badgeW / 2), 3);
-
-  //   // Zoom Indicator Tag inside bottom-right graticule when zoomed in
-  //   if (scopeTimeZoom > 1 || scopeVertZoom > 1) {
-  //     x.font = '700 8px Consolas, monospace';
-  //     x.textAlign = 'right';
-  //     x.textBaseline = 'bottom';
-  //     x.fillStyle = '#38e8ff';
-  //     x.fillText(`Z:${scopeVertZoom}xV/${scopeTimeZoom}xT`, padL + gw - 3, padT + gh - 2);
-  //   }
-
-  //   x.restore();
-  // }
-
-
-
-  // /* =========================================================================
-  //    RAZOR-SHARP PRO DSO OSCILLOSCOPE MONITOR + ANTI-OVERLAP + ZOOM
-  //    ========================================================================= */
-  // let lastScopeTick = Date.now(), secPerDiv = 1.0;
-  // let scopeTimeZoom = 1; // 1x, 2x, 4x, 8x (Mouse Wheel)
-  // let scopeVertZoom = 1; // 1x, 2x, 4x (Click to cycle, Double-click to reset)
-  // let scopeZoomInit = false;
-
-  // function initScopeZoom() {
-  //   if (scopeZoomInit) return;
-  //   const c = $('scopeCanvas');
-  //   if (!c) return;
-  //   scopeZoomInit = true;
-  //   c.style.cursor = 'zoom-in';
-  //   c.title = 'Scroll: Time Zoom | Click: Amplitude Zoom | Double-Click: Reset';
-
-  //   // Mouse wheel -> Horizontal Time/div Zoom (1x, 2x, 4x, 8x)
-  //   c.addEventListener('wheel', (e) => {
-  //     e.preventDefault();
-  //     if (e.deltaY < 0) {
-  //       scopeTimeZoom = Math.min(8, scopeTimeZoom * 2);
-  //     } else {
-  //       scopeTimeZoom = Math.max(1, scopeTimeZoom / 2);
-  //     }
-  //     drawScope();
-  //   }, { passive: false });
-
-  //   // Single click -> Vertical Amplitude Zoom (1x, 2x, 4x)
-  //   c.addEventListener('click', () => {
-  //     scopeVertZoom = scopeVertZoom >= 4 ? 1 : scopeVertZoom * 2;
-  //     drawScope();
-  //   });
-
-  //   // Double click -> Reset all zoom
-  //   c.addEventListener('dblclick', () => {
-  //     scopeTimeZoom = 1;
-  //     scopeVertZoom = 1;
-  //     drawScope();
-  //   });
-  // }
-
-  // function drawScope() {
-  //   initScopeZoom();
-  //   const c = $('scopeCanvas');
-  //   const dpr = window.devicePixelRatio || 1;
-  //   const w = 280, h = 120;
-
-  //   if (c.width !== w * dpr || c.height !== h * dpr) {
-  //     c.width = w * dpr;
-  //     c.height = h * dpr;
-  //   }
-
-  //   const x = c.getContext('2d');
-  //   x.save();
-  //   x.scale(dpr, dpr);
-
-  //   // 1. Measure live Time/div
-  //   const now = Date.now();
-  //   const stepSec = (now - lastScopeTick) / 1000;
-  //   lastScopeTick = now;
-  //   if (stepSec > 0.02 && stepSec < 5) {
-  //     secPerDiv = secPerDiv * 0.8 + (stepSec * 10) * 0.2;
-  //   }
-
-  //   // 2. Pure Black Screen
-  //   x.fillStyle = '#04070b';
-  //   x.fillRect(0, 0, w, h);
-
-  //   const padL = 14, padR = 6, padT = 16, padB = 8;
-  //   const gw = w - padL - padR;
-  //   const gh = h - padT - padB;
-  //   const cols = 10, rows = 6;
-
-  //   // 3. Crisp 10x6 Grid
-  //   x.strokeStyle = '#162330';
-  //   x.lineWidth = 0.7;
-  //   x.setLineDash([1.5, 2.5]);
-  //   for (let i = 0; i <= cols; i++) {
-  //     const px = Math.round(padL + (i / cols) * gw) + 0.5;
-  //     x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows; i++) {
-  //     const py = Math.round(padT + (i / rows) * gh) + 0.5;
-  //     x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
-  //   }
-  //   x.setLineDash([]);
-
-  //   // 4. Center Crosshair Axes + Ticks
-  //   const midX = Math.round(padL + gw / 2) + 0.5;
-  //   const midY = Math.round(padT + gh / 2) + 0.5;
-  //   x.strokeStyle = '#294056';
-  //   x.lineWidth = 0.8;
-  //   x.beginPath();
-  //   x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
-  //   x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
-  //   x.stroke();
-
-  //   for (let i = 0; i <= cols * 5; i++) {
-  //     const tx = padL + (i / (cols * 5)) * gw;
-  //     x.beginPath(); x.moveTo(tx, midY - 1.5); x.lineTo(tx, midY + 1.5); x.stroke();
-  //   }
-  //   for (let i = 0; i <= rows * 5; i++) {
-  //     const ty = padT + (i / (rows * 5)) * gh;
-  //     x.beginPath(); x.moveTo(midX - 1.5, ty); x.lineTo(midX + 1.5, ty); x.stroke();
-  //   }
-
-  //   // Outer Graticule Border
-  //   x.strokeStyle = '#324b63';
-  //   x.lineWidth = 1;
-  //   x.strokeRect(padL, padT, gw, gh);
-
-  //   // 5. Apply Time Zoom (Slice newest samples) & Vertical Zoom
-  //   const visibleCount = Math.max(10, Math.round(vH.length / scopeTimeZoom));
-  //   const vSlice = vH.slice(-visibleCount);
-  //   const iSlice = iH.slice(-visibleCount);
-  //   const wSlice = wH.slice(-visibleCount);
-
-  //   const mv = (Math.max(...vSlice, 5) * 1.15) / scopeVertZoom;
-  //   const mi = (Math.max(...iSlice, 1) * 1.15) / scopeVertZoom;
-  //   const mw = (Math.max(...wSlice, 10) * 1.15) / scopeVertZoom;
-
-  //   // 6. Plot Anti-Overlap Waveforms (Staggered Y-offset + Dash Pattern)
-  //   x.save();
-  //   x.beginPath();
-  //   x.rect(padL, padT, gw, gh);
-  //   x.clip();
-
-  //   const plotChannel = (arr, maxVal, color, fillTint, yOffsetPx, lineW, dashArr) => {
-  //     x.save();
-  //     x.beginPath();
-  //     const usableH = gh - 6; // Reserve 6px so staggered baselines stay inside grid
-  //     let lastX = padL, lastY = padT + gh - yOffsetPx;
-
-  //     arr.forEach((val, idx) => {
-  //       const px = padL + (idx / (arr.length - 1)) * gw;
-  //       const norm = Math.min(1, Math.max(0, val / maxVal));
-  //       const py = (padT + gh - yOffsetPx) - norm * usableH;
-  //       idx === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
-  //       lastX = px; lastY = py;
-  //     });
-
-  //     x.strokeStyle = color;
-  //     x.lineWidth = lineW;
-  //     x.lineJoin = 'miter';
-  //     x.setLineDash(dashArr);
-  //     x.shadowBlur = 0;
-  //     x.stroke();
-  //     x.setLineDash([]);
-
-  //     x.lineTo(lastX, padT + gh);
-  //     x.lineTo(padL, padT + gh);
-  //     x.closePath();
-  //     x.fillStyle = fillTint;
-  //     x.fill();
-
-  //     // Live tracking dot at newest sample
-  //     x.fillStyle = color;
-  //     x.beginPath();
-  //     x.arc(lastX, lastY, 1.8, 0, Math.PI * 2);
-  //     x.fill();
-  //     x.restore();
-  //   };
-
-  //   // Staggered baselines (0px, 2.5px, 5px) + distinct dash/width so overlapping lines stay visible
-  //   plotChannel(wSlice, mw, '#ff4545', 'rgba(255, 69, 69, 0.05)', 0.5, 1.1, [4, 2]); // CH3 Red Dashed (Bottom)
-  //   plotChannel(iSlice, mi, '#ffd400', 'rgba(255, 212, 0, 0.05)', 2.8, 1.2, []);     // CH2 Yellow Solid (Middle)
-  //   plotChannel(vSlice, mv, '#00ff6a', 'rgba(0, 255, 106, 0.06)', 5.0, 0.95, []);   // CH1 Green Solid (Top)
-  //   x.restore();
-
-  //   // 7. Left-Edge Channel Baseline Pointers aligned with staggered lines
-  //   x.font = '700 8px Consolas, monospace';
-  //   x.textAlign = 'left';
-  //   x.textBaseline = 'middle';
-  //   const baseY = padT + gh;
-  //   x.fillStyle = '#00ff6a'; x.fillText('1▶', 2, Math.round(baseY - 11));
-  //   x.fillStyle = '#ffd400'; x.fillText('2▶', 2, Math.round(baseY - 5));
-  //   x.fillStyle = '#ff4545'; x.fillText('3▶', 2, Math.round(baseY));
-
-  //   // 8. Top HUD Bar: Integer-Snapped Razor-Sharp Labels
-  //   x.font = '700 9px Consolas, monospace';
-  //   x.textBaseline = 'top';
-  //   x.textAlign = 'left';
-
-  //   x.fillStyle = '#00ff6a';
-  //   x.fillText(`V:${(mv / rows).toFixed(2)}/d`, 3, 3);
-
-  //   x.fillStyle = '#ffd400';
-  //   x.fillText(`A:${(mi / rows).toFixed(2)}/d`, 64, 3);
-
-  //   x.fillStyle = '#ff4545';
-  //   x.fillText(`W:${(mw / rows).toFixed(1)}/d`, 124, 3);
-
-  //   // Effective Time/div adjusted for Time Zoom
-  //   const effSecPerDiv = secPerDiv / scopeTimeZoom;
-  //   const tLabel = effSecPerDiv < 1 ? `${Math.round(effSecPerDiv * 1000)}ms/d` : `${effSecPerDiv.toFixed(1)}s/d`;
-  //   x.textAlign = 'right';
-  //   x.fillStyle = '#38e8ff';
-  //   x.fillText(`T:${tLabel}`, Math.round(w - 40), 3);
-
-  //   // High-Contrast Pill Badge for RUN / STOP
-  //   const statusText = on ? '●RUN' : '❚❚STOP';
-  //   const badgeW = on ? 32 : 36;
-  //   const badgeX = Math.round(w - badgeW - 3);
-  //   x.fillStyle = on ? '#00ff6a' : '#ffd400';
-  //   x.fillRect(badgeX, 2, badgeW, 11);
-
-  //   x.fillStyle = '#04070b';
-  //   x.textAlign = 'center';
-  //   x.fillText(statusText, Math.round(badgeX + badgeW / 2), 3);
-
-  //   // Zoom Indicator Tag inside bottom-right graticule when zoomed in
-  //   if (scopeTimeZoom > 1 || scopeVertZoom > 1) {
-  //     x.font = '700 8px Consolas, monospace';
-  //     x.textAlign = 'right';
-  //     x.textBaseline = 'bottom';
-  //     x.fillStyle = '#38e8ff';
-  //     x.fillText(`Z:${scopeVertZoom}xV/${scopeTimeZoom}xT`, padL + gw - 3, padT + gh - 2);
-  //   }
-
-  //   x.restore();
-  // }
 
 
   /* =========================================================================
@@ -2358,7 +1677,7 @@ function seg7(str, color, extraClass) {
 
     // High-Contrast Pill Badge for RUN / STOP
     const statusText = on ? '●RUN' : '❚❚STOP';
-    const badgeW = on ? 32 : 36;
+    const badgeW = on ? 31 : 34;
     const badgeX = Math.round(w - badgeW - 3);
     x.fillStyle = on ? '#00ff6a' : '#ffd400';
     x.fillRect(badgeX, 2, badgeW, 11);
@@ -2397,7 +1716,7 @@ function seg7(str, color, extraClass) {
     const disable = !remoteHeld;
     ['vs','is','ov','oc'].forEach(id => { $(id).disabled = disable; });
     $('applyBtn').disabled = disable;
-    $('startBtn').disabled = disable || presetBusy;
+    $('startBtn').disabled = disable || presetBusy || outputBusy;
     document.querySelectorAll('.preset-btn').forEach(b => {
       b.disabled = presetBusy || (!remoteHeld && !presetEditMode);
     });
@@ -2435,6 +1754,18 @@ function seg7(str, color, extraClass) {
       0, 0, 0, 0x42, 0, 0, 0, 0
     )));
   }
+
+  // Pressing Enter in any setpoint field applies all four settings,
+  // exactly like clicking the APPLY SETTINGS button.
+  ['vs', 'is', 'ov', 'oc'].forEach(id => {
+    const field = $(id);
+    if (!field) return;
+    field.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!$('applyBtn').disabled) applySet();
+    });
+  });
 
   /* =========================================================================
      PRESET SEQUENCE
@@ -2512,14 +1843,31 @@ function seg7(str, color, extraClass) {
   }
 
   async function toggleOut() {
-    if (interfaceLocked || !remoteHeld || presetBusy) return;
+    // Ignore repeated clicks while the previous START/STOP command is in flight.
+    if (interfaceLocked || !port || !remoteHeld || presetBusy || outputBusy) return;
+
     const nxt = on ? 0 : 1;
-    on = nxt;
-    await tx(mkPkt(0x20, Array.of(1)));
-    setTimeout(() => tx(mkPkt(0x22, Array.of(nxt))), 50);
     const btn = $('startBtn');
-    btn.textContent = nxt ? 'STOP' : 'START';
-    btn.classList.toggle('on', !!nxt);
+
+    outputBusy = true;
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+
+    try {
+      // Remote control is already enabled by Take Remote / connection setup.
+      // Send only the output ON/OFF command; do not resend the remote-hold command.
+      await tx(mkPkt(0x22, Array.of(nxt)));
+
+      on = nxt;
+      btn.textContent = nxt ? 'STOP' : 'START';
+      btn.classList.toggle('on', !!nxt);
+    } catch (e) {
+      $('dbg').textContent = 'START/STOP command failed: ' + (e.message || e);
+    } finally {
+      outputBusy = false;
+      btn.style.opacity = '';
+      updateRemoteUI();
+    }
   }
 
   function forceMode(m) {
@@ -2595,6 +1943,14 @@ function seg7(str, color, extraClass) {
   renderPresets();
   updateUIFromBootPreset();
   updateRemoteUI();
+
+  // Render voltage and current as seven-segment LEDs immediately on page load,
+  // before any COM-port connection or telemetry packet arrives.
+  $('outVolt').innerHTML =
+    seg7('00.00', '#00ff6a') + '<span class="out-unit">V</span>';
+  $('outAmp').innerHTML =
+    seg7('0.000', '#ffd400') + '<span class="out-unit">A</span>';
+
   setCompactMode(localStorage.getItem(COMPACT_STORAGE_KEY) === '1');
   setConnStatus('Ready. Checking for saved port…', '');
 
@@ -2605,13 +1961,6 @@ function seg7(str, color, extraClass) {
       connectSerial({ auto: true });
     }, 400);
   });
-
-
-
-
-
-
-
 
 
 
@@ -2629,6 +1978,7 @@ function seg7(str, color, extraClass) {
   }
 
   function markWifiDisconnected() {
+    stopConnClock();
     setNetField('Board',      'Offline',      '#7f99b3');
     setNetField('MAC Addr',   'Offline',      '#7f99b3');
     setNetField('Firmware',   'Offline',      '#7f99b3');
@@ -2668,6 +2018,14 @@ function seg7(str, color, extraClass) {
       setNetField('Signal',     `${rssi} dBm (${quality})`, '#4ade80');
       setNetField('IP Address', d.ip,                       '#00A86B');
       setNetField('TCP Port',   d.port,                     '#00A86B');
+
+      // Connection time follows ESP Wi-Fi/IP availability, not the COM port.
+      const ipValue = String(d.ip ?? '').trim();
+      const hasIp = ipValue !== '' &&
+                    ipValue !== '0.0.0.0' &&
+                    !/^(offline|disconnected|waiting|--|—)$/i.test(ipValue);
+      if (hasIp) startConnClock();
+      else stopConnClock();
     } catch (err) {
       clearTimeout(timeoutId);
       markWifiDisconnected();
@@ -2698,7 +2056,92 @@ function seg7(str, color, extraClass) {
     return html + `<span class="out-unit">${unit}</span>`;
   }
 
+ 
 
+
+  // Keep the original connection start timestamp across page reloads.
+  // It is cleared only when the ESP connection is detected as disconnected.
+  const CONN_START_KEY = 'wz5005_esp_conn_start';
+  const CONN_RESET_COUNT_KEY = 'wz5005_esp_conn_reset_count';
+
+  function getConnResetCount() {
+    try {
+      return Math.max(0, parseInt(localStorage.getItem(CONN_RESET_COUNT_KEY) || '0', 10) || 0);
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function updateConnResetCount() {
+    const el = $('infoConnResetCount');
+    if (el) el.textContent = String(getConnResetCount());
+  }
+
+  // Show the saved total immediately, including after a page refresh.
+  updateConnResetCount();
+
+  function startConnClock() {
+    if (connStartTime !== null) return;
+
+    let savedStart = 0;
+    try {
+      savedStart = parseInt(localStorage.getItem(CONN_START_KEY) || '0', 10);
+    } catch (e) {}
+
+    // Reuse the existing start time after refresh; create one only for a new connection.
+    if (savedStart > 0 && savedStart <= Date.now()) {
+      connStartTime = savedStart;
+    } else {
+      connStartTime = Date.now();
+      try { localStorage.setItem(CONN_START_KEY, String(connStartTime)); } catch (e) {}
+    }
+
+    if (connTimer) clearInterval(connTimer);
+    connTimer = setInterval(updateConnClock, 1000);
+    updateConnClock();
+  }
+
+  function stopConnClock() {
+    if (connTimer) {
+      clearInterval(connTimer);
+      connTimer = null;
+    }
+
+    // Count only a real transition from connected to disconnected.
+    // The saved timestamp also detects an active connection after page reload.
+    let hadActiveConnection = connStartTime !== null;
+    try {
+      if (parseInt(localStorage.getItem(CONN_START_KEY) || '0', 10) > 0) {
+        hadActiveConnection = true;
+      }
+    } catch (e) {}
+
+    connStartTime = null;
+
+    if (hadActiveConnection) {
+      try {
+        const nextCount = getConnResetCount() + 1;
+        localStorage.setItem(CONN_RESET_COUNT_KEY, String(nextCount));
+      } catch (e) {}
+      updateConnResetCount();
+    }
+
+    // Clear the start timestamp only after the connection is detected offline.
+    try { localStorage.removeItem(CONN_START_KEY); } catch (e) {}
+    const el = $('infoConnTime');
+    if (el) el.textContent = '00:00:00';
+  }
+
+  function updateConnClock() {
+    const el = $('infoConnTime');
+    if (!el || connStartTime === null) return;
+
+    const total = Math.max(0, Math.floor((Date.now() - connStartTime) / 1000));
+    const h = String(Math.floor(total / 3600)).padStart(2, '0');
+    const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+    const sec = String(total % 60).padStart(2, '0');
+    el.textContent = `${h}:${m}:${sec}`;
+  }
 
 </script>
 </body>
