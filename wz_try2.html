@@ -152,7 +152,7 @@
     .scope-legend {
       display: flex; gap: 8px; font-family: monospace; font-size: 9px;
     }
-    .scope-canvas { width: 100%; height: 190px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+    .scope-canvas { width: 100%; height: 310px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
     
     /* Live values row */
     .scope-live-values {
@@ -614,7 +614,7 @@ body.compact .net-split {
   <div class="top-bar">
     <!-- <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div></div> -->
     <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div>
-    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.9  </span>
+    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.5  </span>
 </div>
     <div class="top-right">
       <button class="compact-btn" id="compactBtn" type="button" onclick="toggleCompactMode()">▣ Compact</button>
@@ -1539,7 +1539,7 @@ function initScopeHUDAndZoom() {
   scopeZoomInit = true;
 
   // Lock exact canvas CSS height so resizing never blurs the grid
-  c.style.height = '148px';
+  c.style.height = '170px';         // scope heigh chage
   c.style.display = 'block';
 
   // 1. Native HTML HUD Bar (Razor-sharp subpixel rendering)
@@ -1612,7 +1612,7 @@ function drawScope() {
   const c = $('scopeCanvas');
   const dpr = window.devicePixelRatio || 1;
   const w = c.clientWidth || 330;
-  const h = c.clientHeight || 148; // Slightly shorter since HUD is now crisp HTML above
+  const h = c.clientHeight || 170; // Slightly shorter since HUD is now crisp HTML above  // scope heigh chage
   if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
     c.width = Math.round(w * dpr);
     c.height = Math.round(h * dpr);
