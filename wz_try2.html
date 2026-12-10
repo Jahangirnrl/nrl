@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WZ5005</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADp0lEQVR42u1bz2vUQBTOP6MgHoTexIMeCr0JHroH0ZNSl96qKIpFiiiiUtGDF/EHUqHoQe1tQaRFVnpRoYosoogHKdR2293ttttuszvm22Yhm7xJJrsv2dDJB4+QSTKZ92XmmzczGcMIwL4zy7BByyYty1u2ZJlpmUiYmXbZ8nZZUWaja9iOZy0rJNBZVSvYPoR2fsBmUuwRgy8Dqs5nElrFOZpIRsV5scct41ftTQ0IMD3NwRa8vAbOOzWhg4CsRs63Lev8+gUNCSi0aoEdMAhNbdCwoyZdCZjUTfw8YmjY8bOuBCwZmvT90pjA0Nj5lqUEpARILhy9WBRzX7dFtdZsHXHO+WIqf2calwWVXUoAHnQC55wEUPm707jgV3YpAWDPCbPRFPvP8jiPfJCfE+0vFgWQb2gCFn7XPRmduL7GQgDycQPvS1QNmJ7b9GQ0/nydhQDk4wbex6EBbmzVm2Lo6mp4AmSF5CAgCnJn5mvk17/yrNJdLyCrphwEcDeviRfrpPOvPtS67wYpoeIQQu58j0+sks7/WtwRB8/1GAiF/VKn75bErZfV1jGumvX5Z50k4NSdUu+RYJi2CsedwHnU2vI4t0E6f+91lScUDlPYlXKj4z6cRymAow/LpPOzC9t8YwHV6nr5aYUsDNKjEMDDYyviX6nhyae80RDHLhX5CFAVLFk7RHoUApj7tEW+b+xRhX80GPTFTt5e843CcJ1TAN1a08bU+81ohsNBbfbNx5ovAbjOJYDDN2myv//ZiW4+wK/QRy4UlWJx3MchgHCUAoiJjAC/anv/rbc6fiMKift6FUBUcQqy7paNAD/hWiyangJdm/LWGNzXiwBC3ChADGOZEqO+3HmiUBWrGzowstw6qtyvIoDo1spEfugG0R3GQgDVducL3rH7k9yuNuCocr+KACKwoYBAKLZJUUoIKQyN7467cVRBkAAipKWAEDjWWWFKCN1496WzPeI8CH4CiMGMSnAVCwGUgLkx8qBz9IVzP/gJIIaxGM5SwPC3L+sClBC28eMvHYggXQY/AcREBgVMfPRtYYQSwjZuTNMFQ7oMMgHEFBYFTHn1dWVIJoSYdDw0Sj+DdFxXFUBMXlL392VhRFUIgwYhsgiOEsBETYurCmGQKFFzdjIBTNTCCOdymepzia4BvSyYqj6XqMXR9P+AlAB9CND+Jyntf5PT/kdJ7X+V1f5nab1/l9d+w0S6ZSbdNJVum0s3TqZbZ9PN0/pun/8Py+9MMZNhW/gAAAAASUVORK5CYII=">
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; user-select: none; }
+    body { background: #080D16; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 24px; overflow-x: hidden; }
+    .dps-window {
+      width: 950px;
+      zoom: 1.20;
+      max-width: calc((100vw - 48px) / 1.20);
+      background: linear-gradient(145deg, #313e4e, #1e2a36);
+      border-radius: 18px;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, .8), inset 0 0 8px rgba(255, 255, 255, .08);
+      padding: 12px 12px 10px;
+      border: 1px solid #5b6f82;
+    }
+
+.out-meter {
+  position: relative;
+}
+.out-val {
+  display: flex !important;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 0;          /* neutralise inherited font-size; digits use their own px */
+  letter-spacing: 0;     /* gap handled per-digit */
+  line-height: 1;
+  min-height: 52px;
+}
+.out-meter { display: flex; flex-direction: column; justify-content: center; }
+
+/* Make digits a bit larger than the default 22x40 for the big output area */
+/*.out-val .seg7-digit { width: 26px; height: 48px; margin: 0 1px; }*/
+.out-val .seg7-digit { 
+  width: 26px; 
+  height: 48px; 
+  margin: 0 3px; /* adds a tiny space between digits */
+}
+
+.out-val .seg7-digit span { border-radius: 3px; }
+.out-val .seg7-digit .a { top: 0;    left: 4px; width: 18px; height: 4px; }
+.out-val .seg7-digit .g { top: 22px; left: 4px; width: 18px; height: 4px; }
+.out-val .seg7-digit .d { bottom: 0; left: 4px; width: 18px; height: 4px; }
+.out-val .seg7-digit .f { top: 2px;    left: 0; width: 4px; height: 20px; }
+.out-val .seg7-digit .b { top: 2px;    right: 0; width: 4px; height: 20px; }
+.out-val .seg7-digit .e { bottom: 2px; left: 0; width: 4px; height: 20px; }
+.out-val .seg7-digit .c { bottom: 2px; right: 0; width: 4px; height: 20px; }
+.out-val .seg7-dot { width: 6px; height: 6px; margin: 0 2px 4px; }
+
+/* Unit label vertical centering */
+.out-val .out-unit { font-size: 22px; color: #99b8d6; margin-left: 8px; align-self: center; }
+
+
+.dps-window.compact .out-val { min-height: 34px; }
+.dps-window.compact .out-val .seg7-digit { width: 17px; height: 32px; }
+.dps-window.compact .out-val .seg7-digit .a,
+.dps-window.compact .out-val .seg7-digit .g,
+.dps-window.compact .out-val .seg7-digit .d { width: 11px; height: 3px; left: 3px; }
+.dps-window.compact .out-val .seg7-digit .g { top: 15px; }
+.dps-window.compact .out-val .seg7-digit .f,
+.dps-window.compact .out-val .seg7-digit .b,
+.dps-window.compact .out-val .seg7-digit .e,
+.dps-window.compact .out-val .seg7-digit .c { width: 3px; height: 13px; }
+.dps-window.compact .out-val .seg7-digit .b,
+.dps-window.compact .out-val .seg7-digit .c { right: 0; }
+.dps-window.compact .out-val .seg7-digit .f,
+.dps-window.compact .out-val .seg7-digit .e { left: 0; }
+.dps-window.compact .out-val .seg7-dot { width: 4px; height: 4px; margin: 0 1px 2px; }
+.dps-window.compact .out-val .out-unit { font-size: 14px; margin-left: 4px; }
+
+
+    #outVolt { color: #00ff6a !important; }
+    #outAmp  { color: #ffd400 !important; }
+
+    /* Offline 7-Segment LED Geometry */
+    .seg7-digit {
+      position: center;
+      width: 22px;
+      height: 40px;
+      display: inline-block;
+      transform: skewX(-6deg);
+    }
+    .seg7-digit span {
+      position: absolute;
+      background: currentColor;
+      opacity: 0.05;
+      border-radius: 2px;
+    }
+
+    .seg7-digit span.on {
+      opacity: 1;
+    }
+    .seg7-digit .a { top: 0;    left: 3px; width: 16px; height: 3.5px; }
+    .seg7-digit .g { top: 18px; left: 3px; width: 16px; height: 3.5px; }
+    .seg7-digit .d { bottom: 0; left: 3px; width: 16px; height: 3.5px; }
+    .seg7-digit .f { top: 2px;    left: 0;  width: 3.5px; height: 16px; }
+    .seg7-digit .b { top: 2px;    right: 0; width: 3.5px; height: 16px; }
+    .seg7-digit .e { bottom: 2px; left: 0;  width: 3.5px; height: 16px; }
+    .seg7-digit .c { bottom: 2px; right: 0; width: 3.5px; height: 16px; }
+
+    .seg7-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      align-self: flex-end;
+      margin: 0 1px 2px;
+      transform: skewX(-6deg);
+    }
+    .out-unit {
+      font-family: 'Segoe UI', system-ui, sans-serif !important;
+      font-style: normal;
+      margin-left: 6px;
+    }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 05px; gap: 8px; }
+    .logo-area {
+      display: flex; align-items: center; gap: 8px; background: #1e2833; padding: 5px 12px 5px 7px;
+      border-radius: 40px; border: 1px solid #5a6e80; box-shadow: inset 0 1px 4px #0b0f14;
+    }
+    .logo-dot {
+      width: 24px; height: 24px; background: #dc3545; border-radius: 7px; display: flex; align-items: center;
+      justify-content: center; font-weight: 800; font-size: 14px; color: #fff; box-shadow: 0 0 6px #dc3545;
+    }
+    .logo-text { font-weight: 700; font-size: 14px; color: #eef3fc; text-shadow: 0 1px 2px #000; }
+    .top-right { display: flex; align-items: center; gap: 12px; }
+    .lock-btn {
+      background: #2b3d4f; border: 1px solid #68819b; color: #dbe9fa; font-weight: 700; font-size: 12px;
+      padding: 5px 12px; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 0 #0f171f; transition: .08s;
+    }
+    .lock-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .lock-btn.on { background: #d97706; border-color: #fbbf24; color: #000; box-shadow: 0 0 10px #f59e0b; }
+
+    /* OSC WIDTH SIZE EDIT*/
+    
+    .main-panel { display: grid; grid-template-columns: 350px 1fr; gap: 12px; margin-bottom: 6px; }  
+    .left-col { display: flex; flex-direction: column; gap: 10px; }
+    
+    /* ----------- OSCILLOSCOPE ----------- */
+    .scope-panel {
+      background: #0a0e12; border-radius: 10px; border: 1px solid #3f4d5c; padding: 8px 8px 6px;
+      box-shadow: inset 0 0 0 1px #1f262e, 0 6px 10px rgba(0, 0, 0, .6);
+      position: relative;
+    }
+    .scope-header {
+      display: flex; justify-content: space-between; color: #8e9fb1; font-size: 9px; font-weight: 600;
+      letter-spacing: .5px; margin-bottom: 4px; padding: 0 4px;
+    }
+    .scope-legend {
+      display: flex; gap: 8px; font-family: monospace; font-size: 9px;
+    }
+    .scope-canvas { width: 100%; height: 190px; display: block; background: #0a0c10; border-radius: 5px; box-shadow: inset 0 0 20px #000; }
+    
+    /* Live values row */
+    .scope-live-values {
+      display: flex; justify-content: space-between; gap: 4px; margin-top: 4px; padding: 0 2px;
+    }
+    .scope-live-item {
+      flex: 1; text-align: center; font-family: Consolas, monospace; font-size: 10px; font-weight: 700;
+      background: #1a232e; border-radius: 4px; padding: 2px 0; border: 1px solid #2c4052;
+    }
+    .scope-live-item.volt { color: #3fcb6b; border-color: #1e5a34; }
+    .scope-live-item.amp  { color: #ffd966; border-color: #5a4716; }
+    .scope-live-item.watt { color: #f87171; border-color: #7f1d1d; }
+
+    .conn-panel {
+      background: #181f26; border-radius: 9px; border: 1px solid #506273;
+      padding: 10px 12px; box-shadow: inset 0 0 6px #0b1117;
+    }
+
+    /* Compact full-width connection bar below the main control area */
+    .conn-panel-bottom {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      margin-top: 2px;
+    }
+    .conn-panel-bottom .conn-row {
+      margin: 0;
+      flex-wrap: nowrap;
+      gap: 5px;
+    }
+    .conn-panel-bottom .conn-label {
+      width: auto;
+      white-space: nowrap;
+      font-size: 10px;
+    }
+    .conn-panel-bottom .conn-device-row {
+      flex: 0 1 260px;
+      min-width: 205px;
+    }
+    .conn-panel-bottom .conn-device-row input {
+      flex: 0 0 76px !important;
+      width: 76px;
+    }
+    .conn-panel-bottom .conn-device-row select {
+      flex: 0 0 76px;
+    }
+    .conn-panel-bottom .conn-extra-row {
+      flex: 0 1 205px;
+      min-width: 170px;
+    }
+    .conn-panel-bottom .conn-extra-row select {
+      min-width: 75px;
+    }
+    .conn-panel-bottom .connect-btn {
+      white-space: nowrap;
+      padding: 4px 10px;
+    }
+    .conn-panel-bottom .conn-status {
+      flex: 1 1 180px;
+      min-width: 130px;
+      margin: 0;
+      min-height: 23px;
+      padding: 3px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 1150px) {
+      .dps-window:not(.compact) {
+        zoom: 1.08;
+        max-width: calc((100vw - 32px) / 1.08);
+      }
+      body { padding: 16px; }
+    }
+    @media (max-width: 780px) {
+      .dps-window:not(.compact) {
+        zoom: 1;
+        width: 100%;
+        max-width: 100%;
+      }
+      body { padding: 8px; }
+    }
+
+    @media (max-width: 780px) {
+      .conn-panel-bottom {
+        flex-wrap: wrap;
+        gap: 5px 8px;
+      }
+      .conn-panel-bottom .conn-status {
+        flex-basis: 100%;
+      }
+    }
+    .conn-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .conn-label { width: 64px; font-size: 11px; font-weight: 600; color: #cbd7e4; text-shadow: 0 1px 1px #000; }
+    select, input[type=number], input[type=text] {
+      background: #11181f; border: 1px solid #4c5f70; color: #eaf0f8;
+      font-family: Consolas, monospace; font-size: 12px; padding: 4px 6px; border-radius: 5px; box-shadow: inset 0 1px 6px #000;
+    }
+    
+    .connect-btn {
+      background: #43627c; border: 1px solid #7f9bb3; color: #fff; font-weight: 700; font-size: 12px;
+      padding: 5px 12px; border-radius: 7px; cursor: pointer; box-shadow: 0 3px 0 #1d2a35, 0 3px 8px #000; transition: .08s linear;
+    }
+    .connect-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d2a35, 0 3px 8px #000; }
+    .connect-btn.red { background: #a33; border-color: #e88; color: #fff; box-shadow: 0 3px 0 #551515, 0 3px 8px #000; }
+    .connect-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .conn-status {
+      font-family: Consolas, monospace; font-size: 10px; margin-top: 4px;
+      padding: 3px 6px; border-radius: 4px; text-align: center;
+      background: #0e1822; border: 1px solid #2c4052; color: #7f99b3;
+      min-height: 20px;
+    }
+    .conn-status.try  { color: #fbbf24; border-color: #5a4716; }
+    .conn-status.ok   { color: #4ade80; border-color: #2e7d4f; }
+    .conn-status.fail { color: #f87171; border-color: #7f1d1d; }
+
+    /* REDESIGNED: Device & Network Info Panel */
+  .net-panel {
+   /*#181f26; ORIGINAL*/
+  background: #080D16;
+  border-radius: 9px;
+  border: 1px solid #33495c;
+  padding: 9px 11px;
+  box-shadow: inset 0 0 6px #0b1117;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+/* Stack into 1 clean column when Compact Mode is active */
+.dps-window.compact .net-split,
+body.compact .net-split {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+    .net-title {
+  color: #7f99b3;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  letter-spacing: .5px;
+  border-bottom: 1px solid #2c4052;
+  padding-bottom: 4px;
+}
+
+/* Timer and reset counter share the unused space in the panel heading */
+.net-title-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+}
+.net-title-label {
+  justify-self: start;
+  white-space: nowrap;
+}
+.net-head-counter {
+  justify-self: center;
+  transform: translateX(50px);
+  color: #36d399;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.net-head-time {
+  justify-self: end;
+  color: #62c5fd;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1;
+}
+  .net-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+    .net-col {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+.net-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  color: #8e9fb1;
+}
+.net-item span:first-child {
+  white-space: nowrap;
+}
+.net-item span:last-child {
+  color: #eaf0f8;
+  font-family: monospace;
+  font-weight: 600;
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+#infoConnTime {
+  color: #62c5fd;
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
+
+
+
+}
+    .right-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+    .mode-bar {
+      display: flex; gap: 8px; align-items: center; background: #0c131a; border: 1px solid #3b5166;
+      border-radius: 10px; padding: 6px 12px; box-shadow: inset 0 0 10px #000; flex-wrap: wrap;
+    }
+    .mode-pill {
+      display: flex; align-items: center; gap: 6px; padding: 5px 16px; border-radius: 20px;
+      font-size: 14px; font-weight: 800; letter-spacing: 1px; transition: .15s; border: 1px solid transparent;
+    }
+    .mode-pill.cv { background: #0f2a1e; color: #4ade80; border-color: #2e7d4f; }
+    .mode-pill.cv.on { background: #16a34a; color: #fff; box-shadow: 0 0 14px #16a34a; }
+    .mode-pill.cc { background: #2a1a0c; color: #f9a826; border-color: #8a5a10; }
+    .mode-pill.cc.on { background: #f59e0b; color: #000; box-shadow: 0 0 14px #f59e0b; }
+    .mode-pill .led { width: 10px; height: 10px; border-radius: 50%; background: #2a3e4f; box-shadow: inset 0 0 5px #000; }
+    .mode-pill.on .led { background: #fff; box-shadow: 0 0 8px #fff; }
+    .mode-spacer { flex: 1; }
+    .mode-btn {
+      background: #2b3d4f; border: 1px solid #68819b; color: #dbe9fa; font-weight: 700; font-size: 11px;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 0 #0f171f;
+    }
+    .mode-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .mode-btn.on { background: #3a7bd5; border-color: #9cf; }
+    .mode-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .flag-inline { font-family: Consolas, monospace; font-size: 9px; color: #5a7a94; margin-left: 6px; letter-spacing: 0; }
+
+    .meter-strip {
+      display: flex; align-items: center; gap: 12px; background: #0e161e; border-radius: 8px;
+      padding: 4px 10px; border: 1px solid #2c4052; box-shadow: inset 0 0 8px #000;
+      flex: 2 1 200px; min-width: 200px;
+    }
+    .meter-item {
+      display: flex; flex-direction: column; gap: 2px; flex: 1 1 0; min-width: 0;
+    }
+    .meter-label {
+      font-size: 8px; font-weight: 700; color: #7f99b3; letter-spacing: .5px; display: flex; justify-content: space-between;
+    }
+    .meter-label span:last-child { color: #cbd7e4; font-family: monospace; }
+    .meter-bar-bg {
+      width: 100%; height: 6px; background: #1e2a36; border-radius: 4px; overflow: hidden;
+      box-shadow: inset 0 1px 3px #000;
+    }
+    .meter-bar-fill {
+      height: 100%; width: 0%; background: #4ade80; border-radius: 4px; transition: width 0.15s;
+    }
+    .meter-bar-fill.volt { background: #3fcb6b; }
+    .meter-bar-fill.amp { background: #ffd966; }
+    .meter-bar-fill.watt { background: #f87171; }
+
+    .output-block {
+      display: flex; gap: 12px; background: linear-gradient(145deg, #212f3d, #1a232e); border-radius: 12px;
+      border: 1px solid #526c84; padding: 10px 14px; box-shadow: inset 0 0 10px #0b1117; align-items: center;
+    }
+    .out-meter { background: #000; border-radius: 8px; border: 2px solid #3e5d78; padding: 6px 12px; flex: 1; }
+    .out-val {
+      font-family: 'Courier New', monospace; font-size: 55px; font-weight: 800; letter-spacing: 6px; color: #d9ecff;
+      text-shadow: 0 0 12px #6d9fd8; text-align: right; line-height: 1.1; white-space: nowrap; text-shadow: none !important;
+    }
+
+      /*.out-val {
+  
+}*/
+#outVolt {
+  color: #00ff6a !important;
+}
+#outAmp {
+  color: #ffd400 !important;
+}
+
+
+
+
+    .out-unit { font-size: 22px; color: #99b8d6; margin-left: 4px; }
+    .out-lbl { font-size: 10px; color: #7f99b3; font-weight: 600; padding-left: 4px; margin-top: 2px; }
+
+    .setpoint-card { background: #1c2530; border: 1px solid #435a6e; border-radius: 9px; padding: 7px 10px; }
+    .gin {
+      display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 5px 8px; align-items: center;
+      font-size: 11px; font-weight: 600; color: #b3c9df;
+    }
+    .gin input { width: 100%; text-align: right; }
+    .gin input:disabled { opacity: .4; }
+
+    .preset-row {
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: stretch;
+      padding: 6px 8px; background: #14202b; border: 1px solid #33495c; border-radius: 8px;
+    }
+    .preset-btn {
+      background: #2b3d4f; border: 1px solid #68819b; border-radius: 5px; padding: 5px 0; flex: 1 0 42px;
+      text-align: center; font-size: 10px; font-weight: 700; color: #dbe9fa; box-shadow: 0 2px 0 #0f171f;
+      cursor: pointer; transition: .06s; position: relative; min-width: 52px;
+    }
+    .preset-btn:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .preset-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .preset-btn.seq-active { background: #d97706; border-color: #fbbf24; color: #000; box-shadow: 0 0 10px #f59e0b; }
+    .preset-btn.edit-mode { background: #2e2a1f; border-color: #fbbf24; color: #fde68a; cursor: text; }
+    .preset-btn.edit-mode::after {
+      content: "✎"; position: absolute; top: -4px; right: -4px;
+      font-size: 9px; background: #fbbf24; color: #000; border-radius: 50%;
+      width: 13px; height: 13px; line-height: 13px; text-align: center;
+    }
+    .preset-row .edit-toggle {
+      flex: 0 0 auto; background: #1e2833; border: 1px solid #68819b; color: #dbe9fa;
+      font-size: 10px; font-weight: 700; padding: 5px 8px; border-radius: 5px;
+      cursor: pointer; box-shadow: 0 2px 0 #0f171f;
+    }
+    .preset-row .edit-toggle.on {
+      background: #fbbf24; color: #000; border-color: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b, 0 2px 0 #0f171f;
+    }
+    .preset-row .edit-toggle:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+
+    .start-btn {
+      background: #426280; border: 2px solid #aac2db; color: #fff; font-weight: 800; font-size: 18px;
+      padding: 10px 0; border-radius: 8px; width: 100%; letter-spacing: 2px; text-shadow: 0 2px 4px #000;
+      box-shadow: 0 5px 0 #17222d, 0 5px 12px #000; cursor: pointer; transition: .07s;
+    }
+    .start-btn:active { transform: translateY(5px); box-shadow: 0 0 0 #17222d, 0 5px 12px #000; }
+    .start-btn.on { background: #2e7d4f; border-color: #9fe; }
+    .start-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    .energy-row {
+      display: flex; gap: 14px; padding: 5px 14px; background: #111a22; border-radius: 8px;
+      border: 1px solid #2f4355; font-family: 'Courier New', monospace; font-size: 14px; font-weight: 700;
+      color: #b8d8ff; justify-content: space-between; align-items: center;
+    }
+    .energy-row span { color: #fff; background: #1b2b3a; padding: 1px 8px; border-radius: 5px; letter-spacing: 1px; }
+
+    .dbg {
+      background: #0a0e12; color: #7a8a9a; font-family: Consolas, monospace; font-size: 10px;
+      padding: 4px 10px; border-radius: 5px; margin-top: 4px;
+      height: 22px; line-height: 14px;
+      width: 100%; min-width: 0;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+      display: block; box-sizing: border-box;
+    }
+    .dbg.seq { color: #fbbf24; }
+
+    .footer-actions { display: flex; gap: 6px; margin-top: 4px; }
+    .footer-actions button {
+      flex: 1; background: #2b3d4f; border: 1px solid #68819b; color: #dbe9fa;
+      font-weight: 700; font-size: 11px; padding: 6px; border-radius: 5px; cursor: pointer; box-shadow: 0 2px 0 #0f171f;
+    }
+    .footer-actions button:active { transform: translateY(2px); box-shadow: 0 0 0 #0f171f; }
+    .footer-actions button.rec { background: #8a2d3d; border-color: #e88; }
+    .footer-actions button:disabled { opacity: .35; cursor: not-allowed; }
+
+    .locked .main-panel,
+    .locked .start-btn,
+    .locked .setpoint-card,
+    .locked .preset-row,
+    .locked .conn-panel,
+    .locked .footer-actions button,
+    .locked .mode-btn,
+    .locked .meter-strip { pointer-events: none; opacity: .5; filter: grayscale(.5); }
+
+    .lock-banner {
+      display: none; background: #7f1d1d; color: #fecaca; text-align: center; font-size: 11px;
+      font-weight: 700; padding: 3px; border-radius: 5px; margin-bottom: 6px; letter-spacing: 1px;
+    }
+    .locked .lock-banner { display: block; }
+
+    .remote-pill {
+      font-family: Consolas, monospace; font-size: 9px; font-weight: 700; letter-spacing: .5px;
+      padding: 3px 8px; border-radius: 10px; border: 1px solid #33495c; color: #7f99b3;
+      background: #0e1822; transition: .2s;
+    }
+    .remote-pill.active {
+      color: #000; background: #fbbf24; border-color: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+    }
+
+    /* ----------- COMPACT MODE ----------- */
+    .compact-btn {
+      background: #245b70; border: 1px solid #55a2bd; color: #e8f8ff;
+      font-weight: 700; font-size: 11px; padding: 5px 10px; border-radius: 6px;
+      cursor: pointer; box-shadow: 0 2px 0 #0f171f; white-space: nowrap;
+    }
+    .compact-btn:active { transform: translateY(2px); box-shadow: none; }
+    .compact-btn.on { background: #16734b; border-color: #57d69b; color: #fff; }
+
+    .dps-window.compact {
+      width: 760px; max-width: 100%; padding: 7px 9px 8px; border-radius: 12px;
+    }
+    .dps-window.compact .top-bar { margin-bottom: 6px; }
+    .dps-window.compact .logo-area { padding: 3px 9px 3px 5px; gap: 6px; }
+    .dps-window.compact .logo-dot { width: 20px; height: 20px; font-size: 12px; }
+    .dps-window.compact .logo-text { font-size: 12px; }
+    .dps-window.compact .top-right { gap: 7px; }
+    .dps-window.compact .main-panel {
+      grid-template-columns: 220px minmax(0, 1fr); gap: 8px; margin-bottom: 0;
+    }
+    .dps-window.compact .left-col { gap: 6px; }
+    .dps-window.compact .right-col { gap: 5px; }
+    .dps-window.compact .scope-panel { padding: 5px; }
+    .dps-window.compact .scope-canvas { height: 70px; }
+    .dps-window.compact .scope-live-item { font-size: 9px; padding: 1px 0; }
+    .dps-window.compact .conn-panel { padding: 6px 7px; }
+    .dps-window.compact .conn-panel-bottom { padding: 4px 7px; gap: 6px; }
+    .dps-window.compact .conn-panel-bottom .conn-label { font-size: 9px; }
+    .dps-window.compact .conn-panel-bottom .conn-status { min-height: 20px; font-size: 9px; }
+    .dps-window.compact .conn-row { gap: 4px; margin-bottom: 4px; }
+    .dps-window.compact .conn-label { width: 58px; font-size: 10px; }
+    .dps-window.compact select,
+    .dps-window.compact input[type=number],
+    .dps-window.compact input[type=text] { font-size: 10px; padding: 3px 4px; }
+    .dps-window.compact .connect-btn { font-size: 10px; padding: 4px 8px; }
+    .dps-window.compact .mode-bar { gap: 5px; padding: 4px 6px; border-radius: 7px; }
+    .dps-window.compact .mode-pill { gap: 4px; padding: 3px 9px; font-size: 11px; }
+    .dps-window.compact .mode-pill .led { width: 7px; height: 7px; }
+    .dps-window.compact .mode-btn { font-size: 9px; padding: 4px 6px; }
+    .dps-window.compact .flag-inline { font-size: 8px; margin-left: 2px; }
+    .dps-window.compact .meter-strip { gap: 7px; padding: 3px 6px; min-width: 145px; flex: 1 1 145px; }
+    .dps-window.compact .meter-label { font-size: 7px; }
+    .dps-window.compact .meter-bar-bg { height: 4px; }
+    .dps-window.compact .output-block { gap: 7px; padding: 6px 8px; border-radius: 8px; }
+    .dps-window.compact .out-meter { padding: 4px 7px; border-radius: 6px; }
+    .dps-window.compact .out-val { font-size: 34px; letter-spacing: 3px; line-height: 1; }
+    .dps-window.compact .out-unit { font-size: 15px; margin-left: 2px; }
+    .dps-window.compact .out-lbl { font-size: 8px; margin-top: 1px; }
+    .dps-window.compact .setpoint-card { padding: 5px 7px; border-radius: 7px; }
+    .dps-window.compact .gin { gap: 3px 5px; font-size: 9px; }
+    .dps-window.compact .gin input { min-width: 0; padding: 3px 4px; }
+    .dps-window.compact #applyBtn { margin-top: 4px !important; }
+    .dps-window.compact .preset-row { gap: 4px; padding: 4px 5px; }
+    .dps-window.compact .preset-btn { min-width: 40px; flex: 1 0 38px; font-size: 9px; padding: 4px 0; }
+    .dps-window.compact .preset-row .edit-toggle { font-size: 9px; padding: 4px 6px; }
+    .dps-window.compact .energy-row { gap: 6px; padding: 4px 8px; font-size: 11px; }
+    .dps-window.compact .energy-row span { padding: 1px 5px; }
+    .dps-window.compact .start-btn { font-size: 15px; padding: 7px 0; }
+    .dps-window.compact .footer-actions { gap: 4px; margin-top: 1px; }
+    .dps-window.compact .footer-actions button { font-size: 9px; padding: 5px 3px; }
+    .dps-window.compact .dbg { height: 18px; line-height: 12px; font-size: 9px; margin-top: 2px; }
+    @media (max-width: 780px) {
+      .dps-window.compact { width: 100%; }
+      .dps-window.compact .main-panel { grid-template-columns: 1fr; }
+      .dps-window.compact .scope-canvas { height: 65px; }
+    }
+
+  </style>
+</head>
+<body>
+<div class="dps-window" id="dpsWindow">
+  <div class="top-bar">
+    <!-- <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div></div> -->
+    <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div>
+    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.5  </span>
+</div>
+    <div class="top-right">
+      <button class="compact-btn" id="compactBtn" type="button" onclick="toggleCompactMode()">▣ Compact</button>
+      <button class="lock-btn" id="lockBtn" onclick="toggleLock()">🔒 Lock</button>
+      
+    </div>
+  </div>
+
+  <div class="lock-banner" id="lockBanner">INTERFACE LOCKED — click 🔓 Unlock to edit</div>
+
+  <div class="main-panel">
+    <div class="left-col">
+      
+      <!-- UPDATED OSCILLOSCOPE PANEL -->
+      <div class="scope-panel">
+        <div class="scope-header">
+          <span>OSCILLOSCOPE</span>
+          <div class="scope-legend">
+            <span style="color:#3fcb6b">● V</span>
+            <span style="color:#ffd966">● A</span>
+            <span style="color:#f87171">● W</span>
+          </div>
+        </div>
+        <canvas id="scopeCanvas" width="280" height="120" class="scope-canvas"></canvas>
+        
+        <!-- Live values row -->
+        <div class="scope-live-values">
+          <div class="scope-live-item volt">V: <span id="scopeVoltVal">0.00</span></div>
+          <div class="scope-live-item amp">A: <span id="scopeAmpVal">0.000</span></div>
+          <div class="scope-live-item watt">W: <span id="scopeWattVal">0.00</span></div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC: Device & Network Info Panel -->
+      <div class="net-panel">
+        <div class="net-title net-title-status">
+          <span class="net-title-label">DEVICE & NETWORK INFO</span>
+          <span id="infoConnResetCount" class="net-head-counter">0</span>
+          <span id="infoConnTime" class="net-head-time">00:00:00</span>
+        </div>
+        <div class="net-split">
+          
+          <!-- Left Column: Device -->
+          <div class="net-col">
+            <div class="net-item"><span>Board</span><span>esp8266_01</span></div> <!-- Static as requested -->
+            <div class="net-item"><span>MAC Addr</span><span id="infoMac">Waiting...</span></div>
+            <div class="net-item"><span>Firmware</span><span id="infoFw">Waiting...</span></div>
+            <div class="net-item"><span>Build Date</span><span id="infoBuild">Waiting...</span></div>
+            <div class="net-item"><span>Baud Rate</span><span id="infoBaud">9600</span></div>
+          </div>
+
+          <!-- Right Column: Network -->
+          <div class="net-col">
+            <div class="net-item"><span>Wi-Fi SSID</span><span id="infoSsid">Waiting...</span></div>
+            <div class="net-item"><span>Signal</span><span id="infoRssi">Waiting...</span></div>
+            <div class="net-item"><span>IP Address</span><span id="infoIp">Waiting...</span></div>
+            <div class="net-item"><span>TCP Port</span><span id="infoTcpPort">Waiting...</span></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="right-col">
+      <div class="mode-bar">
+        <div class="mode-pill cv" id="cvPill"><span class="led"></span>CV</div>
+        <div class="mode-pill cc" id="ccPill"><span class="led"></span>CC</div>
+        <div class="mode-btn" id="forceCvBtn" onclick="forceMode('cv')">Force CV</div>
+        <div class="mode-btn" id="forceCcBtn" onclick="forceMode('cc')">Force CC</div>
+        <div class="mode-btn on" id="autoBtn" onclick="forceMode('auto')">Auto</div>
+        <div class="flag-inline" id="flagDebug">b14=00 b17=00 · —</div>
+
+        <div class="meter-strip">
+          <div class="meter-item">
+            <div class="meter-label"><span>V</span><span id="meterVoltVal">0.00</span></div>
+            <div class="meter-bar-bg"><div class="meter-bar-fill volt" id="meterVoltBar" style="width:0%"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>A</span><span id="meterAmpVal">0.000</span></div>
+            <div class="meter-bar-bg"><div class="meter-bar-fill amp" id="meterAmpBar" style="width:0%"></div></div>
+          </div>
+          <div class="meter-item">
+            <div class="meter-label"><span>W</span><span id="meterWattVal">0.00</span></div>
+            <div class="meter-bar-bg"><div class="meter-bar-fill watt" id="meterWattBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="output-block">
+        <div class="out-meter">
+          <div class="out-val" id="outVolt">00.00<span class="out-unit">V</span></div>
+          <div class="out-lbl" id="vinLabel">Vin: 0.00 V</div>
+        </div>
+        <div class="out-meter">
+          <div class="out-val" id="outAmp">0.000<span class="out-unit">A</span></div>
+          <div class="out-lbl">OUTPUT CURRENT</div>
+        </div>
+      </div>
+
+      <div class="setpoint-card">
+        <div class="gin">
+          <span>V-SET</span><input id="vs" type="number" step="0.01" value="5.00">
+          <span>I-SET</span><input id="is" type="number" step="0.001" value="2.000">
+          <span>OVP</span><input id="ov" type="number" step="0.01" value="30.00">
+          <span>OCP</span><input id="oc" type="number" step="0.001" value="5.200">
+        </div>
+        <button class="connect-btn" id="applyBtn" style="width:100%;margin-top:6px;background:#3a7bd5" onclick="applySet()">APPLY SETTINGS</button>
+      </div>
+
+      <div class="preset-row" id="presetRow">
+        <button class="preset-btn" data-idx="0"></button>
+        <button class="preset-btn" data-idx="1"></button>
+        <button class="preset-btn" data-idx="2"></button>
+        <button class="preset-btn" data-idx="3"></button>
+        <button class="preset-btn" data-idx="4"></button>
+        <button class="preset-btn" data-idx="5"></button>
+        <button class="edit-toggle" id="editToggle" onclick="toggleEditMode()" title="Click to edit preset values">✎ Edit</button>
+      </div>
+
+      <div class="energy-row">
+        <div id="timeDisplay">00:00:00</div>
+        <div><span id="ahDisplay">0.000</span> Ah</div>
+        <div><span id="whDisplay">0.00</span> Wh</div>
+        <div><span id="wDisplay">0.00</span> W</div>
+      </div>
+
+      <button class="start-btn" id="startBtn">START</button>
+
+      <div class="footer-actions">
+        <button onclick="resetAhWh()">Reset Ah/Wh</button>
+        <button id="csvBtn" class="rec" onclick="toggleLog()">Start CSV</button>
+        <button id="remoteBtn" class="rec" onclick="toggleRemote()" style="background:#2a5d4a;border-color:#5fe8b0;">Take Remote</button>
+      </div>
+
+      <div class="dbg" id="dbg">RX: Waiting for connection...</div>
+    </div>
+  </div>
+
+  <!-- Full-width compact connection controls, placed below the main controls -->
+  <div class="conn-panel conn-panel-bottom">
+    <div class="conn-row"><div class="conn-label">Connection</div></div>
+    <div class="conn-row conn-device-row">
+      <input id="portInput" type="text" value="COM12" style="flex:1; min-width:0; text-align:center;" placeholder="e.g. COM12">
+      <select id="baudSelect">
+        <option value="9600">9600</option><option value="115200">115200</option>
+      </select>
+      <button class="connect-btn" id="connectBtn">Connect</button>
+    </div>
+    <div class="conn-row conn-extra-row">
+      <span style="font-size:11px;color:#adc5df">Addr</span>
+      <input id="addrInput" type="number" value="1" min="1" max="255" style="width:40px">
+      <span style="font-size:11px;color:#adc5df;margin-left:4px">Boot</span>
+      <select id="bootPresetSelect" style="flex:1">
+        <option value="last">Last Use</option>
+        <option value="3.3">3.3V</option>
+        <option value="5">5V</option>
+        <option value="12">12V</option>
+        <!-- <option value="OFF">OFF</option> -->
+        <option value="0">OFF</option>
+      </select>
+    </div>
+    <div class="conn-status" id="connStatus">—</div>
+  </div>
+</div>
+
+<script>
+
+  /* =========================================================================
+   7-SEGMENT DIGIT RENDERER
+   ========================================================================= */
+// Segment map: which of a,b,c,d,e,f,g are ON for each digit 0-9
+const SEG_MAP = {
+  '0': 'abcdef',   // no g
+  '1': 'bc',
+  '2': 'abged',    // a,b,g,e,d
+  '3': 'abgcd',    // a,b,g,c,d
+  '4': 'fgbc',     // f,g,b,c
+  '5': 'afgcd',    // a,f,g,c,d
+  '6': 'afgecd',   // a,f,g,e,c,d
+  '7': 'abc',
+  '8': 'abcdefg',
+  '9': 'abcdfg',   // a,b,c,d,f,g
+  '-': 'g',
+  ' ': ''
+};
+
+/**
+ * Build 7-seg HTML for a numeric string.
+ * @param {string} str        e.g. "05.00" or "1.234"
+ * @param {string} color      CSS color for currentColor
+ * @param {string} extraClass optional class on wrapper
+ */
+function seg7(str, color, extraClass) {
+  let html = `<span class="out-val" style="color:${color};gap:2px;">`;
+  for (const ch of str) {
+    if (ch === '.') {
+      html += `<span class="seg7-dot"></span>`;
+    } else {
+      const on = SEG_MAP[ch] || '';
+      html += `<span class="seg7-digit">`;
+      for (const seg of 'abcdefg') {
+        html += `<span class="${seg}${on.includes(seg) ? ' on' : ''}"></span>`;
+      }
+      html += `</span>`;
+    }
+  }
+  return html + `</span>`;
+}
+
+
+  /* =========================================================================
+     GLOBAL STATE
+     ========================================================================= */
+  let port, writer, reader, run = 0, tmr, on = 0, ah = 0, wh = 0, sec = 0, t0 = Date.now(), log = 0, rows = [];
+  let vH = Array(100).fill(0), iH = Array(100).fill(0), wH = Array(100).fill(0);
+  let modeOverride = 'auto';
+  let interfaceLocked = false;
+  let remoteHeld = false;
+  let presetBusy = false;
+  let outputBusy = false;
+  let presetEditMode = false;
+  let connStartTime = null; // <-- ADD THIS
+  let connTimer = null;     // <-- ADD THIS
+  let lastRxTime = 0; // <-- ADD THIS
+  const $ = id => document.getElementById(id);
+
+  let latestVo = 0, latestIo = 0, latestWo = 0;
+
+  const PRE_DELAY_MS = 1000;
+  const POST_STOP_MS = 6000;
+
+  /* =========================================================================
+     USER-EDITABLE PRESETS
+     ========================================================================= */
+  const PRESET_STORAGE_KEY = 'dpsmaster_presets_v1';
+  const DEFAULT_PRESETS = [
+    { v: 3.3, i: 1.0 }, { v: 5.0, i: 2.0 }, { v: 9.0, i: 2.0 }, { v: 12.0, i: 3.0 }, { v: 19.0, i: 3.0 }, { v: 24.0, i: 2.0 }, { v: 0.0, i: 0.0 } ];
+  let presets = loadPresets();
+  function loadPresets() {
+    try {
+      const raw = localStorage.getItem(PRESET_STORAGE_KEY);
+      if (!raw) return DEFAULT_PRESETS.slice();
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length !== 6) return DEFAULT_PRESETS.slice();
+      return arr.map(p => ({
+        v: Math.max(0, Math.min(30, parseFloat(p.v) || 0)),
+        i: Math.max(0, Math.min(5.2, parseFloat(p.i) || 0)),
+      }));
+    } catch (e) { return DEFAULT_PRESETS.slice(); }
+  }
+  function savePresets() {
+    try { localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(presets)); } catch (e) {}
+  }
+  function renderPresets() {
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      const idx = parseInt(btn.dataset.idx, 10);
+      const p = presets[idx];
+      btn.textContent = `${p.v.toFixed(1)}V/${p.i.toFixed(2)}A`;
+      btn.title = presetEditMode ? 'Click to edit this preset' : 'Click to apply this preset';
+    });
+  }
+  function toggleEditMode() {
+    if (interfaceLocked) return;
+    if (presetBusy) { alert('Preset sequence running, please wait.'); return; }
+    presetEditMode = !presetEditMode;
+    const t = $('editToggle');
+    t.classList.toggle('on', presetEditMode);
+    t.textContent = presetEditMode ? '✓ Done' : '✎ Edit';
+    document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.toggle('edit-mode', presetEditMode));
+    updateRemoteUI();
+    renderPresets();
+  }
+  function onPresetClick(e) {
+    const btn = e.currentTarget;
+    const idx = parseInt(btn.dataset.idx, 10);
+    if (presetEditMode) {
+      const cur = presets[idx];
+      const newV = prompt(`Preset ${idx + 1} — Voltage (V, 0–30):`, cur.v.toFixed(2));
+      if (newV === null) return;
+      const newI = prompt(`Preset ${idx + 1} — Current (A, 0–5.2):`, cur.i.toFixed(3));
+      if (newI === null) return;
+      const v = parseFloat(newV);
+      const i = parseFloat(newI);
+      if (!isFinite(v) || !isFinite(i) || v < 0 || v > 30 || i < 0 || i > 5.2) {
+        alert('Invalid value. Voltage 0–30 V, Current 0–5.2 A.'); return;
+      }
+      presets[idx] = { v, i };
+      savePresets(); renderPresets();
+      $('dbg').textContent = `Preset ${idx + 1} saved: ${v.toFixed(2)}V / ${i.toFixed(3)}A`;
+      return;
+    }
+    const p = presets[idx];
+    setPre(p.v, p.i);
+  }
+  document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', onPresetClick));
+
+  /* =========================================================================
+     PACKET HELPERS
+     ========================================================================= */
+  function mkPkt(cmd, pl) {
+    const a = parseInt($('addrInput').value || '1') & 255, p = new Uint8Array(20);
+    p.set(Array.of(0xAA, a, cmd & 255), 0);
+    if (pl) p.set(pl.slice(0, 16), 3);
+    let s = 0;
+    for (let i = 0; i < 19; i++) s += p.at(i);
+    p.set(Array.of(s & 255), 19);
+    return p;
+  }
+  async function tx(p) {
+    if (writer) { try { await writer.write(p) } catch (e) {} }
+  }
+
+  /* =========================================================================
+     AUTO-CONNECT & BOOT PRESET STORAGE
+     ========================================================================= */
+  const LAST_PORT_KEY = 'dpsmaster_last_port';
+  const LAST_BAUD_KEY = 'dpsmaster_last_baud';
+  const LAST_IDS_KEY  = 'dpsmaster_last_port_ids';
+  const BOOT_PRESET_KEY = 'dpsmaster_boot_preset';
+  let autoConnectTried = false;
+
+  function setConnStatus(text, cls) {
+    const el = $('connStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'conn-status' + (cls ? ' ' + cls : '');
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // /* =========================================================================
+  //    BOOT PRESET LOGIC
+  //    ========================================================================= */
+  // function updateUIFromBootPreset() {
+  //   const savedVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+  //   $('bootPresetSelect').value = savedVal;
+  //   if (savedVal === 'last') return;
+    
+  //   let targetIdx = -1;
+  //   if (savedVal === '3.3') targetIdx = 0;
+  //   if (savedVal === '5')   targetIdx = 1;
+  //   if (savedVal === '12')  targetIdx = 3;
+  //   if (savedVal === '0')   targetIdx = 6;
+
+  //   if (targetIdx >= 0 && presets[targetIdx]) {
+  //     $('vs').value = presets[targetIdx].v.toFixed(2);
+  //     $('is').value = presets[targetIdx].i.toFixed(3);
+  //   }
+  // }
+
+  // $('bootPresetSelect').addEventListener('change', (e) => {
+  //   const val = e.target.value;
+  //   localStorage.setItem(BOOT_PRESET_KEY, val);
+  //   updateUIFromBootPreset();
+
+  //   if (port && remoteHeld && val !== 'last' && !presetBusy) {
+  //     let targetIdx = -1;
+  //     if (val === '3.3') targetIdx = 0;
+  //     if (val === '5')   targetIdx = 1;
+  //     if (val === '12')  targetIdx = 3;
+  //     if (val === '0')   targetIdx = 6;
+      
+  //     if (targetIdx >= 0 && presets[targetIdx]) {
+  //       setPre(presets[targetIdx].v, presets[targetIdx].i);
+  //     }
+  //   }
+  // });
+
+  // function applyBootPreset() {
+  //   const bootVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+  //   if (bootVal === 'last') return;
+
+  //   let targetIdx = -1;
+  //   if (bootVal === '3.3') targetIdx = 0;
+  //   if (bootVal === '5')   targetIdx = 1;
+  //   if (bootVal === '12')  targetIdx = 3;
+  //   if (bootVal === '0')   targetIdx = 6;
+
+  //   if (targetIdx >= 0 && presets[targetIdx]) {
+  //     setTimeout(() => {
+  //       if (port && remoteHeld && !presetBusy) {
+  //         setPre(presets[targetIdx].v, presets[targetIdx].i);
+  //       }
+  //     }, 600);
+  //   }
+  // }
+
+
+
+
+
+
+
+
+
+  /* =========================================================================
+     BOOT PRESET LOGIC / NEW FOR 0,0 OR OFF 
+     ========================================================================= */
+  async function turnOutputOff() {
+    if (!port || !remoteHeld || outputBusy) return;
+    const btn = $('startBtn');
+    outputBusy = true;
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+
+    try {
+      await tx(mkPkt(0x22, Array.of(0)));
+      on = 0;
+      btn.textContent = 'START';
+      btn.classList.remove('on');
+    } catch (e) {
+      $('dbg').textContent = 'Boot OFF command failed: ' + (e.message || e);
+    } finally {
+      outputBusy = false;
+      btn.style.opacity = '';
+      updateRemoteUI();
+    }
+  }
+
+  function updateUIFromBootPreset() {
+    const savedVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+    $('bootPresetSelect').value = savedVal;
+    if (savedVal === 'last') return;
+    
+    let targetIdx = -1;
+    if (savedVal === '3.3') targetIdx = 0;
+    if (savedVal === '5')   targetIdx = 1;
+    if (savedVal === '12')  targetIdx = 3;
+    if (savedVal === '0')   targetIdx = 6;
+
+    if (targetIdx >= 0 && presets[targetIdx]) {
+      $('vs').value = presets[targetIdx].v.toFixed(2);
+      $('is').value = presets[targetIdx].i.toFixed(3);
+    }
+  }
+
+  $('bootPresetSelect').addEventListener('change', async (e) => {
+    const val = e.target.value;
+    localStorage.setItem(BOOT_PRESET_KEY, val);
+    updateUIFromBootPreset();
+
+    if (port && remoteHeld && val !== 'last' && !presetBusy) {
+      // If OFF is selected, turn output off directly without triggering setPre's 6s auto-start
+      if (val === '0') {
+        await turnOutputOff();
+        return;
+      }
+
+      let targetIdx = -1;
+      if (val === '3.3') targetIdx = 0;
+      if (val === '5')   targetIdx = 1;
+      if (val === '12')  targetIdx = 3;
+      
+      if (targetIdx >= 0 && presets[targetIdx]) {
+        await setPre(presets[targetIdx].v, presets[targetIdx].i);
+      }
+    }
+  });
+
+  function applyBootPreset() {
+    const bootVal = localStorage.getItem(BOOT_PRESET_KEY) || 'last';
+    if (bootVal === 'last') return;
+
+    // If OFF is selected on boot, ensure output is OFF and skip setPre()
+    if (bootVal === '0') {
+      setTimeout(async () => {
+        if (port && remoteHeld && !presetBusy) {
+          await turnOutputOff();
+        }
+      }, 600);
+      return;
+    }
+
+    let targetIdx = -1;
+    if (bootVal === '3.3') targetIdx = 0;
+    if (bootVal === '5')   targetIdx = 1;
+    if (bootVal === '12')  targetIdx = 3;
+
+    if (targetIdx >= 0 && presets[targetIdx]) {
+      setTimeout(async () => {
+        if (port && remoteHeld && !presetBusy) {
+          await setPre(presets[targetIdx].v, presets[targetIdx].i);
+        }
+      }, 600);
+    }
+  }
+
+
+//--------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* =========================================================================
+     CONNECTION
+     ========================================================================= */
+  async function toggleConn() {
+    if (interfaceLocked) return;
+
+    if (port) {
+      run = 0; clearInterval(tmr);
+      try { await tx(mkPkt(0x20, Array.of(0))); } catch (e) {}
+      try { await reader.cancel(); } catch (e) {}
+      try { writer.releaseLock(); } catch (e) {}
+      try { await port.close(); } catch (e) {}
+      port = writer = reader = null;
+      remoteHeld = false;
+      presetBusy = false;
+      clearPresetHighlight();
+      updateRemoteUI();
+      $('connectBtn').textContent = 'Connect';
+      $('connectBtn').classList.remove('red');
+      $('dbg').textContent = 'RX: Disconnected.';
+      setConnStatus('Disconnected.', '');
+      return;
+    }
+
+    await connectSerial({ auto: false });
+  }
+
+  async function connectSerial({ auto }) {
+
+      // --- ADD THIS FIX: Ensure the port is actually closed before trying to open it ---
+    if (port) {
+      try { await port.close(); } catch(e) {}
+      port = writer = reader = null;
+    }
+    // --------------------------------------------------------------------------------
+
+
+    if (auto) {
+      setConnStatus('Auto-connecting to saved port…', 'try');
+
+      if (!('serial' in navigator)) {
+        setConnStatus('Web Serial not supported in this browser. Use Chrome/Edge.', 'fail');
+        $('dbg').textContent = 'Auto-connect: Web Serial unsupported.';
+        return;
+      }
+
+      const savedBaud = parseInt(localStorage.getItem(LAST_BAUD_KEY) || '9600');
+      const savedIdsRaw = localStorage.getItem(LAST_IDS_KEY);
+      const hasSaved = localStorage.getItem(LAST_PORT_KEY) === 'granted';
+
+      if (!hasSaved) {
+        setConnStatus('No previous port saved. Click Connect to choose one (first time only).', '');
+        $('dbg').textContent = 'Auto-connect: no saved port. Click Connect manually.';
+        return;
+      }
+
+      let granted = [];
+      try { granted = await navigator.serial.getPorts(); }
+      catch (e) { granted = []; }
+
+      if (!granted || granted.length === 0) {
+        setConnStatus('Saved port not yet authorized in this browser session. Click Connect once to grant permission.', 'fail');
+        $('dbg').textContent = 'Auto-connect: no authorized ports found.';
+        return;
+      }
+
+      let chosen = null;
+      if (savedIdsRaw) {
+        try {
+          const saved = JSON.parse(savedIdsRaw);
+          if (saved && saved.usbVendorId != null) {
+            chosen = granted.find(p => {
+              const info = p.getInfo ? p.getInfo() : {};
+              return info.usbVendorId === saved.usbVendorId &&
+                     info.usbProductId === saved.usbProductId;
+            });
+          }
+        } catch (e) {}
+      }
+      if (!chosen) chosen = granted[0];
+
+      try {
+        port = chosen;
+        await port.open({ baudRate: savedBaud });
+        writer = port.writable.getWriter();
+        run = 1; t0 = Date.now();
+
+        $('connectBtn').textContent = 'Disconnect';
+        $('connectBtn').classList.add('red');
+
+        rxLoop();
+
+        remoteHeld = true;
+        updateRemoteUI();
+        lastRxTime = Date.now(); // <-- ADD THIS to reset the watchdog timer
+        await tx(mkPkt(0x20, Array.of(1)));
+
+        tmr = setInterval(() => tx(mkPkt(0x29)), 250);
+
+        setConnStatus(`Auto-connected on ${$('portInput').value} at ${savedBaud} baud Rate.`, 'ok');
+        $('dbg').textContent = `Auto-connected (${savedBaud} baud) + .`;
+        
+        applyBootPreset();
+      } catch (e) {
+        port = writer = reader = null;
+        remoteHeld = false;
+        updateRemoteUI();
+        setConnStatus('Auto-connect failed: ' + (e.message || e) + '. Click Connect to select manually.', 'fail');
+        $('dbg').textContent = 'Auto-connect failed. Click Connect to select port manually.';
+      }
+      return;
+    }
+
+    const selectedPort = $('portInput').value.toUpperCase().trim() || 'COM1';
+    const selectedBaud = parseInt($('baudSelect').value);
+    
+    setConnStatus(`Waiting for ${selectedPort} selection…`, 'try');
+    try {
+      port = await navigator.serial.requestPort();
+      await port.open({ baudRate: selectedBaud });
+      writer = port.writable.getWriter();
+      run = 1; t0 = Date.now();
+
+      try {
+        const info = port.getInfo ? port.getInfo() : {};
+        localStorage.setItem(LAST_PORT_KEY, 'granted');
+        localStorage.setItem(LAST_BAUD_KEY, selectedBaud);
+        if (info && info.usbVendorId != null) {
+          localStorage.setItem(LAST_IDS_KEY, JSON.stringify({
+            usbVendorId: info.usbVendorId,
+            usbProductId: info.usbProductId
+          }));
+        } else {
+          localStorage.removeItem(LAST_IDS_KEY);
+        }
+      } catch (e) {}
+
+      $('connectBtn').textContent = 'Disconnect';
+      $('connectBtn').classList.add('red');
+
+      rxLoop();
+
+      remoteHeld = true;
+      updateRemoteUI();
+      lastRxTime = Date.now(); // <-- Ensure watchdog resets  //11111
+      await tx(mkPkt(0x20, Array.of(1)));
+
+      tmr = setInterval(() => tx(mkPkt(0x29)), 250);
+
+      setConnStatus(`Connected on ${selectedPort} at ${selectedBaud} baud Rate.`, 'ok');
+      $('dbg').textContent = 'Connected + .';
+
+      applyBootPreset();
+    } catch (e) {
+      port = writer = reader = null;
+      remoteHeld = false;
+      updateRemoteUI();
+      setConnStatus('Connection failed: ' + (e.message || e), 'fail');
+      alert('Connection failed: ' + (e.message || e));
+    }
+  }
+
+  /* =========================================================================
+     RECEIVE LOOP
+     ========================================================================= */
+  async function rxLoop() {
+    let b = Array.of();
+    while (port && port.readable && run) {
+      reader = port.readable.getReader();
+      try {
+        while (1) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          for (const x of value) {
+            if (!b.length && x !== 0xAA) continue;
+            b.push(x);
+            if (b.length === 20) {
+              const hex = b.map(v => v.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+              if (!presetBusy) $('dbg').textContent = 'RX: ' + hex;
+              if ((b.slice(0, 19).reduce((a, c) => a + c, 0) & 255) === b.at(19)) parse(b);
+              b = Array.of();
+            }
+          }
+        }
+      } catch (e) {} finally { try { reader.releaseLock(); } catch (e) {} }
+    }
+  }
+
+  /* =========================================================================
+     PARSE TELEMETRY & DYNAMIC INFO
+     ========================================================================= */
+  function parse(r) {
+    // DYNAMIC INFO HANDLER (Command 0x99)
+    if (r.at(2) === 0x99) {
+      lastRxTime = Date.now(); // <-- Watchdog sees Network Info packets
+      try {
+        // Convert ASCII bytes back to string, strip trailing nulls/spaces
+        const rawStr = String.fromCharCode(...r.slice(3, 19)).replace(/\0/g, '').trim();
+        const parts = rawStr.split(',');
+        parts.forEach(part => {
+          const [key, val] = part.split(':');
+          if (!key || !val) return;
+          const k = key.trim().toLowerCase();
+          if (k === 'ssid') $('infoSsid').textContent = val.trim();
+          if (k === 'rssi') $('infoRssi').textContent = val.trim();
+          // if (k === 'ip')$('infoIp').textContent = val.trim();
+          if (k === 'ip') $('infoIp').textContent = val.trim();
+          if (k === 'mac') $('infoMac').textContent = val.trim();
+          if (k === 'fw') $('infoFw').textContent = val.trim();
+          if (k === 'build') $('infoBuild').textContent = val.trim();
+          if (k === 'port') $('infoTcpPort').textContent = val.trim();
+        });
+      } catch (e) {}
+      return; 
+    }
+
+    if (r.at(2) !== 0x29) return;
+     lastRxTime = Date.now(); // <-- Watchdog sees Telemetry packets
+
+    const vi = ((r.at(3) << 8) | r.at(4)) / 100;
+    const vo = ((r.at(5) << 8) | r.at(6)) / 100;
+    const io = ((r.at(7) << 8) | r.at(8)) / 1000;
+    const rawW = ((r.at(9) << 24) >>> 0) + ((r.at(10) << 16) | (r.at(11) << 8) | r.at(12));
+    const wo = rawW / 1000;
+
+    if (vo > 0.05) on = 1;
+    else if (r.at(16) === 0 && vo < 0.05) on = 0;
+
+    latestVo = vo; latestIo = io; latestWo = wo;
+
+    const now = Date.now(), dt = (now - t0) / 1000;
+    t0 = now;
+    if (on) { sec += dt; ah += io * (dt / 3600); wh += (vo * io) * (dt / 3600); }
+
+    vH.push(vo); vH.shift();
+    iH.push(io); iH.shift();
+    wH.push(wo); wH.shift();
+
+    $('outVolt').innerHTML = vo.toFixed(2).padStart(5, '0') + '<span class="out-unit">V</span>';
+    $('outAmp').innerHTML  = io.toFixed(3) + '<span class="out-unit">A</span>';
+    $('vinLabel').textContent = 'Vin: ' + vi.toFixed(2) + ' V';
+
+    $('outVolt').innerHTML =
+    seg7(vo.toFixed(2).padStart(5, '0'), '#00ff6a') +
+    '<span class="out-unit">V</span>';
+
+    $('outAmp').innerHTML =
+    seg7(io.toFixed(3), '#ffd400') +
+    '<span class="out-unit">A</span>';
+
+
+    const maxV = 30, maxI = 5.0, maxW = 150;
+    $('meterVoltBar').style.width = Math.min(100, (vo / maxV) * 100) + '%';
+    $('meterVoltVal').textContent = vo.toFixed(2);
+    $('meterAmpBar').style.width  = Math.min(100, (io / maxI) * 100) + '%';
+    $('meterAmpVal').textContent  = io.toFixed(3);
+    $('meterWattBar').style.width = Math.min(100, (wo / maxW) * 100) + '%';
+    $('meterWattVal').textContent = wo.toFixed(2);
+
+    // Update Scope Live Values
+    $('scopeVoltVal').textContent = vo.toFixed(2);
+    $('scopeAmpVal').textContent  = io.toFixed(3);
+    $('scopeWattVal').textContent = wo.toFixed(2);
+
+    const b14 = r.at(14), b17 = r.at(17);
+    const setV = parseFloat($('vs').value) || 0;
+    const setI = parseFloat($('is').value) || 0;
+    const flagA = (b14 & 1) === 1;
+    const flagB = (b17 & 1) === 1;
+
+    // STRICT CC MODE: Active ONLY if actual current equals or slightly exceeds the set current limit.
+    let inferred;
+    if (setI > 0 && io >= (setI - 0.001)) {
+      inferred = 'cc';
+    } else if (setV > 0 && vo > setV * 0.90) {
+      inferred = 'cv';
+    } else {
+      inferred = 'cv';
+    }
+
+    let isCC;
+    if (modeOverride === 'cc') isCC = true;
+    else if (modeOverride === 'cv') isCC = false;
+    else isCC = (inferred === 'cc');
+
+    $('ccPill').classList.toggle('on', isCC);
+    $('cvPill').classList.toggle('on', !isCC);
+
+    $('flagDebug').textContent =
+      `b14=${b14.toString(16).padStart(2, '0')} b17=${b17.toString(16).padStart(2, '0')}`
+      + ` A=${flagA ? 1 : 0} B=${flagB ? 1 : 0} → ${inferred} [${modeOverride}]`;
+
+    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+    const s = String(Math.floor(sec % 60)).padStart(2, '0');
+    $('timeDisplay').textContent = `${h}:${m}:${s}`;
+    $('ahDisplay').textContent = ah.toFixed(3);
+    $('whDisplay').textContent = wh.toFixed(2);
+
+    if (!presetBusy) {
+      const btn = $('startBtn');
+      btn.textContent = on ? 'STOP' : 'START';
+      btn.classList.toggle('on', !!on);
+    }
+
+    if (log) rows.push(Array.of(
+      new Date().toLocaleTimeString(), vi.toFixed(2), vo.toFixed(2),
+      io.toFixed(3), wo.toFixed(2), ah.toFixed(4), wh.toFixed(3)
+    ).join(','));
+
+    drawScope();
+  }
+
+
+
+
+ /* =========================================================================
+   PRO DSO OSCILLOSCOPE MONITOR — NATIVE HTML CRISP HUD + CLEAN WAVEFORMS
+   ========================================================================= */
+let lastScopeTick = Date.now(), secPerDiv = 1.0;
+let scopeTimeZoom = 1; // 1x, 2x, 4x, 8x (Mouse Wheel)
+let scopeVertZoom = 1; // 1x, 2x, 4x (Click to cycle, Double-click to reset)
+let scopeZoomInit = false;
+
+function initScopeHUDAndZoom() {
+  if (scopeZoomInit) return;
+  const c = $('scopeCanvas');
+  if (!c) return;
+  scopeZoomInit = true;
+
+  // 1. Inject razor-sharp HTML HUD bar right above the canvas
+  if (!$('scopeNativeHud')) {
+    const hud = document.createElement('div');
+    hud.id = 'scopeNativeHud';
+    hud.style.cssText = `
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 6px;
+      margin-bottom: 2px;
+      background: #080e14;
+      border-radius: 4px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      user-select: none;
+    `;
+    hud.innerHTML = `
+      <span id="hudV" style="color:#00ff6a;">V: 2V/d</span>
+      <span id="hudA" style="color:#ffd400;">A: 1A/d</span>
+      <span id="hudW" style="color:#ff5252;">W: 10W/d</span>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span id="hudT" style="color:#38e8ff;">T: 1.0s/d</span>
+        <span id="hudStatus" style="background:#ffd400; color:#04070b; padding:1px 5px; border-radius:3px; font-size:10px; font-weight:800; line-height:1.2;">❚❚ STOP</span>
+      </div>
+    `;
+    c.parentNode.insertBefore(hud, c);
+  }
+
+  // 2. Interactive Zoom Controls
+  c.style.cursor = 'zoom-in';
+  c.title = 'Scroll: Time Zoom | Click: Amplitude Zoom | Double-Click: Reset';
+  c.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    scopeTimeZoom = e.deltaY < 0 ? Math.min(8, scopeTimeZoom * 2) : Math.max(1, scopeTimeZoom / 2);
+    drawScope();
+  }, { passive: false });
+  c.addEventListener('click', () => {
+    scopeVertZoom = scopeVertZoom >= 4 ? 1 : scopeVertZoom * 2;
+    drawScope();
+  });
+  c.addEventListener('dblclick', () => {
+    scopeTimeZoom = 1;
+    scopeVertZoom = 1;
+    drawScope();
+  });
+}
+
+function drawScope() {
+  initScopeHUDAndZoom();
+  const c = $('scopeCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth || 330;
+  const h = c.clientHeight || 148; // Slightly shorter since HUD is now crisp HTML above
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+  }
+
+  const x = c.getContext('2d');
+  x.save();
+  x.scale(dpr, dpr);
+
+  // 1. Measure live Time/div
+  const now = Date.now();
+  const stepSec = (now - lastScopeTick) / 1000;
+  lastScopeTick = now;
+  if (stepSec > 0.02 && stepSec < 5) {
+    secPerDiv = secPerDiv * 0.8 + (stepSec * 10) * 0.2;
+  }
+
+  // // 2. Pure Black Screen (Top padding reduced to 4px since HUD is now HTML!)
+  // x.fillStyle = '#04070b';
+  // x.fillRect(0, 0, w, h);
+  // const padL = 14, padR = 6, padT = 4, padB = 6;
+  // const gw = w - padL - padR;
+  // const gh = h - padT - padB;
+  // const cols = 10, rows = 6;
+
+  // // 3. Crisp 10x6 Grid
+  // x.strokeStyle = '#162330';
+  // x.lineWidth = 0.7;
+  // x.setLineDash([1.5, 2.5]);
+  // for (let i = 0; i <= cols; i++) {
+  //   const px = Math.round(padL + (i / cols) * gw) + 0.5;
+  //   x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
+  // }
+  // for (let i = 0; i <= rows; i++) {
+  //   const py = Math.round(padT + (i / rows) * gh) + 0.5;
+  //   x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
+  // }
+  // x.setLineDash([]);
+
+  // // 4. Center Crosshair Axes + Ticks
+  // const midX = Math.round(padL + gw / 2) + 0.5;
+  // const midY = Math.round(padT + gh / 2) + 0.5;
+  // x.strokeStyle = '#294056';
+  // x.lineWidth = 0.8;
+  // x.beginPath();
+  // x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
+  // x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
+  // x.stroke();
+
+  // for (let i = 0; i <= cols * 5; i++) {
+  //   const tx = padL + (i / (cols * 5)) * gw;
+  //   x.beginPath(); x.moveTo(tx, midY - 1.5); x.lineTo(tx, midY + 1.5); x.stroke();
+  // }
+  // for (let i = 0; i <= rows * 5; i++) {
+  //   const ty = padT + (i / (rows * 5)) * gh;
+  //   x.beginPath(); x.moveTo(midX - 1.5, ty); x.lineTo(midX + 1.5, ty); x.stroke();
+  // }
+
+  // // Outer Graticule Border
+  // x.strokeStyle = '#324b63';
+  // x.lineWidth = 1;
+  // x.strokeRect(padL, padT, gw, gh);
+
+
+    // 2. Deep Pure Black Screen (Higher contrast than #04070b)
+  x.fillStyle = '#020408';
+  x.fillRect(0, 0, w, h);
+  const padL = 14, padR = 6, padT = 4, padB = 6;
+  const gw = w - padL - padR;
+  const gh = h - padT - padB;
+  const cols = 10, rows = 6;
+
+  // 3. Crisp 1px 10x6 Grid (No sub-pixel fading)
+  x.strokeStyle = '#1e3246'; // Brighter teal-slate grid
+  x.lineWidth = 1;           // Full 1px prevents opacity fade
+  x.setLineDash([2, 3]);
+  for (let i = 1; i < cols; i++) {
+    const px = Math.round(padL + (i / cols) * gw) + 0.5;
+    x.beginPath(); x.moveTo(px, padT); x.lineTo(px, padT + gh); x.stroke();
+  }
+  for (let i = 1; i < rows; i++) {
+    const py = Math.round(padT + (i / rows) * gh) + 0.5;
+    x.beginPath(); x.moveTo(padL, py); x.lineTo(padL + gw, py); x.stroke();
+  }
+  x.setLineDash([]);
+
+  // 4. High-Contrast Center Crosshair Axes + Ticks
+  const midX = Math.round(padL + gw / 2) + 0.5;
+  const midY = Math.round(padT + gh / 2) + 0.5;
+  x.strokeStyle = '#385878'; // Crisp, bright crosshair
+  x.lineWidth = 1;
+  x.beginPath();
+  x.moveTo(midX, padT); x.lineTo(midX, padT + gh);
+  x.moveTo(padL, midY); x.lineTo(padL + gw, midY);
+  x.stroke();
+
+  // Sub-division ticks on center axes
+  for (let i = 1; i < cols * 5; i++) {
+    const tx = Math.round(padL + (i / (cols * 5)) * gw) + 0.5;
+    x.beginPath(); x.moveTo(tx, midY - 2); x.lineTo(tx, midY + 2); x.stroke();
+  }
+  for (let i = 1; i < rows * 5; i++) {
+    const ty = Math.round(padT + (i / (rows * 5)) * gh) + 0.5;
+    x.beginPath(); x.moveTo(midX - 2, ty); x.lineTo(midX + 2, ty); x.stroke();
+  }
+
+  // Crisp Outer Graticule Border
+  x.strokeStyle = '#4a7096';
+  x.lineWidth = 1;
+  x.strokeRect(Math.round(padL) + 0.5, Math.round(padT) + 0.5, Math.round(gw), Math.round(gh));
+
+
+
+  
+
+  // 5. Clean Round Division Scale
+  const visibleCount = Math.max(10, Math.round(vH.length / scopeTimeZoom));
+  const vSlice = vH.slice(-visibleCount);
+  const iSlice = iH.slice(-visibleCount);
+  const wSlice = wH.slice(-visibleCount);
+
+  const pickCleanDiv = (peakVal, type) => {
+    const needed = peakVal / rows;
+    let d = 1;
+    if (type === 'v') {
+      if (needed > 5) d = 10;
+      else if (needed > 2) d = 5;
+      else d = 2;
+    } else if (type === 'a') {
+      d = 1;
+    } else if (type === 'w') {
+      if (needed > 25) d = 50;
+      else if (needed > 20) d = 25;
+      else if (needed > 10) d = 20;
+      else d = 10;
+    }
+    return d / scopeVertZoom;
+  };
+
+  const vDiv = pickCleanDiv(Math.max(...vSlice, 0), 'v');
+  const aDiv = pickCleanDiv(Math.max(...iSlice, 0), 'a');
+  const wDiv = pickCleanDiv(Math.max(...wSlice, 0), 'w');
+  const mv = vDiv * rows, mi = aDiv * rows, mw = wDiv * rows;
+
+  // 6. Plot Anti-Overlap Waveforms
+  x.save();
+  x.beginPath();
+  x.rect(padL, padT, gw, gh);
+  x.clip();
+
+  const plotChannel = (arr, maxVal, color, fillTint, yOffsetPx, lineW, dashArr) => {
+    x.save();
+    x.beginPath();
+    const usableH = gh - 6;
+    let lastX = padL, lastY = padT + gh - yOffsetPx;
+    arr.forEach((val, idx) => {
+      const px = padL + (idx / (arr.length - 1)) * gw;
+      const norm = Math.min(1, Math.max(0, val / maxVal));
+      const py = (padT + gh - yOffsetPx) - norm * usableH;
+      idx === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
+      lastX = px;
+      lastY = py;
+    });
+    x.strokeStyle = color;
+    x.lineWidth = lineW;
+    x.lineJoin = 'miter';
+    x.setLineDash(dashArr);
+    x.stroke();
+    x.setLineDash([]);
+    x.lineTo(lastX, padT + gh);
+    x.lineTo(padL, padT + gh);
+    x.closePath();
+    x.fillStyle = fillTint;
+    x.fill();
+    x.fillStyle = color;
+    x.beginPath();
+    x.arc(lastX, lastY, 1.8, 0, Math.PI * 2);
+    x.fill();
+    x.restore();
+  };
+
+  plotChannel(wSlice, mw, '#ff4545', 'rgba(255, 69, 69, 0.05)', 0.5, 1.1, [4, 2]);
+  plotChannel(iSlice, mi, '#ffd400', 'rgba(255, 212, 0, 0.05)', 2.8, 1.2, []);
+  plotChannel(vSlice, mv, '#00ff6a', 'rgba(0, 255, 106, 0.06)', 5.0, 0.95, []);
+  x.restore();
+
+  // 7. Left-Edge Channel Baseline Pointers
+  x.font = '700 8px Consolas, monospace';
+  x.textAlign = 'left';
+  x.textBaseline = 'middle';
+  const baseY = padT + gh;
+  x.fillStyle = '#00ff6a'; x.fillText('1▶', 2, Math.round(baseY - 11));
+  x.fillStyle = '#ffd400'; x.fillText('2▶', 2, Math.round(baseY - 5));
+  x.fillStyle = '#ff4545'; x.fillText('3▶', 2, Math.round(baseY));
+
+  // 8. Update Native HTML Top HUD Bar (100% Razor-Sharp Subpixel Text!)
+  const fmtDiv = (val) => (val % 1 === 0 ? val.toFixed(0) : val.toFixed(2).replace(/0$/, ''));
+  const effSecPerDiv = secPerDiv / scopeTimeZoom;
+  const tLabel = effSecPerDiv < 1 ? `${Math.round(effSecPerDiv * 1000)}ms/d` : `${effSecPerDiv.toFixed(1)}s/d`;
+
+  $('hudV').textContent = `V: ${fmtDiv(vDiv)}V/d`;
+  $('hudA').textContent = `A: ${fmtDiv(aDiv)}A/d`;
+  $('hudW').textContent = `W: ${fmtDiv(wDiv)}W/d`;
+  $('hudT').textContent = `T: ${tLabel}`;
+
+  const statusEl = $('hudStatus');
+  statusEl.textContent = on ? '● RUN' : '❚❚ STOP';
+  statusEl.style.background = on ? '#00ff6a' : '#ffd400';
+
+  // Zoom Indicator Tag inside bottom-right of grid when zoomed in
+  if (scopeTimeZoom > 1 || scopeVertZoom > 1) {
+    x.font = '700 9px "Segoe UI", sans-serif';
+    x.textAlign = 'right';
+    x.textBaseline = 'bottom';
+    x.fillStyle = '#38e8ff';
+    x.fillText(`Zoom: ${scopeVertZoom}xV / ${scopeTimeZoom}xT`, padL + gw - 4, padT + gh - 3);
+  }
+
+  x.restore();
+}
+
+
+
+
+
+
+
+  /* =========================================================================
+     REMOTE CONTROL HANDOFF
+     ========================================================================= */
+  function updateRemoteUI() {
+    const btn = $('remoteBtn');
+    btn.textContent = remoteHeld ? 'Release Remote' : 'Take Remote';
+    btn.classList.toggle('rec', !remoteHeld);
+    btn.style.background = remoteHeld ? '#a33' : '#2a5d4a';
+    btn.style.borderColor = remoteHeld ? '#e88' : '#5fe8b0';
+
+    const disable = !remoteHeld;
+    ['vs','is','ov','oc'].forEach(id => { $(id).disabled = disable; });
+    $('applyBtn').disabled = disable;
+    $('startBtn').disabled = disable || presetBusy || outputBusy;
+    document.querySelectorAll('.preset-btn').forEach(b => {
+      b.disabled = presetBusy || (!remoteHeld && !presetEditMode);
+    });
+    $('editToggle').disabled = presetBusy;
+    ['forceCvBtn','forceCcBtn','autoBtn'].forEach(id => { $(id).disabled = disable || presetBusy; });
+  }
+
+  async function toggleRemote() {
+    if (interfaceLocked) return;
+    if (!port) { alert('Connect first.'); return; }
+    if (presetBusy) { alert('Preset sequence running, please wait.'); return; }
+    remoteHeld = !remoteHeld;
+    await tx(mkPkt(0x20, Array.of(remoteHeld ? 1 : 0)));
+    updateRemoteUI();
+    $('dbg').textContent = remoteHeld
+      ? 'Remote: PC holds control (device buttons locked).'
+      : 'Remote: released (device buttons live).';
+  }
+
+  /* =========================================================================
+     SETTINGS
+     ========================================================================= */
+  async function applySet() {
+    if (interfaceLocked || !remoteHeld || presetBusy) return;
+    await applySetNow();
+  }
+  async function applySetNow() {
+    const ov = Math.round(parseFloat($('ov').value) * 100);
+    const oc = Math.round(parseFloat($('oc').value) * 1000);
+    const vs = Math.round(parseFloat($('vs').value) * 100);
+    const is = Math.round(parseFloat($('is').value) * 1000);
+    await tx(mkPkt(0x2C, Array.of(
+      (ov >> 8) & 255, ov & 255, (oc >> 8) & 255, oc & 255,
+      (vs >> 8) & 255, vs & 255, (is >> 8) & 255, is & 255,
+      0, 0, 0, 0x42, 0, 0, 0, 0
+    )));
+  }
+
+  // Pressing Enter in any setpoint field applies all four settings,
+  // exactly like clicking the APPLY SETTINGS button.
+  ['vs', 'is', 'ov', 'oc'].forEach(id => {
+    const field = $(id);
+    if (!field) return;
+    field.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      if (!$('applyBtn').disabled) applySet();
+    });
+  });
+
+  /* =========================================================================
+     PRESET SEQUENCE
+     ========================================================================= */
+  function setPre(v, i) {
+    if (interfaceLocked) return;
+    if (!port) { alert('Connect first.'); return; }
+    if (!remoteHeld) { alert('Click "Take Remote" first to control the output.'); return; }
+    if (presetBusy) return;
+    if (presetEditMode) { alert('Exit edit mode first.'); return; }
+    runPresetSequence(v, i);
+  }
+  function clearPresetHighlight() {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('seq-active'));
+  }
+  function highlightPreset(v, i) {
+    clearPresetHighlight();
+    const idx = presets.findIndex(p => p.v === v && p.i === i);
+    if (idx >= 0) {
+      const b = document.querySelector(`.preset-btn[data-idx="${idx}"]`);
+      if (b) b.classList.add('seq-active');
+    }
+  }
+  function setDbgSeq(msg) { const d = $('dbg'); d.textContent = msg; d.classList.add('seq'); }
+  function clearDbgSeq() { $('dbg').classList.remove('seq'); }
+  function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  async function runPresetSequence(v, i) {
+    presetBusy = true;
+    highlightPreset(v, i);
+    updateRemoteUI();
+    const btn = $('startBtn');
+    try {
+      setDbgSeq(`▶ Preset ${v}V / ${i}A — please wait (1s) before STOP…`);
+      await delay(PRE_DELAY_MS);
+
+      setDbgSeq(`▶ Preset ${v}V / ${i}A — applying setpoint & STOP…`);
+      $('vs').value = v.toFixed(2);
+      $('is').value = i.toFixed(3);
+      await applySetNow();
+      await delay(120);
+      await tx(mkPkt(0x20, Array.of(1)));
+      await tx(mkPkt(0x22, Array.of(0)));
+      on = 0;
+      btn.textContent = 'START';
+      btn.classList.remove('on');
+
+      const waitStart = Date.now();
+      const showCountdown = () => {
+        const elapsed = Date.now() - waitStart;
+        const remaining = Math.max(0, Math.ceil((POST_STOP_MS - elapsed) / 1000));
+        setDbgSeq(`▶ Preset ${v}V / ${i}A — please wait… ${remaining}s`);
+      };
+      showCountdown();
+      const cd = setInterval(showCountdown, 250);
+      await delay(POST_STOP_MS);
+      clearInterval(cd);
+
+      setDbgSeq(`▶ Preset ${v}V / ${i}A — START…`);
+      await tx(mkPkt(0x22, Array.of(1)));
+      on = 1;
+      btn.textContent = 'STOP';
+      btn.classList.add('on');
+
+      setDbgSeq(`✔ Preset ${v}V / ${i}A active.`);
+      setTimeout(clearDbgSeq, 1500);
+    } catch (e) {
+      setDbgSeq(`⛔ Preset error: ${e.message}`);
+      setTimeout(clearDbgSeq, 4000);
+    } finally {
+      presetBusy = false;
+      clearPresetHighlight();
+      updateRemoteUI();
+    }
+  }
+
+  async function toggleOut() {
+    // Ignore repeated clicks while the previous START/STOP command is in flight.
+    if (interfaceLocked || !port || !remoteHeld || presetBusy || outputBusy) return;
+
+    const nxt = on ? 0 : 1;
+    const btn = $('startBtn');
+
+    outputBusy = true;
+    btn.disabled = true;
+    btn.style.opacity = '0.65';
+
+    try {
+      // Remote control is already enabled by Take Remote / connection setup.
+      // Send only the output ON/OFF command; do not resend the remote-hold command.
+      await tx(mkPkt(0x22, Array.of(nxt)));
+
+      on = nxt;
+      btn.textContent = nxt ? 'STOP' : 'START';
+      btn.classList.toggle('on', !!nxt);
+    } catch (e) {
+      $('dbg').textContent = 'START/STOP command failed: ' + (e.message || e);
+    } finally {
+      outputBusy = false;
+      btn.style.opacity = '';
+      updateRemoteUI();
+    }
+  }
+
+  function forceMode(m) {
+    if (interfaceLocked || !remoteHeld || presetBusy) return;
+    modeOverride = m;
+    const isCC = (m === 'cc');
+    $('ccPill').classList.toggle('on', isCC);
+    $('cvPill').classList.toggle('on', !isCC);
+    $('forceCvBtn').classList.toggle('on', m === 'cv');
+    $('forceCcBtn').classList.toggle('on', m === 'cc');
+    $('autoBtn').classList.toggle('on', m === 'auto');
+  }
+
+  function resetAhWh() {
+    if (interfaceLocked) return;
+    ah = 0; wh = 0; sec = 0; t0 = Date.now();
+    $('ahDisplay').textContent = '0.000';
+    $('whDisplay').textContent = '0.00';
+    $('timeDisplay').textContent = '00:00:00';
+  }
+
+  function toggleLog() {
+    if (interfaceLocked) return;
+    if (!log) {
+      rows = ['Time,Vin,Vout,Iout,Wout,Ah,Wh']; log = 1;
+      $('csvBtn').textContent = 'Save CSV';
+    } else {
+      log = 0;
+      $('csvBtn').textContent = 'Start CSV';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+      a.download = 'wz5005.csv';
+      a.click();
+    }
+  }
+
+  function toggleLock() {
+    interfaceLocked = !interfaceLocked;
+    $('dpsWindow').classList.toggle('locked', interfaceLocked);
+    const b = $('lockBtn');
+    b.textContent = interfaceLocked ? '🔓 Unlock' : '🔒 Lock';
+    b.classList.toggle('on', interfaceLocked);
+  }
+
+
+  /* =========================================================================
+     COMPACT MODE
+     ========================================================================= */
+  const COMPACT_STORAGE_KEY = 'dpsmaster_compact_mode';
+
+  function setCompactMode(enabled) {
+    const active = !!enabled;
+    $('dpsWindow').classList.toggle('compact', active);
+    const btn = $('compactBtn');
+    btn.classList.toggle('on', active);
+    btn.textContent = active ? '▣ Full View' : '▣ Compact';
+    btn.title = active ? 'Switch to full-size layout' : 'Switch to compact layout';
+    try { localStorage.setItem(COMPACT_STORAGE_KEY, active ? '1' : '0'); } catch (e) {}
+    // Redraw the scope after its canvas/container dimensions have changed.
+    requestAnimationFrame(() => drawScope());
+  }
+
+  function toggleCompactMode() {
+    setCompactMode(!$('dpsWindow').classList.contains('compact'));
+  }
+
+  /* =========================================================================
+     INIT
+     ========================================================================= */
+  $('connectBtn').onclick = toggleConn;
+  $('startBtn').onclick = toggleOut;
+  drawScope();
+  renderPresets();
+  updateUIFromBootPreset();
+  updateRemoteUI();
+
+  // Render voltage and current as seven-segment LEDs immediately on page load,
+  // before any COM-port connection or telemetry packet arrives.
+  $('outVolt').innerHTML =
+    seg7('00.00', '#00ff6a') + '<span class="out-unit">V</span>';
+  $('outAmp').innerHTML =
+    seg7('0.000', '#ffd400') + '<span class="out-unit">A</span>';
+
+  setCompactMode(localStorage.getItem(COMPACT_STORAGE_KEY) === '1');
+  setConnStatus('Ready. Checking for saved port…', '');
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (autoConnectTried) return;
+      autoConnectTried = true;
+      connectSerial({ auto: true });
+    }, 400);
+  });
+
+
+
+   // const ESP_INFO_URL = ['http://192.168.0', '150/api/info'].join('.');
+   const ESP_INFO_URL = `http://${new URLSearchParams(location.search).get('ip') || 'wz5005.local'}/api/info`;
+
+  function setNetField(label, text, color = '#eaf0f8') {
+    document.querySelectorAll('.net-item').forEach(row => {
+      const key = row.firstElementChild?.textContent.trim();
+      if (key === label && row.lastElementChild) {
+        row.lastElementChild.textContent = text;
+        row.lastElementChild.style.color = color;
+      }
+    });
+  }
+
+  function markWifiDisconnected() {
+    stopConnClock();
+    setNetField('Board',      'Offline',      '#7f99b3');
+    setNetField('MAC Addr',   'Offline',      '#7f99b3');
+    setNetField('Firmware',   'Offline',      '#7f99b3');
+    setNetField('Build Date', 'Offline',      '#7f99b3');
+    setNetField('Baud Rate',  '--',           '#7f99b3');
+    setNetField('Wi-Fi SSID', 'Disconnected', '#f87171');
+    setNetField('Signal',     'Disconnected', '#f87171');
+    setNetField('IP Address', 'Offline',      '#7f99b3');
+    setNetField('TCP Port',   '--',           '#7f99b3');
+  }
+
+  async function syncEspInfo() {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2000);
+
+    try {
+      const res = await fetch(ESP_INFO_URL, {
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) throw new Error('HTTP error');
+      const d = await res.json();
+
+      const rssi = Number(d.rssi);
+      const quality = rssi >= -50 ? 'Excellent' :
+                      rssi >= -60 ? 'Good' :
+                      rssi >= -70 ? 'Fair' : 'Weak';
+
+      setNetField('Board',      d.board,                    '#00A86B');
+      setNetField('MAC Addr',   d.mac,                      '#00A86B');
+      setNetField('Firmware',   d.ver,                      '#00A86B');
+      setNetField('Build Date', d.date,                     '#00A86B');
+      setNetField('Baud Rate',  d.baud + ' bps',            '#00A86B');
+      setNetField('Wi-Fi SSID', d.ssid,                     '#4ade80');
+      setNetField('Signal',     `${rssi} dBm (${quality})`, '#4ade80');
+      setNetField('IP Address', d.ip,                       '#00A86B');
+      setNetField('TCP Port',   d.port,                     '#00A86B');
+
+      // Connection time follows ESP Wi-Fi/IP availability, not the COM port.
+      const ipValue = String(d.ip ?? '').trim();
+      const hasIp = ipValue !== '' &&
+                    ipValue !== '0.0.0.0' &&
+                    !/^(offline|disconnected|waiting|--|—)$/i.test(ipValue);
+      if (hasIp) startConnClock();
+      else stopConnClock();
+    } catch (err) {
+      clearTimeout(timeoutId);
+      markWifiDisconnected();
+    }
+  }
+
+  setInterval(syncEspInfo, 2000);
+  syncEspInfo();
+
+
+  const SEG7_MAP = {
+    '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg',
+    '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'
+  };
+
+  function renderSeg7(str, unit) {
+    let html = '';
+    for (const ch of str) {
+      if (ch === '.') {
+        html += '<span class="seg7-dot"></span>';
+      } else if (SEG7_MAP[ch] !== undefined) {
+        const lit = SEG7_MAP[ch];
+        const segs = ['a','b','c','d','e','f','g']
+          .map(s => `<span class="${s}${lit.includes(s) ? ' on' : ''}"></span>`).join('');
+        html += `<span class="seg7-digit">${segs}</span>`;
+      }
+    }
+    return html + `<span class="out-unit">${unit}</span>`;
+  }
+
+ 
+
+
+  // Keep the original connection start timestamp across page reloads.
+  // It is cleared only when the ESP connection is detected as disconnected.
+  const CONN_START_KEY = 'wz5005_esp_conn_start';
+  const CONN_RESET_COUNT_KEY = 'wz5005_esp_conn_reset_count';
+
+  function getConnResetCount() {
+    try {
+      return Math.max(0, parseInt(localStorage.getItem(CONN_RESET_COUNT_KEY) || '0', 10) || 0);
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function updateConnResetCount() {
+    const el = $('infoConnResetCount');
+    if (el) el.textContent = String(getConnResetCount());
+  }
+
+  // Show the saved total immediately, including after a page refresh.
+  updateConnResetCount();
+
+  function startConnClock() {
+    if (connStartTime !== null) return;
+
+    let savedStart = 0;
+    try {
+      savedStart = parseInt(localStorage.getItem(CONN_START_KEY) || '0', 10);
+    } catch (e) {}
+
+    // Reuse the existing start time after refresh; create one only for a new connection.
+    if (savedStart > 0 && savedStart <= Date.now()) {
+      connStartTime = savedStart;
+    } else {
+      connStartTime = Date.now();
+      try { localStorage.setItem(CONN_START_KEY, String(connStartTime)); } catch (e) {}
+    }
+
+    if (connTimer) clearInterval(connTimer);
+    connTimer = setInterval(updateConnClock, 1000);
+    updateConnClock();
+  }
+
+  function stopConnClock() {
+    if (connTimer) {
+      clearInterval(connTimer);
+      connTimer = null;
+    }
+
+    // Count only a real transition from connected to disconnected.
+    // The saved timestamp also detects an active connection after page reload.
+    let hadActiveConnection = connStartTime !== null;
+    try {
+      if (parseInt(localStorage.getItem(CONN_START_KEY) || '0', 10) > 0) {
+        hadActiveConnection = true;
+      }
+    } catch (e) {}
+
+    connStartTime = null;
+
+    if (hadActiveConnection) {
+      try {
+        const nextCount = getConnResetCount() + 1;
+        localStorage.setItem(CONN_RESET_COUNT_KEY, String(nextCount));
+      } catch (e) {}
+      updateConnResetCount();
+    }
+
+    // Clear the start timestamp only after the connection is detected offline.
+    try { localStorage.removeItem(CONN_START_KEY); } catch (e) {}
+    const el = $('infoConnTime');
+    if (el) el.textContent = '00:00:00';
+  }
+
+  function updateConnClock() {
+    const el = $('infoConnTime');
+    if (!el || connStartTime === null) return;
+
+    const total = Math.max(0, Math.floor((Date.now() - connStartTime) / 1000));
+    const h = String(Math.floor(total / 3600)).padStart(2, '0');
+    const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+    const sec = String(total % 60).padStart(2, '0');
+    el.textContent = `${h}:${m}:${sec}`;
+  }
+
+</script>
+</body>
+</html>
