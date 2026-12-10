@@ -614,7 +614,7 @@ body.compact .net-split {
   <div class="top-bar">
     <!-- <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div></div> -->
     <div class="logo-area"><div class="logo-dot">J</div><div class="logo-text">WZ5005 | Jahangir | 01711-886773</div>
-    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.5  </span>
+    <span style="background:#2b3d4f; border:1px solid #5a7a94; color:#62c5fd; font-family:monospace; font-size:13px; font-weight:800; padding:2px 7px; border-radius:12px;">    UI v2.9  </span>
 </div>
     <div class="top-right">
       <button class="compact-btn" id="compactBtn" type="button" onclick="toggleCompactMode()">▣ Compact</button>
@@ -1466,13 +1466,83 @@ let scopeTimeZoom = 1; // 1x, 2x, 4x, 8x (Mouse Wheel)
 let scopeVertZoom = 1; // 1x, 2x, 4x (Click to cycle, Double-click to reset)
 let scopeZoomInit = false;
 
+// function initScopeHUDAndZoom() {
+//   if (scopeZoomInit) return;
+//   const c = $('scopeCanvas');
+//   if (!c) return;
+//   scopeZoomInit = true;
+
+//   // 1. Inject razor-sharp HTML HUD bar right above the canvas
+//   if (!$('scopeNativeHud')) {
+//     const hud = document.createElement('div');
+//     hud.id = 'scopeNativeHud';
+//     hud.style.cssText = `
+//       display: flex;
+//       align-items: center;
+//       justify-content: space-between;
+//       padding: 3px 6px;
+//       margin-bottom: 2px;
+//       background: #080e14;
+//       border-radius: 4px;
+//       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+//       font-size: 11px;
+//       font-weight: 700;
+//       letter-spacing: 0.2px;
+//       user-select: none;
+//     `;
+//     hud.innerHTML = `
+//       <span id="hudV" style="color:#00ff6a;">V: 2V/d</span>
+//       <span id="hudA" style="color:#ffd400;">A: 1A/d</span>
+//       <span id="hudW" style="color:#ff5252;">W: 10W/d</span>
+//       <div style="display:flex; align-items:center; gap:6px;">
+//         <span id="hudT" style="color:#38e8ff;">T: 1.0s/d</span>
+//         <span id="hudStatus" style="background:#ffd400; color:#04070b; padding:1px 5px; border-radius:3px; font-size:10px; font-weight:800; line-height:1.2;">❚❚ STOP</span>
+//       </div>
+//     `;
+//     c.parentNode.insertBefore(hud, c);
+//   }
+
+//   // 2. Interactive Zoom Controls
+//   c.style.cursor = 'zoom-in';
+//   c.title = 'Scroll: Time Zoom | Click: Amplitude Zoom | Double-Click: Reset';
+//   c.addEventListener('wheel', (e) => {
+//     e.preventDefault();
+//     scopeTimeZoom = e.deltaY < 0 ? Math.min(8, scopeTimeZoom * 2) : Math.max(1, scopeTimeZoom / 2);
+//     drawScope();
+//   }, { passive: false });
+//   c.addEventListener('click', () => {
+//     scopeVertZoom = scopeVertZoom >= 4 ? 1 : scopeVertZoom * 2;
+//     drawScope();
+//   });
+//   c.addEventListener('dblclick', () => {
+//     scopeTimeZoom = 1;
+//     scopeVertZoom = 1;
+//     drawScope();
+//   });
+// }
+
+
+
+
+
+
+
+
+
+
+
+
 function initScopeHUDAndZoom() {
   if (scopeZoomInit) return;
   const c = $('scopeCanvas');
   if (!c) return;
   scopeZoomInit = true;
 
-  // 1. Inject razor-sharp HTML HUD bar right above the canvas
+  // Lock exact canvas CSS height so resizing never blurs the grid
+  c.style.height = '148px';
+  c.style.display = 'block';
+
+  // 1. Native HTML HUD Bar (Razor-sharp subpixel rendering)
   if (!$('scopeNativeHud')) {
     const hud = document.createElement('div');
     hud.id = 'scopeNativeHud';
@@ -1481,7 +1551,7 @@ function initScopeHUDAndZoom() {
       align-items: center;
       justify-content: space-between;
       padding: 3px 6px;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       background: #080e14;
       border-radius: 4px;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -1502,24 +1572,40 @@ function initScopeHUDAndZoom() {
     c.parentNode.insertBefore(hud, c);
   }
 
-  // 2. Interactive Zoom Controls
+  // 2. Interactive Zoom Controls (Use .onwheel / .onclick to overwrite any old listeners!)
   c.style.cursor = 'zoom-in';
   c.title = 'Scroll: Time Zoom | Click: Amplitude Zoom | Double-Click: Reset';
-  c.addEventListener('wheel', (e) => {
+  c.onwheel = (e) => {
     e.preventDefault();
     scopeTimeZoom = e.deltaY < 0 ? Math.min(8, scopeTimeZoom * 2) : Math.max(1, scopeTimeZoom / 2);
     drawScope();
-  }, { passive: false });
-  c.addEventListener('click', () => {
+  };
+  c.onclick = () => {
     scopeVertZoom = scopeVertZoom >= 4 ? 1 : scopeVertZoom * 2;
     drawScope();
-  });
-  c.addEventListener('dblclick', () => {
+  };
+  c.ondblclick = () => {
     scopeTimeZoom = 1;
     scopeVertZoom = 1;
     drawScope();
-  });
+  };
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function drawScope() {
   initScopeHUDAndZoom();
@@ -1640,7 +1726,7 @@ function drawScope() {
 
 
 
-  
+
 
   // 5. Clean Round Division Scale
   const visibleCount = Math.max(10, Math.round(vH.length / scopeTimeZoom));
