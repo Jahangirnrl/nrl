@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LRP — Laptop Remote Power (HTML Demo)</title>
+  <link id="favIcon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo=">
+  <link id="appleIcon" rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgo=">
+  <script>
+    (function () {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#1b2e20";
+      ctx.beginPath();
+      ctx.roundRect(2, 2, 60, 60, 14);
+      ctx.fill();
+
+      ctx.strokeStyle = "#4caf50";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#4caf50";
+      ctx.font = "bold 23px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("LRP", 32, 34);
+
+      const pngUrl = c.toDataURL("image/png");
+      document.getElementById("favIcon").href = pngUrl;
+      document.getElementById("appleIcon").href = pngUrl;
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: #1e1e1e;
+      border-radius: 16px;
+      padding: 22px 18px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h2 { margin: 0 0 12px; text-align: center; font-size: 20px; }
+
+    .conn-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #262626;
+      border: 1px solid #383838;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .conn-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 8px #4caf50;
+    }
+    .conn-pill.online { color: #4caf50; border-color: rgba(76, 175, 80, 0.35); }
+    .conn-pill.offline { color: #ef5350; border-color: rgba(244, 67, 54, 0.35); }
+    .conn-pill.offline .conn-led { background: #f44336; box-shadow: 0 0 8px #f44336; }
+
+    .wifi-cfg-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #444;
+      background: #262626;
+      color: #90caf9;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #wifiBox {
+      display: none;
+      background: #252a32;
+      border: 1px solid #3c4a5e;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    #wifiBox.show { display: block; }
+    #wifiBox h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #90caf9;
+      text-transform: uppercase;
+    }
+    .w-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .w-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #181818;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .w-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .w-scan { background: #37474f; color: #fff; white-space: nowrap; }
+    .w-save { background: #28a745; color: #fff; flex: 1; }
+    .w-cancel { background: #444; color: #ddd; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .ctrl-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #bbb;
+      margin-top: 9px;
+      text-align: center;
+    }
+    .ctrl-sub {
+      font-size: 10.5px;
+      font-family: monospace;
+      margin-top: 3px;
+      text-align: center;
+    }
+    .circle-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.2s ease;
+    }
+    .circle-btn:active:not(:disabled) { transform: scale(0.94); }
+    .circle-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
+    .circle-btn svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .relay-btn.disconnected { border: 2.5px solid #555; background: #242424; color: #777; }
+    .relay-btn.standby {
+      border: 2.5px solid #ffb300;
+      background: #2e2614;
+      color: #ffca28;
+      box-shadow: 0 0 14px rgba(255, 179, 0, 0.26);
+    }
+    #relayBtn.on {
+      border: 2.5px solid #2196f3;
+      background: #172a3a;
+      color: #42a5f5;
+      box-shadow: 0 0 18px rgba(33, 150, 243, 0.48);
+    }
+    #spkBtn.on {
+      border: 2.5px solid #ab47bc;
+      background: #2b1a30;
+      color: #ce93d8;
+      box-shadow: 0 0 18px rgba(171, 71, 188, 0.48);
+    }
+
+    #pwrBtn {
+      border: 2.5px solid #28a745;
+      background: #1b2e20;
+      color: #4caf50;
+      box-shadow: 0 0 16px rgba(40, 167, 69, 0.3);
+    }
+    #pwrBtn.locked { border-color: #555; background: #242424; color: #777; }
+    #pwrBtn.pressing {
+      border-color: #ffc107;
+      background: #ffc107;
+      color: #000;
+      opacity: 1 !important;
+      box-shadow: 0 0 22px rgba(255, 193, 7, 0.7) !important;
+    }
+
+    #actionStatus {
+      text-align: center;
+      margin: 14px 0 18px;
+      font-size: 13px;
+      color: #bbb;
+      min-height: 18px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 320px;
+      background: #252525;
+      border: 1px solid #444;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .modal-title { font-size: 16px; font-weight: bold; color: #ffca28; margin-bottom: 6px; }
+    .modal-msg { font-size: 13.5px; color: #ddd; margin-bottom: 16px; line-height: 1.4; }
+    .modal-actions { display: flex; gap: 10px; }
+    .m-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .m-cancel { background: #3d3d3d; color: #e0e0e0; }
+    .m-confirm { background: #2196f3; color: #fff; }
+    .m-confirm.cut { background: #e53935; color: #fff; }
+
+    details.card {
+      background: #282828;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+    details.card summary {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #90caf9;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.card summary::-webkit-details-marker { display: none; }
+    details.card summary::after {
+      content: "▼";
+      font-size: 11px;
+      transition: transform 0.2s ease;
+    }
+    details.card[open] summary::after { transform: rotate(180deg); }
+    .card-body {
+      margin-top: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #363636;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid #363636;
+      font-size: 13.5px;
+    }
+    .paired-row {
+      display: grid;
+      grid-template-columns: 56px 10px 62px 1fr 128px 10px 94px;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px solid #363636;
+      font-size: 13px;
+    }
+    .gpio-row {
+      display: grid;
+      grid-template-columns: 96px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #363636;
+      font-size: 12.5px;
+    }
+
+    .row:last-child,
+    .paired-row:last-child,
+    .gpio-row:last-child { border-bottom: none; }
+    .lbl { color: #ccc; text-align: left; white-space: nowrap; }
+    .mid { font-family: monospace; font-size: 12.5px; text-align: center; padding: 0 4px; white-space: nowrap; }
+    .val { font-family: monospace; color: #fff; text-align: right; white-space: nowrap; }
+    .sep { color: #666; text-align: center; }
+
+     .pin-badge {
+      display: inline-block;
+      font-family: monospace;
+      font-weight: bold;
+      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #1c2733;
+      color: #64b5f6;
+      border: 1px solid #2e4358;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .gpio-desc { color: #e0e0e0; text-align: left; }
+    .gpio-mode { font-family: monospace; font-size: 11.5px; text-align: right; white-space: nowrap; }
+
+    .ok { color: #4caf50; font-weight: bold; }
+    .blue-txt { color: #42a5f5; font-weight: bold; }
+    .purp-txt { color: #ce93d8; font-weight: bold; }
+    .warn { color: #ffca28; font-weight: bold; }
+    .err { color: #ef5350; font-weight: bold; }
+    .off-txt { color: #888; font-weight: bold; }
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-family: monospace;
+      font-size: 12.5px;
+    }
+    li.hist-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      border-radius: 6px;
+      background: #202020;
+      border-left: 3px solid currentColor;
+    }
+    li.hist-item:last-child { margin-bottom: 0; }
+    .h-idx { font-weight: bold; min-width: 22px; }
+    .h-date {
+      font-weight: bold;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .h-time { font-weight: 500; }
+    .h-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #333;
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+    footer strong { color: #bbb; }
+  </style>
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+  <div class="container">
+    <h2>Laptop Remote Power</h2>
+
+  <!--   <div class="conn-bar">
+      <div id="connPill" class="conn-pill online">
+        <span class="conn-led"></span>
+        <span id="connText">"jahangir_net" Connected</span>
+      </div>
+      <button id="openWifiBtn" type="button" class="wifi-cfg-btn">+ New Wi-Fi</button>
+    </div> -->
+
+    <div class="conn-bar">
+      <div id="connPill" class="conn-pill online">
+        <span class="conn-led"></span>
+        <span id="connText">"jahangir_net" Connected</span>
+      </div>
+      <button id="openWifiBtn" type="button" class="wifi-cfg-btn">+ New Wi-Fi</button>
+      <button id="testConnBtn" type="button" class="wifi-cfg-btn" style="color:#ffca28;">Test Drop</button>
+    </div>
+
+    <div id="wifiBox">
+      <h4>Connect New Wi-Fi</h4>
+      <div class="w-row">
+        <select id="ssidSelect" class="w-input" style="margin-bottom:0;">
+          <option value="">-- Tap Scan or type below --</option>
+        </select>
+        <button id="scanBtn" type="button" class="w-btn w-scan">Scan</button>
+      </div>
+      <input id="ssidInput" type="text" class="w-input" placeholder="Enter Wi-Fi SSID">
+      <input id="passInput" type="password" class="w-input" placeholder="Enter Wi-Fi Password">
+      <div class="w-row" style="margin-bottom:0;">
+        <button id="saveWifiBtn" type="button" class="w-btn w-save">Save &amp; Connect</button>
+        <button id="cancelWifiBtn" type="button" class="w-btn w-cancel">Cancel</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-box">
+        <button id="relayBtn" type="button" class="circle-btn relay-btn standby" title="Toggle 220V Charger Relay">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 2v5"></path>
+            <path d="M15 2v5"></path>
+            <path d="M6 7h12v4a6 6 0 0 1-12 0V7z"></path>
+            <path d="M12 17v5"></path>
+          </svg>
+        </button>
+        <div class="ctrl-label">220V Charger</div>
+        <div id="relayStateText" class="ctrl-sub warn">Standby</div>
+      </div>
+
+      <div class="ctrl-box">
+        <button id="pwrBtn" type="button" class="circle-btn locked" disabled title="Turn 220V ON first">
+          <svg viewBox="0 0 24 24">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+            <line x1="12" y1="2" x2="12" y2="12"></line>
+          </svg>
+        </button>
+        <div class="ctrl-label">Laptop Power</div>
+        <div id="pwrSubText" class="ctrl-sub warn">Need 220V</div>
+      </div>
+
+      <div class="ctrl-box">
+        <button id="spkBtn" type="button" class="circle-btn relay-btn disconnected" disabled title="Toggle PC Speaker Relay">
+          <svg viewBox="0 0 24 24">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+        <div class="ctrl-label">PC Speakers</div>
+        <div id="spkStateText" class="ctrl-sub warn">Need 220V</div>
+      </div>
+    </div>
+
+    <div id="actionStatus">HTML Demo Ready — Tap buttons to test</div>
+
+    <details id="netCard" class="card" open>
+      <summary>Board &amp; Network Status</summary>
+      <div class="card-body">
+        <div class="row">
+          <span class="lbl">Board</span>
+          <span class="mid"></span>
+          <span id="boardName" class="val">ESP8266-01 (1MB Black)</span>
+        </div>
+        <div class="row">
+          <span class="lbl">220V Charger</span>
+          <span class="mid"></span>
+          <span id="relayRowVal" class="val warn">Standby (OFF)</span>
+        </div>
+        <div class="row">
+          <span class="lbl">PC Speakers</span>
+          <span class="mid"></span>
+          <span id="spkRowVal" class="val off-txt">OFF (Locked)</span>
+        </div>
+        <div class="row">
+          <span class="lbl">Wi-Fi Status</span>
+          <span id="wifiTime" class="mid ok">@ 08:23:00 PM</span>
+          <span id="wifiStatus" class="val ok">Connected</span>
+        </div>
+        <div class="row">
+          <span class="lbl">SSID</span>
+          <span class="mid"></span>
+          <span id="ssid" class="val">jahangir_net</span>
+        </div>
+        <div class="row">
+          <span class="lbl">Signal Quality</span>
+          <span class="mid"></span>
+          <span id="quality" class="val">78% (Good)</span>
+        </div>
+        <div class="row">
+          <span class="lbl">Connected For</span>
+          <span id="reconnectCount" class="mid err">Reconnects: 0</span>
+          <span id="connDuration" class="val">00:19:51</span>
+        </div>
+        <div class="paired-row">
+          <span class="lbl">IP</span>
+          <span class="sep">|</span>
+          <span class="lbl">Local URL</span>
+          <span></span>
+          <span id="ipAddr" class="val">192.168.0.200</span>
+          <span class="sep">|</span>
+          <span id="mdnsAddr" class="val">laptop.local</span>
+        </div>
+        <div class="paired-row">
+          <span class="lbl">Gateway</span>
+          <span class="sep">|</span>
+          <span class="lbl">Subnet</span>
+          <span></span>
+          <span id="gwAddr" class="val">192.168.0.1</span>
+          <span class="sep">|</span>
+          <span id="snAddr" class="val">255.255.255.0</span>
+        </div>
+        <div class="paired-row">
+          <span class="lbl">MAC</span>
+          <span class="sep">|</span>
+          <span class="lbl">Uptime</span>
+          <span></span>
+          <span id="macAddr" class="val">68:C6:3A:EA:CF:D8</span>
+          <span class="sep">|</span>
+          <span id="uptime" class="val">00:19:59</span>
+        </div>
+      </div>
+    </details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <details id="histCard" class="card">
+      <summary>Last 5 Power Presses</summary>
+      <div class="card-body">
+        <ul id="historyList">
+          <li style="color:#888;padding:4px 0;">No presses recorded yet</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="spkHistCard" class="card">
+      <summary>Last 5 PC Speaker Actions</summary>
+      <div class="card-body">
+        <ul id="spkHistoryList">
+          <li style="color:#888;padding:4px 0;">No speaker actions recorded yet</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="gpioCard" class="card">
+      <summary>GPIO Pin Connections (ESP8266-01)</summary>
+      <div class="card-body">
+        <div class="gpio-row">
+          <span class="pin-badge">GPIO 0</span>
+          <span class="gpio-desc">220V Charger Relay (IN1)</span>
+          <span class="gpio-mode blue-txt">Active-LOW</span>
+        </div>
+        <div class="gpio-row">
+          <span class="pin-badge">GPIO 2</span>
+          <span class="gpio-desc">Laptop Power Optocoupler</span>
+          <span class="gpio-mode ok">Active-HIGH</span>
+        </div>
+        <div class="gpio-row">
+          <span class="pin-badge">GPIO 3 (RX)</span>
+          <span class="gpio-desc">PC Speakers Relay (IN2)</span>
+          <span class="gpio-mode purp-txt">Active-LOW</span>
+        </div>
+        <div class="gpio-row">
+          <span class="pin-badge">GPIO 1 (TX)</span>
+          <span class="gpio-desc">Serial Debug Monitor (115200)</span>
+          <span class="gpio-mode warn">TX Only</span>
+        </div>
+        <div class="gpio-row">
+          <span class="pin-badge">3.3V / EN</span>
+          <span class="gpio-desc">VCC &amp; CH_PD Pull-Up</span>
+          <span class="gpio-mode off-txt">3.3V DC</span>
+        </div>
+        <div class="gpio-row">
+          <span class="pin-badge">GND</span>
+          <span class="gpio-desc">Common Ground (ESP &amp; Relay)</span>
+          <span class="gpio-mode off-txt">0V Ref</span>
+        </div>
+      </div>
+    </details>
+
+    <footer>
+      <div>Owner: <strong>Jahangir</strong></div>
+      <div>&copy; <span id="copyYear"></span> All Rights Reserved</div>
+    </footer>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-title">Are you sure?</div>
+      <div id="confirmMsg" class="modal-msg">Turn ON 220V Charger power?</div>
+      <div class="modal-actions">
+        <button id="confirmCancel" type="button" class="m-btn m-cancel">Cancel</button>
+        <button id="confirmOk" type="button" class="m-btn m-confirm">Yes, Turn ON</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script>
+    document.getElementById("copyYear").textContent = new Date().getFullYear();
+
+    const STORAGE_KEY = "esp01_demo_press_history";
+    const SPK_STORAGE_KEY = "esp01_demo_spk_history";
+    const RELAY_KEY = "esp01_demo_relay_state";
+    const SPK_KEY = "esp01_demo_spk_state";
+
+    const connPill = document.getElementById("connPill");
+    const connText = document.getElementById("connText");
+    const netCard = document.getElementById("netCard");
+    const histCard = document.getElementById("histCard");
+    const spkHistCard = document.getElementById("spkHistCard");
+    const gpioCard = document.getElementById("gpioCard");
+
+    const relayBtn = document.getElementById("relayBtn");
+    const pwrBtn = document.getElementById("pwrBtn");
+    const spkBtn = document.getElementById("spkBtn");
+    const pwrSubText = document.getElementById("pwrSubText");
+    const actionStatus = document.getElementById("actionStatus");
+
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmMsg = document.getElementById("confirmMsg");
+    const confirmOk = document.getElementById("confirmOk");
+    const confirmCancel = document.getElementById("confirmCancel");
+
+    const wifiBox = document.getElementById("wifiBox");
+    const ssidSelect = document.getElementById("ssidSelect");
+    const ssidInput = document.getElementById("ssidInput");
+    const passInput = document.getElementById("passInput");
+
+    const ENTRY_COLORS = ["#4fc3f7", "#81c784", "#ffd54f", "#ba68c8", "#ff8a65"];
+    const DATE_COLORS = ["#38bdf8", "#f472b6", "#a3e635", "#fb923c", "#c084fc", "#2dd4bf", "#facc15"];
+
+    let netTimer = null;
+    let histTimer = null;
+    let spkHistTimer = null;
+    let gpioTimer = null;
+
+    let wifiConnected = true;
+    let activeSsidName = "jahangir_net";
+    let isPulsing = false;
+
+    function loadBool(key) {
+      try { return window.localStorage.getItem(key) === "1"; } catch (e) { return false; }
+    }
+    function saveBool(key, val) {
+      try { window.localStorage.setItem(key, val ? "1" : "0"); } catch (e) {}
+    }
+
+    let relayOn = loadBool(RELAY_KEY);
+    let spkOn = relayOn ? loadBool(SPK_KEY) : false;
+
+    function loadList(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveList(key, list) {
+      try { window.localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+    }
+
+    let pressHistory = loadList(STORAGE_KEY);
+    let spkHistory = loadList(SPK_STORAGE_KEY);
+
+    function formatNowStamp() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const time12 = d.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      return `${dd}-${mm}-${yyyy} ${time12}`;
+    }
+
+    function renderPowerHistory() {
+      const ul = document.getElementById("historyList");
+      if (pressHistory.length === 0) {
+        ul.innerHTML = `<li style="color:#888;padding:4px 0;">No presses recorded yet</li>`;
+        return;
+      }
+
+      const lastFive = pressHistory.slice(0, 5).reverse();
+      const dateColorMap = {};
+      let nextDateColorIdx = 0;
+
+      ul.innerHTML = lastFive.map((item, idx) => {
+        const entryColor = ENTRY_COLORS[idx % ENTRY_COLORS.length];
+        const spaceIdx = item.indexOf(" ");
+        const datePart = spaceIdx > 0 ? item.substring(0, spaceIdx) : item;
+        const timePart = spaceIdx > 0 ? item.substring(spaceIdx + 1) : "";
+
+        if (!dateColorMap[datePart]) {
+          dateColorMap[datePart] = DATE_COLORS[nextDateColorIdx % DATE_COLORS.length];
+          nextDateColorIdx++;
+        }
+        const dateColor = dateColorMap[datePart];
+
+        return `<li class="hist-item" style="color:${entryColor};">` +
+          `<span class="h-idx">#${idx + 1}</span>` +
+          `<span class="h-date" style="color:${dateColor};">${datePart}</span>` +
+          `<span class="h-time">${timePart}</span>` +
+          `<span class="h-tag ok">500ms</span>` +
+          `</li>`;
+      }).join("");
+    }
+
+    function renderSpkHistory() {
+      const ul = document.getElementById("spkHistoryList");
+      if (spkHistory.length === 0) {
+        ul.innerHTML = `<li style="color:#888;padding:4px 0;">No speaker actions recorded yet</li>`;
+        return;
+      }
+
+      const lastFive = spkHistory.slice(0, 5).reverse();
+      const dateColorMap = {};
+      let nextDateColorIdx = 0;
+
+      ul.innerHTML = lastFive.map((entry, idx) => {
+        const entryColor = ENTRY_COLORS[idx % ENTRY_COLORS.length];
+        const parts = entry.split("|");
+        const stamp = parts[0] || entry;
+        const stateTag = parts[1] || "ON";
+        const spaceIdx = stamp.indexOf(" ");
+        const datePart = spaceIdx > 0 ? stamp.substring(0, spaceIdx) : stamp;
+        const timePart = spaceIdx > 0 ? stamp.substring(spaceIdx + 1) : "";
+
+        if (!dateColorMap[datePart]) {
+          dateColorMap[datePart] = DATE_COLORS[nextDateColorIdx % DATE_COLORS.length];
+          nextDateColorIdx++;
+        }
+        const dateColor = dateColorMap[datePart];
+        const tagClass = (stateTag === "ON") ? "purp-txt" : "warn";
+
+        return `<li class="hist-item" style="color:${entryColor};">` +
+          `<span class="h-idx">#${idx + 1}</span>` +
+          `<span class="h-date" style="color:${dateColor};">${datePart}</span>` +
+          `<span class="h-time">${timePart}</span>` +
+          `<span class="h-tag ${tagClass}">${stateTag}</span>` +
+          `</li>`;
+      }).join("");
+    }
+
+    // Auto-fold timers (10s for Network, 5s for Histories & GPIO card when opened)
+    function scheduleNetFold() {
+      clearTimeout(netTimer);
+      netTimer = setTimeout(() => { netCard.open = false; }, 10000);
+    }
+    function scheduleHistFold() {
+      clearTimeout(histTimer);
+      histTimer = setTimeout(() => { histCard.open = false; }, 5000);
+    }
+    function scheduleSpkHistFold() {
+      clearTimeout(spkHistTimer);
+      spkHistTimer = setTimeout(() => { spkHistCard.open = false; }, 5000);
+    }
+    function scheduleGpioFold() {
+      clearTimeout(gpioTimer);
+      gpioTimer = setTimeout(() => { gpioCard.open = false; }, 10000);
+    }
+
+    scheduleNetFold();
+
+    netCard.addEventListener("toggle", () => {
+      if (netCard.open) scheduleNetFold();
+      else clearTimeout(netTimer);
+    });
+    histCard.addEventListener("toggle", () => {
+      if (histCard.open) scheduleHistFold();
+      else clearTimeout(histTimer);
+    });
+    spkHistCard.addEventListener("toggle", () => {
+      if (spkHistCard.open) scheduleSpkHistFold();
+      else clearTimeout(spkHistTimer);
+    });
+    gpioCard.addEventListener("toggle", () => {
+      if (gpioCard.open) scheduleGpioFold();
+      else clearTimeout(gpioTimer);
+    });
+
+    function triggerHistAutoReveal() {
+      if (!histCard.open) histCard.open = true;
+      else scheduleHistFold();
+    }
+    function triggerSpkHistAutoReveal() {
+      if (!spkHistCard.open) spkHistCard.open = true;
+      else scheduleSpkHistFold();
+    }
+
+
+
+
+
+
+
+
+
+
+    let demoReconnects = 0;
+
+    function syncControlStates() {
+      const sub = document.getElementById("relayStateText");
+      const row = document.getElementById("relayRowVal");
+      const spkSub = document.getElementById("spkStateText");
+      const spkRow = document.getElementById("spkRowVal");
+      const wifiSt = document.getElementById("wifiStatus");
+      const wifiTm = document.getElementById("wifiTime");
+
+      if (!relayOn) {
+        spkOn = false;
+        saveBool(SPK_KEY, false);
+      }
+
+      if (wifiConnected) {
+        connPill.classList.remove("offline");
+        connPill.classList.add("online");
+        connText.textContent = `"${activeSsidName}" Connected`;
+        wifiSt.textContent = "Connected";
+        wifiSt.className = "val ok";
+        wifiTm.className = "mid ok";
+      } else {
+        connPill.classList.remove("online");
+        connPill.classList.add("offline");
+        connText.textContent = `"${activeSsidName}" Disconnected`;
+        wifiSt.textContent = "Disconnected";
+        wifiSt.className = "val err";
+        wifiTm.className = "mid err";
+      }
+
+      relayBtn.classList.remove("disconnected", "standby", "on");
+      if (!wifiConnected) {
+        relayBtn.disabled = true;
+        relayBtn.classList.add("disconnected");
+        sub.textContent = "Offline";
+        sub.className = "ctrl-sub off-txt";
+        row.textContent = relayOn ? "ON (Offline)" : "OFF (Offline)";
+        row.className = "val off-txt";
+      } else {
+        relayBtn.disabled = false;
+        if (relayOn) {
+          relayBtn.classList.add("on");
+          sub.textContent = "ON (Active)";
+          sub.className = "ctrl-sub blue-txt";
+          row.textContent = "ON";
+          row.className = "val blue-txt";
+        } else {
+          relayBtn.classList.add("standby");
+          sub.textContent = "Standby";
+          sub.className = "ctrl-sub warn";
+          row.textContent = "Standby (OFF)";
+          row.className = "val warn";
+        }
+      }
+
+      if (!wifiConnected) {
+        pwrBtn.disabled = true;
+        pwrBtn.classList.add("locked");
+        pwrSubText.textContent = "Offline";
+        pwrSubText.className = "ctrl-sub off-txt";
+      } else if (!relayOn) {
+        pwrBtn.disabled = true;
+        pwrBtn.classList.add("locked");
+        pwrSubText.textContent = "Need 220V";
+        pwrSubText.className = "ctrl-sub warn";
+      } else if (!isPulsing) {
+        pwrBtn.disabled = false;
+        pwrBtn.classList.remove("locked");
+        pwrSubText.textContent = "500ms Pulse";
+        pwrSubText.className = "ctrl-sub ok";
+      }
+
+      spkBtn.classList.remove("disconnected", "standby", "on");
+      if (!wifiConnected) {
+        spkBtn.disabled = true;
+        spkBtn.classList.add("disconnected");
+        spkSub.textContent = "Offline";
+        spkSub.className = "ctrl-sub off-txt";
+        spkRow.textContent = "OFF (Offline)";
+        spkRow.className = "val off-txt";
+      } else if (!relayOn) {
+        spkBtn.disabled = true;
+        spkBtn.classList.add("disconnected");
+        spkSub.textContent = "Need 220V";
+        spkSub.className = "ctrl-sub warn";
+        spkRow.textContent = "OFF (Locked)";
+        spkRow.className = "val off-txt";
+      } else {
+        spkBtn.disabled = false;
+        if (spkOn) {
+          spkBtn.classList.add("on");
+          spkSub.textContent = "ON (Active)";
+          spkSub.className = "ctrl-sub purp-txt";
+          spkRow.textContent = "ON";
+          spkRow.className = "val purp-txt";
+        } else {
+          spkBtn.classList.add("standby");
+          spkSub.textContent = "Standby";
+          spkSub.className = "ctrl-sub warn";
+          spkRow.textContent = "Standby (OFF)";
+          spkRow.className = "val warn";
+        }
+      }
+    }
+
+    const testConnBtn = document.getElementById("testConnBtn");
+    if (testConnBtn) {
+      testConnBtn.addEventListener("click", () => {
+        wifiConnected = !wifiConnected;
+        const now12 = new Date().toLocaleTimeString("en-US", {
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+        });
+        document.getElementById("wifiTime").textContent = "@ " + now12;
+
+        if (wifiConnected) {
+          demoReconnects++;
+          demoConnSec = 0;
+          document.getElementById("reconnectCount").textContent = "Reconnects: " + demoReconnects;
+          document.getElementById("quality").textContent = "78% (Good)";
+          testConnBtn.textContent = "Test Drop";
+          testConnBtn.style.color = "#ffca28";
+          actionStatus.textContent = "Simulated Wi-Fi Reconnected!";
+        } else {
+          document.getElementById("quality").textContent = "0% (Offline)";
+          document.getElementById("connDuration").textContent = "00:00:00";
+          testConnBtn.textContent = "Reconnect";
+          testConnBtn.style.color = "#4caf50";
+          actionStatus.textContent = "Simulated Wi-Fi Disconnected — Controls Locked";
+        }
+        syncControlStates();
+      });
+    }
+
+
+
+
+
+
+    setInterval(() => {
+      demoUptimeSec++;
+      document.getElementById("uptime").textContent = fmtClock(demoUptimeSec);
+      if (wifiConnected) {
+        demoConnSec++;
+        document.getElementById("connDuration").textContent = fmtClock(demoConnSec);
+      }
+    }, 1000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    document.getElementById("openWifiBtn").addEventListener("click", () => {
+      wifiBox.classList.toggle("show");
+    });
+
+    document.getElementById("cancelWifiBtn").addEventListener("click", () => {
+      wifiBox.classList.remove("show");
+    });
+
+    ssidSelect.addEventListener("change", () => {
+      if (ssidSelect.value) ssidInput.value = ssidSelect.value;
+    });
+
+    document.getElementById("scanBtn").addEventListener("click", () => {
+      ssidSelect.innerHTML =
+        `<option value="">-- Select Wi-Fi (2 found) --</option>` +
+        `<option value="jahangir_net">jahangir_net (78%)</option>` +
+        `<option value="Backup_WiFi">Backup_WiFi (64%)</option>`;
+      actionStatus.textContent = "Demo scan complete";
+    });
+
+    document.getElementById("saveWifiBtn").addEventListener("click", () => {
+      const s = ssidInput.value.trim();
+      if (!s) {
+        actionStatus.textContent = "Please enter a Wi-Fi SSID";
+        return;
+      }
+      activeSsidName = s;
+      document.getElementById("ssid").textContent = s;
+      wifiBox.classList.remove("show");
+      syncControlStates();
+      actionStatus.textContent = `Demo switched SSID to "${s}"`;
+    });
+
+    relayBtn.addEventListener("click", () => {
+      if (relayOn) {
+        confirmMsg.textContent = "Cutting 220V will also turn OFF PC Speakers. Are you sure?";
+        confirmOk.textContent = "Yes, Cut 220V";
+        confirmOk.classList.add("cut");
+      } else {
+        confirmMsg.textContent = "Do you want to turn ON 220V Charger power?";
+        confirmOk.textContent = "Yes, Turn ON";
+        confirmOk.classList.remove("cut");
+      }
+      confirmModal.classList.add("show");
+    });
+
+    confirmCancel.addEventListener("click", () => {
+      confirmModal.classList.remove("show");
+      actionStatus.textContent = "220V action cancelled";
+    });
+
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) {
+        confirmModal.classList.remove("show");
+        actionStatus.textContent = "220V action cancelled";
+      }
+    });
+
+    confirmOk.addEventListener("click", () => {
+      confirmModal.classList.remove("show");
+      const wasSpkOn = spkOn;
+      relayOn = !relayOn;
+      if (!relayOn) {
+        spkOn = false;
+        if (wasSpkOn) {
+          spkHistory.unshift(`${formatNowStamp()}|AUTO-OFF`);
+          saveList(SPK_STORAGE_KEY, spkHistory);
+          renderSpkHistory();
+          triggerSpkHistAutoReveal();
+        }
+      }
+      saveBool(RELAY_KEY, relayOn);
+      saveBool(SPK_KEY, spkOn);
+      syncControlStates();
+      actionStatus.textContent = relayOn
+        ? "220V ON — Laptop & Speakers ready"
+        : "220V Cut — Laptop & Speakers OFF";
+    });
+
+    pwrBtn.addEventListener("click", () => {
+      if (!relayOn || isPulsing) return;
+      isPulsing = true;
+      pwrBtn.classList.add("pressing");
+      pwrBtn.disabled = true;
+      actionStatus.textContent = "Pulsing Laptop Power (500ms)...";
+
+      setTimeout(() => {
+        isPulsing = false;
+        pwrBtn.classList.remove("pressing");
+        pressHistory.unshift(formatNowStamp());
+        saveList(STORAGE_KEY, pressHistory);
+        renderPowerHistory();
+        syncControlStates();
+        triggerHistAutoReveal();
+        actionStatus.textContent = "Laptop power pulse sent!";
+      }, 500);
+    });
+
+    spkBtn.addEventListener("click", () => {
+      if (!relayOn) return;
+      spkOn = !spkOn;
+      saveBool(SPK_KEY, spkOn);
+      spkHistory.unshift(`${formatNowStamp()}|${spkOn ? "ON" : "OFF"}`);
+      saveList(SPK_STORAGE_KEY, spkHistory);
+      renderSpkHistory();
+      syncControlStates();
+      triggerSpkHistAutoReveal();
+      actionStatus.textContent = spkOn ? "PC Speakers ON" : "PC Speakers OFF (Standby)";
+    });
+
+    // Live ticking demo clocks
+    let demoUptimeSec = 1199;
+    let demoConnSec = 1191;
+    function fmtClock(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+    setInterval(() => {
+      demoUptimeSec++;
+      demoConnSec++;
+      document.getElementById("uptime").textContent = fmtClock(demoUptimeSec);
+      document.getElementById("connDuration").textContent = fmtClock(demoConnSec);
+    }, 1000);
+
+    document.getElementById("wifiTime").textContent = "@ " + new Date().toLocaleTimeString("en-US", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    });
+
+    renderPowerHistory();
+    renderSpkHistory();
+    syncControlStates();
+  </script>
+</body>
+</html>
