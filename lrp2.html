@@ -54,6 +54,10 @@
     }
     h2 { margin: 0 0 12px; text-align: center; font-size: 20px; }
 
+
+
+
+
     /* Firebase Auth Login Screen */
     #loginView { display: block; }
     #appView { display: none; }
@@ -105,6 +109,24 @@
       margin-bottom: 14px;
       user-select: none;
     }
+
+
+    .wifi-cfg-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #4a6b8a;
+  background: #202c39;
+  color: #90caf9;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wifi-cfg-btn:hover {
+  background: #293848;
+}
+
+
+
     .l-btn {
       width: 100%;
       padding: 12px;
@@ -129,7 +151,7 @@
       border: 1px solid #353535;
       border-radius: 10px;
       padding: 6px 10px;
-      margin-bottom: 12px;
+      margin-bottom: 06px;
       font-size: 11px;
       font-family: monospace;
     }
@@ -154,28 +176,16 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     /* Single-Line Zero-Jerk Status Pill */
     .conn-bar {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
+
+
+
     .conn-pill {
       display: inline-flex;
       align-items: center;
@@ -184,7 +194,7 @@
       white-space: nowrap;
       max-width: 100%;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 5px 08px;
       border-radius: 999px;
       background: #252525;
       border: 1px solid #383838;
@@ -195,8 +205,8 @@
       transition: all 0.2s ease;
     }
     .conn-led {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
       background: #4caf50;
@@ -217,8 +227,8 @@
       box-shadow: 0 0 8px #f44336;
     }
     .sep { opacity: 0.45; flex-shrink: 0; }
-    #topSsid { display: inline-block; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }
-    #topQuality { display: inline-block; width: 14.5ch; text-align: center; }
+    #topSsid { display: inline-block; max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
+    #topQuality { display: inline-block; width: 15.0ch; text-align: center; }
     #topDuration { display: inline-block; width: 8ch; text-align: center; }
     @media (max-width: 390px) {
       .conn-pill { font-size: 9.5px; gap: 4px; padding: 5px 8px; }
@@ -300,7 +310,7 @@
       opacity: 1 !important;
       box-shadow: 0 0 22px rgba(255, 193, 7, 0.7) !important;
     }
-    #actionStatus { text-align: center; margin: 14px 0 18px; font-size: 13px; color: #bbb; min-height: 18px; }
+    #actionStatus { text-align: center; margin: 14px 0 18px; font-size: 13px; color: #bbb; min-height: 16px; }
 
     /* Modal & Collapsible Cards */
     .modal-backdrop {
@@ -332,7 +342,7 @@
     .m-confirm { background: #2196f3; color: #fff; }
     .m-confirm.cut { background: #e53935; color: #fff; }
 
-    details.card { background: #282828; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+    details.card { background: #282828; border-radius: 13px; padding: 12px 16px; margin-bottom: 04px; }
     details.card summary {
       font-size: 13px;
       font-weight: bold;
@@ -399,9 +409,12 @@
     .pin-mode { font-family: monospace; font-size: 11.5px; font-weight: bold; text-align: right; white-space: nowrap; flex-shrink: 0; }
     .pm-blue { color: #42a5f5; }
     .pm-green { color: #66bb6a; }
+    .pm-red  { color: #FF0000; }
+    .pm-ASH  { color: #77777d; }
     .pm-purp { color: #ce93d8; }
     .pm-amber { color: #ffca28; }
     .pm-muted { color: #9e9e9e; }
+
 
     ul { list-style: none; margin: 0; padding: 0; font-family: monospace; font-size: 12.5px; }
     li.hist-item {
@@ -428,17 +441,6 @@
     footer strong { color: #bbb; }
   </style>
 </head>
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -478,10 +480,41 @@
       <div class="user-bar">
         <span id="userEmailLbl" class="user-email">-</span>
         <div class="top-actions">
-          <button id="restartBtn" type="button" class="mini-btn rst" title="Restart ESP8266">RESTART</button>
+          <!-- <button id="restartBtn" type="button" class="mini-btn rst" title="Restart ESP8266">RESTART</button> -->
+          <!-- Replace <button id="restartBtn">RESTART</button> with: -->
+          <button id="openWifiBtn" type="button" class="wifi-cfg-btn">+ New Wi-Fi</button>
+
           <button id="logoutBtn" type="button" class="mini-btn out">Logout</button>
         </div>
       </div>
+
+
+
+<!-- PLACE wifiBox RIGHT HERE (Directly below the top buttons, above conn-bar) -->
+<div id="wifiBox" style="display:none; background:#20262e; border:1px solid #3c4a5e; border-radius:10px; padding:12px; margin:10px 0;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <h4 style="margin:0; font-size:12.5px; color:#90caf9; text-transform:uppercase;">Connect New Wi-Fi (Cloud -&gt; ESP)</h4>
+    <button id="scanWifiBtn" type="button" onclick="scanLocalWifi()" style="padding:4px 10px; border-radius:6px; border:1px solid #3c4a5e; background:#161616; color:#90caf9; font-size:11.5px; cursor:pointer;">Scan Wi-Fi</button>
+  </div>
+
+  <select id="wifiScanSelect" onchange="if(this.value) document.getElementById('ssidInput').value = this.value;" style="display:none; width:100%; padding:8px 10px; border-radius:8px; border:1px solid #3c4a5e; background:#161616; color:#90caf9; font-size:13px; margin-bottom:8px;">
+    <option value="">-- Select Scanned Network --</option>
+  </select>
+
+  <input id="ssidInput" type="text" placeholder="Enter or Select Wi-Fi SSID" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #444; background:#161616; color:#fff; font-size:13px; margin-bottom:8px;">
+  
+  <div style="position:relative; margin-bottom:8px;">
+    <input id="newWifiPass" type="password" placeholder="Enter Wi-Fi Password" style="width:100%; padding:8px 38px 8px 10px; border-radius:8px; border:1px solid #444; background:#161616; color:#fff; font-size:13px;">
+    <button type="button" onclick="const p=document.getElementById('newWifiPass'); p.type=(p.type==='password'?'text':'password');" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#90caf9; cursor:pointer; font-size:15px;">👁</button>
+  </div>
+
+
+
+  <div style="display:flex; gap:6px;">
+    <button id="saveWifiBtn" type="button" style="padding:8px 12px; border-radius:8px; border:none; font-size:12.5px; font-weight:bold; cursor:pointer; background:#28a745; color:#fff; flex:1;">Save &amp; Connect</button>
+    <button id="cancelWifiBtn" type="button" style="padding:8px 12px; border-radius:8px; border:none; font-size:12.5px; font-weight:bold; cursor:pointer; background:#444; color:#ddd;">Cancel</button>
+  </div>
+</div>
 
       <div class="conn-bar">
         <div id="connPill" class="conn-pill offline">
@@ -552,7 +585,7 @@
 
       <details id="netCard" class="card" open>
         <summary>
-          <span>Network Status &amp; Board Info</span>
+          <span>Network &amp; Board Info</span>
           <span class="sum-right">
             <span id="uptimeBadge" class="sum-uptime">00:00:00</span>
             <span class="sum-arrow">▼</span>
@@ -601,7 +634,7 @@
       </details>
 
       <details id="gpioCard" class="card">
-        <summary>GPIO Pin Connections (ESP8266)</summary>
+        <summary>GPIO Pin (ESP8266)</summary>
         <div class="card-body">
           <div class="gpio-row">
             <span class="pin-badge">GPIO 4</span>
@@ -622,6 +655,16 @@
             <span class="pin-badge">GPIO 1 (TX)</span>
             <span class="pin-desc">Serial Debug Monitor (115200)</span>
             <span class="pin-mode pm-amber">TX Only</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">3.3v / EN</span>
+            <span class="pin-desc">Common Ground (ESP & Relay)</span>
+            <span class="pin-mode pm-red">3.3V DC</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">GND</span>
+            <span class="pin-desc">Serial Debug Monitor (115200)</span>
+            <span class="pin-mode pm-ASH">0V Ref</span>
           </div>
         </div>
       </details>
@@ -1081,15 +1124,15 @@
       confirmModal.classList.add("show");
     });
 
-    document.getElementById("restartBtn").addEventListener("click", () => {
-      if (!deviceOnline) return;
-      pendingModalAction = "restart";
-      confirmTitle.textContent = "Restart ESP8266?";
-      confirmMsg.textContent = "This will reboot the Laptop Remote Power controller.";
-      confirmOk.textContent = "Yes, Restart";
-      confirmOk.classList.add("cut");
-      confirmModal.classList.add("show");
-    });
+    // document.getElementById("restartBtn").addEventListener("click", () => {
+    //   if (!deviceOnline) return;
+    //   pendingModalAction = "restart";
+    //   confirmTitle.textContent = "Restart ESP8266?";
+    //   confirmMsg.textContent = "This will reboot the Laptop Remote Power controller.";
+    //   confirmOk.textContent = "Yes, Restart";
+    //   confirmOk.classList.add("cut");
+    //   confirmModal.classList.add("show");
+    // });
 
     confirmCancel.addEventListener("click", () => {
       confirmModal.classList.remove("show");
@@ -1160,6 +1203,113 @@
         loginView.style.display = "block";
       }
     });
+
+
+
+
+
+const wifiBox = document.getElementById("wifiBox");
+const ssidInput = document.getElementById("ssidInput");
+const passInput = document.getElementById("passInput");
+
+document.getElementById("openWifiBtn").addEventListener("click", () => {
+  wifiBox.style.display = (wifiBox.style.display === "block") ? "none" : "block";
+});
+
+document.getElementById("cancelWifiBtn").addEventListener("click", () => {
+  wifiBox.style.display = "none";
+});
+
+document.getElementById("togglePassBtn").addEventListener("click", () => {
+  passInput.type = (passInput.type === "password") ? "text" : "password";
+});
+
+
+
+
+//wifi save button
+document.getElementById("saveWifiBtn")?.addEventListener("click", async () => {
+  const ssid = document.getElementById("ssidInput").value.trim();
+  const pass = document.getElementById("newWifiPass").value;
+  if (!ssid) {
+    alert("Please enter a Wi-Fi SSID");
+    return;
+  }
+  const btn = document.getElementById("saveWifiBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
+  try {
+    await update(ref(db, "HOME/LRP/wifi_cfg"), { ssid, pass, apply: true });
+    document.getElementById("wifiBox").style.display = "none";
+    document.getElementById("ssidInput").value = "";
+    document.getElementById("newWifiPass").value = "";
+    alert("Wi-Fi credentials sent! ESP8266 will switch to '" + ssid + "' within 2 seconds.");
+  } catch (err) {
+    alert("Failed to send Wi-Fi config: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save & Connect";
+  }
+});
+
+
+
+
+
+window.scanLocalWifi = async function() {
+  const btn = document.getElementById('scanWifiBtn');
+  const sel = document.getElementById('wifiScanSelect');
+  btn.disabled = true;
+  btn.textContent = 'Scanning...';
+
+  try {
+    const scanRef = ref(db, 'HOME/LRP/wifi_scan');
+
+    // 1. Trigger scan request using update() (already imported in lrp2.html)
+    await update(scanRef, { request: true, list: [] });
+
+    // 2. Wait for ESP8266 to write request: false using onValue()
+    const foundList = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        unsubscribe();
+        reject(new Error('Scan timed out. Check if ESP8266 is online.'));
+      }, 10000);
+
+      const unsubscribe = onValue(scanRef, (snap) => {
+        const val = snap.val();
+        if (val && val.request === false) {
+          clearTimeout(timer);
+          unsubscribe();
+          resolve(Array.isArray(val.list) ? val.list : []);
+        }
+      });
+    });
+
+    if (!foundList.length) {
+      alert('No Wi-Fi networks found.');
+    } else {
+      sel.innerHTML = '<option value="">-- Select Scanned Network (' + foundList.length + ') --</option>';
+      foundList.forEach(net => {
+        if (net.ssid) {
+          const opt = document.createElement('option');
+          opt.value = net.ssid;
+          opt.textContent = `${net.ssid} (${net.quality}%)`;
+          sel.appendChild(opt);
+        }
+      });
+      sel.style.display = 'block';
+    }
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Scan Wi-Fi';
+  }
+};
+
+
+
   </script>
 </body>
 </html>
