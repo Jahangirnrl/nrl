@@ -1124,7 +1124,7 @@ document.addEventListener("visibilitychange", () => {
     }
 
     setInterval(() => {
-      if (deviceOnline && (Date.now() - lastUptimeChangeMs > 40000)) {
+      if (deviceOnline && (Date.now() - lastUptimeChangeMs > 20000)) {
         deviceOnline = false;
         syncControlStates();
         actionStatus.textContent = "ESP8266-01 Offline (No heartbeat > 40s)";
