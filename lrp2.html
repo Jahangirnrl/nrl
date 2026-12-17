@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LRP</title>
+  <link id="favIcon" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgo=">
+  <link id="appleIcon" rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgo=">
+  <script>
+    (function () {
+      const c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#1b2e20";
+      ctx.beginPath();
+      ctx.roundRect(2, 2, 60, 60, 14);
+      ctx.fill();
+
+      ctx.strokeStyle = "#4caf50";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#4caf50";
+      ctx.font = "bold 23px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("LRP", 32, 34);
+
+      const pngUrl = c.toDataURL("image/png");
+      document.getElementById("favIcon").href = pngUrl;
+      document.getElementById("appleIcon").href = pngUrl;
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #121212;
+      color: #f1f1f1;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: #1e1e1e;
+      border-radius: 16px;
+      padding: 22px 18px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    h2 { margin: 0 0 12px; text-align: center; font-size: 20px; }
+
+
+    /* Firebase Auth Login Screen */
+    #loginView { display: block; }
+    #appView { display: none; }
+    .login-sub { text-align: center; font-size: 12.5px; color: #90caf9; margin-bottom: 16px; font-family: monospace; }
+    .l-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid #3c3c3c;
+      background: #141414;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .l-input:focus { outline: none; border-color: #4caf50; }
+    .pass-wrap { position: relative; margin-bottom: 10px; }
+    .pass-wrap .l-input { margin-bottom: 0; padding-right: 40px; }
+    .eye-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #90caf9;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .eye-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #bbb;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+
+    .wifi-cfg-btn {
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid #4a6b8a;
+  background: #202c39;
+  color: #90caf9;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wifi-cfg-btn:hover {
+  background: #293848;
+}
+
+
+
+    .l-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #28a745;
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .l-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    #loginErr { color: #ef5350; font-size: 12.5px; text-align: center; margin-top: 10px; min-height: 16px; }
+
+    /* Top User Bar */
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #252525;
+      border: 1px solid #353535;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 06px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+    .user-email { color: #90caf9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .top-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+    .mini-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #1b1b1b;
+      color: #ddd;
+      font-size: 10.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .mini-btn.rst { border-color: #ef6c00; color: #ffb74d; }
+    .mini-btn.out { border-color: #c62828; color: #ef9a9a; }
+
+    /* NEW icon-only buttons */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid #4a6b8a;
+      background: #202c39;
+      color: #90caf9;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: #293848; }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .icon-btn.wifi { border-color: #4a6b8a; color: #90caf9; }
+    .icon-btn.wake { border-color: #4caf50; color: #a5d6a7; background: #1b2e20; }
+    .icon-btn.wake:hover { background: #223a29; }
+    .icon-btn.out  { border-color: #c62828; color: #ef9a9a; background: #2a1717; }
+    .icon-btn.out:hover { background: #3a1f1f; }
+
+
+
+
+
+
+
+
+
+    /* Single-Line Zero-Jerk Status Pill */
+    .conn-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      max-width: 100%;
+      gap: 5px;
+      padding: 5px 08px;
+      border-radius: 999px;
+      background: #252525;
+      border: 1px solid #383838;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: monospace;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s ease;
+    }
+    .conn-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: #4caf50;
+      box-shadow: 0 0 8px #4caf50;
+    }
+    .conn-pill.online {
+      color: #a5d6a7;
+      background: rgba(27, 46, 32, 0.7);
+      border-color: rgba(76, 175, 80, 0.45);
+    }
+    .conn-pill.offline {
+      color: #ef9a9a;
+      background: rgba(54, 22, 22, 0.7);
+      border-color: rgba(244, 67, 54, 0.45);
+    }
+    .conn-pill.offline .conn-led {
+      background: #f44336;
+      box-shadow: 0 0 8px #f44336;
+    }
+    .sep { opacity: 0.45; flex-shrink: 0; }
+    #topSsid { display: inline-block; max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
+    #topQuality { display: inline-block; width: 14.0ch; text-align: center; }
+    #topDuration { display: inline-block; width: 7.5ch; text-align: center; }
+    @media (max-width: 390px) {
+      .conn-pill { font-size: 9.5px; gap: 4px; padding: 5px 8px; }
+    }
+
+    /* FOUR Circular Hardware Controls (added Monitor Power) */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .ctrl-box { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
+    .ctrl-label {
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #bbb;
+      margin-top: 9px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ctrl-sub { font-size: 10px; font-family: monospace; margin-top: 3px; text-align: center; }
+    .circle-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.2s ease;
+    }
+    .circle-btn:active:not(:disabled) { transform: scale(0.94); }
+    .circle-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none !important; }
+    .circle-btn svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .relay-btn.disconnected { border: 2.5px solid #555; background: #242424; color: #777; }
+    .relay-btn.standby {
+      border: 2.5px solid #ffb300;
+      background: #2e2614;
+      color: #ffca28;
+      box-shadow: 0 0 14px rgba(255, 179, 0, 0.26);
+    }
+    #relayBtn.on {
+      border: 2.5px solid #2196f3;
+      background: #172a3a;
+      color: #42a5f5;
+      box-shadow: 0 0 18px rgba(33, 150, 243, 0.48);
+    }
+    #spkBtn.on {
+      border: 2.5px solid #ab47bc;
+      background: #2b1a30;
+      color: #ce93d8;
+      box-shadow: 0 0 18px rgba(171, 71, 188, 0.48);
+    }
+    #monBtn.on {
+      border: 2.5px solid #26a69a;
+      background: #17302e;
+      color: #4db6ac;
+      box-shadow: 0 0 18px rgba(38, 166, 154, 0.48);
+    }
+    #pwrBtn {
+      border: 2.5px solid #28a745;
+      background: #1b2e20;
+      color: #4caf50;
+      box-shadow: 0 0 16px rgba(40, 167, 69, 0.3);
+    }
+    #pwrBtn.locked { border-color: #555; background: #242424; color: #777; }
+    #pwrBtn.pressing {
+      border-color: #ffc107;
+      background: #ffc107;
+      color: #000;
+      opacity: 1 !important;
+      box-shadow: 0 0 22px rgba(255, 193, 7, 0.7) !important;
+    }
+    #actionStatus { text-align: center; margin: 14px 0 18px; font-size: 13px; color: #bbb; min-height: 16px; }
+
+    /* Modal & Collapsible Cards */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 320px;
+      background: #252525;
+      border: 1px solid #444;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .modal-title { font-size: 16px; font-weight: bold; color: #ffca28; margin-bottom: 6px; }
+    .modal-msg { font-size: 13.5px; color: #ddd; margin-bottom: 16px; line-height: 1.4; }
+    .modal-actions { display: flex; gap: 10px; }
+    .m-btn { flex: 1; padding: 10px 12px; border: none; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .m-cancel { background: #3d3d3d; color: #e0e0e0; }
+    .m-confirm { background: #2196f3; color: #fff; }
+    .m-confirm.cut { background: #e53935; color: #fff; }
+
+    details.card { background: #282828; border-radius: 13px; padding: 12px 16px; margin-bottom: 04px; }
+    details.card summary {
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #90caf9;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+    details.card summary::-webkit-details-marker { display: none; }
+    details.card summary::after { content: "▼"; font-size: 11px; transition: transform 0.2s ease; }
+    details.card[open] summary::after { transform: rotate(180deg); }
+    details.card#netCard summary::after { content: none; }
+
+    .sum-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .sum-uptime {
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #a5d6a7;
+      background: rgba(76, 175, 80, 0.14);
+      border: 1px solid rgba(76, 175, 80, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .sum-arrow { font-size: 11px; transition: transform 0.2s ease; }
+    details.card[open] .sum-arrow { transform: rotate(180deg); }
+
+    .card-body { margin-top: 10px; padding-top: 6px; border-top: 1px solid #363636; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #363636; font-size: 13.5px; }
+    .row:last-child { border-bottom: none; }
+    .val { font-family: monospace; color: #fff; text-align: right; }
+    .ok { color: #4caf50; font-weight: bold; }
+    .blue-txt { color: #42a5f5; font-weight: bold; }
+    .purp-txt { color: #ce93d8; font-weight: bold; }
+    .teal-txt { color: #4db6ac; font-weight: bold; }
+    .warn { color: #ffca28; font-weight: bold; }
+    .err { color: #ef5350; font-weight: bold; }
+    .off-txt { color: #888; font-weight: bold; }
+
+    .gpio-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #363636; font-size: 12.5px; }
+    .gpio-row:last-child { border-bottom: none; }
+    .pin-badge {
+      display: inline-block;
+      min-width: 96px;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 11.5px;
+      font-weight: bold;
+      background: #182330;
+      color: #64b5f6;
+      border: 1px solid #2c435c;
+      flex-shrink: 0;
+    }
+    .pin-desc { flex: 1; color: #e0e0e0; font-size: 12.5px; }
+    .pin-mode { font-family: monospace; font-size: 11.5px; font-weight: bold; text-align: right; white-space: nowrap; flex-shrink: 0; }
+    .pm-blue { color: #42a5f5; }
+    .pm-green { color: #66bb6a; }
+    .pm-red  { color: #FF0000; }
+    .pm-ASH  { color: #77777d; }
+    .pm-purp { color: #ce93d8; }
+    .pm-amber { color: #ffca28; }
+    .pm-muted { color: #9e9e9e; }
+    .pm-teal { color: #4db6ac; }
+
+
+    ul { list-style: none; margin: 0; padding: 0; font-family: monospace; font-size: 12.5px; }
+    li.hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      border-radius: 7px;
+      background: #202020;
+      border-left: 3px solid currentColor;
+    }
+    li.hist-item:last-child { margin-bottom: 0; }
+    .h-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .h-idx { font-weight: bold; }
+    .h-date { font-weight: bold; padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); }
+    .h-badge { padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; flex-shrink: 0; }
+    .h-badge.on { background: rgba(171, 71, 188, 0.22); color: #ce93d8; }
+    .h-badge.off { background: rgba(255, 193, 7, 0.2); color: #ffca28; }
+    .h-badge.pulse { background: rgba(76, 175, 80, 0.22); color: #66bb6a; }
+
+    footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid #333; text-align: center; font-size: 12px; color: #888; line-height: 1.5; }
+    footer strong { color: #bbb; }
+  </style>
+</head>
+
+
+
+
+
+
+<body>
+  <div class="container">
+    <h2>Laptop Remote Power</h2>
+
+    <!-- Firebase Sign-In Screen -->
+    <div id="loginView">
+      <div class="login-sub">LRP • Cloud Access</div>
+      <form id="loginForm">
+        <input id="loginEmail" type="email" class="l-input" placeholder="Firebase Email" value="jahangir.nrl@gmail.com" required>
+        <div class="pass-wrap">
+          <input id="loginPass" type="password" class="l-input" placeholder="Firebase Password" required>
+          <button id="togglePassBtn" type="button" class="eye-btn" title="Show/Hide Password">
+            <svg id="eyeIcon" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <label class="remember-row">
+          <input id="rememberChk" type="checkbox" checked>
+          <span>Keep me logged in</span>
+        </label>
+        <button id="loginBtn" type="submit" class="l-btn">Sign In to LRP</button>
+        <div id="loginErr"></div>
+      </form>
+    </div>
+
+    <!-- Main LRP Remote Control Dashboard -->
+    <div id="appView">
+      <div class="user-bar">
+        <span id="userEmailLbl" class="user-email">-</span>
+        <div class="top-actions">
+          <!-- Icon-only buttons: + New Wi-Fi, Wake, Logout -->
+          <button id="openWifiBtn" type="button" class="icon-btn wifi" title="Connect New Wi-Fi" aria-label="Connect New Wi-Fi">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              <line x1="20" y1="3" x2="20" y2="9"></line>
+              <line x1="17" y1="6" x2="23" y2="6"></line>
+            </svg>
+          </button>
+          <button type="button" onclick="wakeEspBoard()" class="icon-btn wake" title="Wake ESP8266" aria-label="Wake ESP8266">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 12a9 9 0 1 1-9-9"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+              <line x1="12" y1="7" x2="12" y2="12"></line>
+              <line x1="12" y1="12" x2="15" y2="14"></line>
+            </svg>
+          </button>
+          <button id="logoutBtn" type="button" class="icon-btn out" title="Logout" aria-label="Logout">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+
+
+<!-- PLACE wifiBox RIGHT HERE (Directly below the top buttons, above conn-bar) -->
+<div id="wifiBox" style="display:none; background:#20262e; border:1px solid #3c4a5e; border-radius:10px; padding:12px; margin:10px 0;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <h4 style="margin:0; font-size:12.5px; color:#90caf9; text-transform:uppercase;">Connect New Wi-Fi (Cloud -&gt; ESP)</h4>
+    <button id="scanWifiBtn" type="button" onclick="scanLocalWifi()" style="padding:4px 10px; border-radius:6px; border:1px solid #3c4a5e; background:#161616; color:#90caf9; font-size:11.5px; cursor:pointer;">Scan Wi-Fi</button>
+  </div>
+
+  <select id="wifiScanSelect" onchange="if(this.value) document.getElementById('ssidInput').value = this.value;" style="display:none; width:100%; padding:8px 10px; border-radius:8px; border:1px solid #3c4a5e; background:#161616; color:#90caf9; font-size:13px; margin-bottom:8px;">
+    <option value="">-- Select Scanned Network --</option>
+  </select>
+
+  <input id="ssidInput" type="text" placeholder="Enter or Select Wi-Fi SSID" style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #444; background:#161616; color:#fff; font-size:13px; margin-bottom:8px;">
+  
+  <div style="position:relative; margin-bottom:8px;">
+    <input id="newWifiPass" type="password" placeholder="Enter Wi-Fi Password" style="width:100%; padding:8px 38px 8px 10px; border-radius:8px; border:1px solid #444; background:#161616; color:#fff; font-size:13px;">
+    <button type="button" onclick="const p=document.getElementById('newWifiPass'); p.type=(p.type==='password'?'text':'password');" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#90caf9; cursor:pointer; font-size:15px;">👁</button>
+  </div>
+
+
+
+  <div style="display:flex; gap:6px;">
+    <button id="saveWifiBtn" type="button" style="padding:8px 12px; border-radius:8px; border:none; font-size:12.5px; font-weight:bold; cursor:pointer; background:#28a745; color:#fff; flex:1;">Save &amp; Connect</button>
+    <button id="cancelWifiBtn" type="button" style="padding:8px 12px; border-radius:8px; border:none; font-size:12.5px; font-weight:bold; cursor:pointer; background:#444; color:#ddd;">Cancel</button>
+  </div>
+</div>
+
+      <div class="conn-bar">
+        <div id="connPill" class="conn-pill offline">
+          <span class="conn-led"></span>
+          <span id="topSsid">jahangir_net</span>
+          <span class="sep">|</span>
+          <span id="topDrops">Drop: 0</span>
+          <span class="sep">|</span>
+          <span id="topQuality">Connecting...</span>
+          <span class="sep">|</span>
+          <span id="topDuration">00:00:00</span>
+        </div>
+      </div>
+
+      <!-- FOUR controls: 220V Charger, Laptop Power, Monitor Power, PC Speakers -->
+      <div class="controls">
+        <div class="ctrl-box">
+          <button id="relayBtn" type="button" class="circle-btn relay-btn disconnected" disabled title="Toggle 220V Charger Relay">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 2v5"></path>
+              <path d="M15 2v5"></path>
+              <path d="M6 7h12v4a6 6 0 0 1-12 0V7z"></path>
+              <path d="M12 17v5"></path>
+            </svg>
+          </button>
+          <div class="ctrl-label">220V Charger</div>
+          <div id="relayStateText" class="ctrl-sub off-txt">Offline</div>
+        </div>
+
+        <div class="ctrl-box">
+          <button id="pwrBtn" type="button" class="circle-btn locked" disabled title="Turn 220V ON first">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+          </button>
+          <div class="ctrl-label">Laptop Power</div>
+          <div id="pwrSubText" class="ctrl-sub off-txt">Offline</div>
+        </div>
+
+        <!-- NEW Monitor Power button -->
+        <div class="ctrl-box">
+          <button id="monBtn" type="button" class="circle-btn relay-btn disconnected" disabled title="Toggle Monitor Power Relay">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </button>
+          <div class="ctrl-label">Monitor Power</div>
+          <div id="monStateText" class="ctrl-sub off-txt">Offline</div>
+        </div>
+
+        <div class="ctrl-box">
+          <button id="spkBtn" type="button" class="circle-btn relay-btn disconnected" disabled title="Toggle PC Speaker Relay">
+            <svg viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+          <div class="ctrl-label">PC Speakers</div>
+          <div id="spkStateText" class="ctrl-sub off-txt">Offline</div>
+        </div>
+      </div>
+
+      <div id="actionStatus">Syncing with LRP...</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <details id="netCard" class="card" open>
+        <summary>
+          <span>Network &amp; Board Info</span>
+          <span class="sum-right">
+            <span id="uptimeBadge" class="sum-uptime">00:00:00</span>
+            <span class="sum-arrow">▼</span>
+          </span>
+        </summary>
+        <div class="card-body">
+          <div class="row"><span>220V Charger</span><span id="relayRowVal" class="off-txt">-</span></div>
+          <div class="row"><span>Laptop Power Status</span><span id="pwrRowVal" class="off-txt">-</span></div>
+          <div class="row"><span>Monitor Power</span><span id="monRowVal" class="off-txt">-</span></div>
+          <div class="row"><span>PC Speaker</span><span id="spkRowVal" class="off-txt">-</span></div>
+          <div class="row"><span>Firebase Path</span><span id="fbPathVal" class="val ok">/LRP</span></div>
+          <div class="row"><span>Device Name</span><span id="boardName" class="val">-</span></div>
+          <div class="row"><span>Firmware Version</span><span id="fwVersion" class="val">-</span></div>
+          <div class="row"><span>Last Boot</span><span id="bootTimeVal" class="val">-</span></div>
+          <div class="row"><span>Last Wi-Fi Drop</span><span id="lastDropVal" class="val">-</span></div>
+          <div class="row"><span>Last Update</span><span id="lastUpdateVal" class="val">-</span></div>
+          <div class="row"><span>Device IP</span><span id="ipAddr" class="val">-</span></div>
+          <div class="row"><span>MAC Address</span><span id="macAddr" class="val">-</span></div>
+        </div>
+      </details>
+
+      <details id="chargerHistCard" class="card">
+        <summary>220V Charger Last 5 Data</summary>
+        <div class="card-body">
+          <ul id="chargerHistoryList">
+            <li style="color:#888;padding:4px 0;">No 220V actions recorded yet</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="histCard" class="card">
+        <summary>Last 5 Power Presses</summary>
+        <div class="card-body">
+          <ul id="historyList">
+            <li style="color:#888;padding:4px 0;">No presses recorded yet</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="monHistCard" class="card">
+        <summary>Monitor Power Last 5 Data</summary>
+        <div class="card-body">
+          <ul id="monHistoryList">
+            <li style="color:#888;padding:4px 0;">No Monitor actions recorded yet</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="spkHistCard" class="card">
+        <summary>PC Speakers Last 5 Data</summary>
+        <div class="card-body">
+          <ul id="spkHistoryList">
+            <li style="color:#888;padding:4px 0;">No PC Speaker actions recorded yet</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="gpioCard" class="card">
+        <summary>GPIO Pin (ESP8266)</summary>
+        <div class="card-body">
+          <div class="gpio-row">
+            <span class="pin-badge">GPIO 4</span>
+            <span class="pin-desc">220V Charger Relay (relay1)</span>
+            <span class="pin-mode pm-blue">Active-LOW</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">GPIO 5</span>
+            <span class="pin-desc">Laptop Power Optocoupler</span>
+            <span class="pin-mode pm-green">Active-HIGH</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">GPIO 14</span>
+            <span class="pin-desc">PC Speakers Relay (relay2)</span>
+            <span class="pin-mode pm-purp">Active-LOW</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">GPIO 12</span>
+            <span class="pin-desc">Monitor Power Relay (relay3)</span>
+            <span class="pin-mode pm-teal">Active-LOW</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">GPIO 1 (TX)</span>
+            <span class="pin-desc">Serial Debug Monitor (115200)</span>
+            <span class="pin-mode pm-amber">TX Only</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">3.3v / EN</span>
+            <span class="pin-desc">VCC & CH_PD Pull-Up</span>
+            <span class="pin-mode pm-red">3.3V DC</span>
+          </div>
+          <div class="gpio-row">
+            <span class="pin-badge">GND</span>
+            <span class="pin-desc">Common Ground (ESP & Relay)</span>
+            <span class="pin-mode pm-ASH">0V Ref</span>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <footer>
+      <div>Owner: <strong>Md. Jahangir Alam</strong></div>
+      <div>&copy; <span id="copyYear"></span> All Rights Reserved</div>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div id="confirmTitle" class="modal-title">Are you sure?</div>
+      <div id="confirmMsg" class="modal-msg">Turn ON 220V Charger power?</div>
+      <div class="modal-actions">
+        <button id="confirmCancel" type="button" class="m-btn m-cancel">Cancel</button>
+        <button id="confirmOk" type="button" class="m-btn m-confirm">Yes, Confirm</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script type="module">
+    document.getElementById("copyYear").textContent = new Date().getFullYear();
+
+    // const FB_BASE = "https://gstatic.com" + "10.12.2/";
+    const FB_BASE = "https://www.gstatic." + "com/firebasejs/10.12.2/";
+
+    const { initializeApp } = await import(FB_BASE + "firebase-app.js");
+
+    const {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence
+    } = await import(FB_BASE + "firebase-auth.js");
+    const {
+      getDatabase,
+      ref,
+      onValue,
+      update
+    } = await import(FB_BASE + "firebase-database.js");
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAei8j8RQXq_zspkohtH40g_gvHUfIx-Uw",
+      authDomain: "home-control-df716." + "firebaseapp.com",
+      databaseURL: "https://home-control-df716-default-rtdb." + "asia-southeast1.firebasedatabase.app",
+      
+      projectId: "home-control-df716",
+      storageBucket: "home-control-df716." + "appspot.com",
+      messagingSenderId: "174655901840",
+      appId: "1:174655901840:web:homecontrol"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const lrpRef = ref(db, "LRP");
+
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const loginForm = document.getElementById("loginForm");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPass = document.getElementById("loginPass");
+    const rememberChk = document.getElementById("rememberChk");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginErr = document.getElementById("loginErr");
+    const userEmailLbl = document.getElementById("userEmailLbl");
+
+    const connPill = document.getElementById("connPill");
+    const topSsid = document.getElementById("topSsid");
+    const topDrops = document.getElementById("topDrops");
+    const topQuality = document.getElementById("topQuality");
+    const topDuration = document.getElementById("topDuration");
+
+    const netCard = document.getElementById("netCard");
+    const chargerHistCard = document.getElementById("chargerHistCard");
+    const histCard = document.getElementById("histCard");
+    const monHistCard = document.getElementById("monHistCard");
+    const spkHistCard = document.getElementById("spkHistCard");
+    const gpioCard = document.getElementById("gpioCard");
+  
+  netCard.open = false; // Prevents netCard from unfolding on page load
+
+    const relayBtn = document.getElementById("relayBtn");
+    const pwrBtn = document.getElementById("pwrBtn");
+    const monBtn = document.getElementById("monBtn");
+    const spkBtn = document.getElementById("spkBtn");
+    const pwrSubText = document.getElementById("pwrSubText");
+    const actionStatus = document.getElementById("actionStatus");
+
+    const confirmModal = document.getElementById("confirmModal");
+    const confirmTitle = document.getElementById("confirmTitle");
+    const confirmMsg = document.getElementById("confirmMsg");
+    const confirmOk = document.getElementById("confirmOk");
+    const confirmCancel = document.getElementById("confirmCancel");
+
+    const ENTRY_COLORS = ["#4fc3f7", "#66bb6a", "#ffd54f", "#ba68c8", "#ff8a65"];
+    const DATE_COLORS = ["#38bdf8", "#f472b6", "#a3e635", "#fb923c", "#c084fc", "#2dd4bf", "#facc15"];
+
+    let netTimer = null, chargerHistTimer = null, histTimer = null, monHistTimer = null, spkHistTimer = null, gpioTimer = null;
+    let deviceOnline = false;
+    let relayOn = false;
+    let monOn = false;
+    let spkOn = false;
+    let isPulsing = false;
+    let lastUptimeSeen = "";
+    let lastUptimeChangeMs = Date.now();
+    let pendingModalAction = null;
+    let unsubscribeLrp = null;
+
+
+
+
+
+let waitingForWakeAck = false;
+
+window.wakeEspBoard = async function() {
+  if (!auth.currentUser) return;
+  waitingForWakeAck = true;
+  if (typeof actionStatus !== "undefined" && actionStatus) {
+    actionStatus.textContent = "Waking ESP8266...";
+  }
+
+  try {
+    await update(ref(db, "LRP/device"), { wake: true });
+    console.log("Wakeup signal sent to ESP8266");
+  } catch (err) {
+    waitingForWakeAck = false;
+    console.error("Wakeup failed:", err);
+  }
+};
+
+// Listen for ESP8266 resetting 'wake' back to false as confirmation
+onValue(ref(db, "LRP/device/wake"), (snap) => {
+  if (waitingForWakeAck && snap.val() === false) {
+    waitingForWakeAck = false;
+    if (typeof actionStatus !== "undefined" && actionStatus) {
+      actionStatus.textContent = "ESP Ready — Stream Synced";
+    }
+    console.log("ESP8266 confirmed wakeup & ready!");
+  }
+});
+
+
+
+// Automatically wake/sync ESP when you open or return to the dashboard tab
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    window.wakeEspBoard();
+  }
+});
+
+
+
+
+
+
+
+
+    document.getElementById("togglePassBtn").addEventListener("click", () => {
+      const eyeIcon = document.getElementById("eyeIcon");
+      const isHidden = loginPass.type === "password";
+      loginPass.type = isHidden ? "text" : "password";
+      eyeIcon.innerHTML = isHidden
+        ? "<path d=\"M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94\"></path><path d=\"M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19\"></path><line x1=\"1\" y1=\"1\" x2=\"23\" y2=\"23\"></line>"
+        : "<path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>";
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginErr.textContent = "";
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
+      try {
+        await setPersistence(auth, rememberChk.checked ? browserLocalPersistence : browserSessionPersistence);
+        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPass.value);
+      } catch (err) {
+        loginErr.textContent = "Login failed: " + (err.code || err.message);
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In to LRP";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (unsubscribeLrp) { unsubscribeLrp(); unsubscribeLrp = null; }
+      signOut(auth);
+    });
+
+    function scheduleNetFold() { clearTimeout(netTimer); netTimer = setTimeout(() => { netCard.open = false; }, 10000); }
+    function scheduleChargerHistFold() { clearTimeout(chargerHistTimer); chargerHistTimer = setTimeout(() => { chargerHistCard.open = false; }, 10000); }
+    function scheduleHistFold() { clearTimeout(histTimer); histTimer = setTimeout(() => { histCard.open = false; }, 10000); }
+    function scheduleMonHistFold() { clearTimeout(monHistTimer); monHistTimer = setTimeout(() => { monHistCard.open = false; }, 10000); }
+    function scheduleSpkHistFold() { clearTimeout(spkHistTimer); spkHistTimer = setTimeout(() => { spkHistCard.open = false; }, 10000); }
+    function scheduleGpioFold() { clearTimeout(gpioTimer); gpioTimer = setTimeout(() => { gpioCard.open = false; }, 10000); }
+
+    netCard.addEventListener("toggle", () => { if (netCard.open) scheduleNetFold(); else clearTimeout(netTimer); });
+    chargerHistCard.addEventListener("toggle", () => { if (chargerHistCard.open) scheduleChargerHistFold(); else clearTimeout(chargerHistTimer); });
+    histCard.addEventListener("toggle", () => { if (histCard.open) scheduleHistFold(); else clearTimeout(histTimer); });
+    monHistCard.addEventListener("toggle", () => { if (monHistCard.open) scheduleMonHistFold(); else clearTimeout(monHistTimer); });
+    spkHistCard.addEventListener("toggle", () => { if (spkHistCard.open) scheduleSpkHistFold(); else clearTimeout(spkHistTimer); });
+    gpioCard.addEventListener("toggle", () => { if (gpioCard.open) scheduleGpioFold(); else clearTimeout(gpioTimer); });
+
+    function renderStateHistory(ulId, list, emptyMsg) {
+      const ul = document.getElementById(ulId);
+      if (!Array.isArray(list) || list.length === 0) {
+        ul.innerHTML = "<li style=\"color:#888;padding:4px 0;\">" + emptyMsg + "</li>";
+        return;
+      }
+      const lastFive = list.slice(0, 5).reverse();
+      const dateColorMap = {};
+      let nextDateColorIdx = 0;
+
+      ul.innerHTML = lastFive.map((entry, idx) => {
+        const entryColor = ENTRY_COLORS[idx % ENTRY_COLORS.length];
+        const stamp = entry.time || "";
+        const stateLabel = entry.state === "ON" ? "ON" : "OFF";
+        const spaceIdx = stamp.indexOf(" ");
+        const datePart = spaceIdx > 0 ? stamp.substring(0, spaceIdx) : stamp;
+        const timePart = spaceIdx > 0 ? stamp.substring(spaceIdx + 1) : "";
+
+        if (!dateColorMap[datePart]) {
+          dateColorMap[datePart] = DATE_COLORS[nextDateColorIdx % DATE_COLORS.length];
+          nextDateColorIdx++;
+        }
+        return "<li class=\"hist-item\" style=\"color:" + entryColor + ";\">" +
+          "<span class=\"h-left\">" +
+            "<span class=\"h-idx\">#" + (idx + 1) + "</span>" +
+            "<span class=\"h-date\" style=\"color:" + dateColorMap[datePart] + ";\">" + datePart + "</span>" +
+            "<span>" + timePart + "</span>" +
+          "</span>" +
+          "<span class=\"h-badge " + (stateLabel === "ON" ? "on" : "off") + "\">" + stateLabel + "</span>" +
+          "</li>";
+      }).join("");
+    }
+
+    function renderPowerHistory(list) {
+      const ul = document.getElementById("historyList");
+      if (!Array.isArray(list) || list.length === 0) {
+        ul.innerHTML = "<li style=\"color:#888;padding:4px 0;\">No presses recorded yet</li>";
+        return;
+      }
+      const lastFive = list.slice(0, 5).reverse();
+      const dateColorMap = {};
+      let nextDateColorIdx = 0;
+
+      ul.innerHTML = lastFive.map((item, idx) => {
+        const entryColor = ENTRY_COLORS[idx % ENTRY_COLORS.length];
+        const spaceIdx = item.indexOf(" ");
+        const datePart = spaceIdx > 0 ? item.substring(0, spaceIdx) : item;
+        const timePart = spaceIdx > 0 ? item.substring(spaceIdx + 1) : "";
+
+        if (!dateColorMap[datePart]) {
+          dateColorMap[datePart] = DATE_COLORS[nextDateColorIdx % DATE_COLORS.length];
+          nextDateColorIdx++;
+        }
+        return "<li class=\"hist-item\" style=\"color:" + entryColor + ";\">" +
+          "<span class=\"h-left\">" +
+            "<span class=\"h-idx\">#" + (idx + 1) + "</span>" +
+            "<span class=\"h-date\" style=\"color:" + dateColorMap[datePart] + ";\">" + datePart + "</span>" +
+            "<span>" + timePart + "</span>" +
+          "</span>" +
+          "<span class=\"h-badge pulse\">500ms</span>" +
+          "</li>";
+      }).join("");
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function syncControlStates() {
+      const sub = document.getElementById("relayStateText");
+      const row = document.getElementById("relayRowVal");
+      const pwrRow = document.getElementById("pwrRowVal");
+      const monSub = document.getElementById("monStateText");
+      const monRow = document.getElementById("monRowVal");
+      const spkSub = document.getElementById("spkStateText");
+      const spkRow = document.getElementById("spkRowVal");
+
+      if (!relayOn) { monOn = false; spkOn = false; }
+
+      if (deviceOnline) {
+        connPill.classList.remove("offline");
+        connPill.classList.add("online");
+      } else {
+        connPill.classList.remove("online");
+        connPill.classList.add("offline");
+        topQuality.textContent = "Offline";
+        topDuration.textContent = "00:00:00";
+        document.getElementById("uptimeBadge").textContent = "Offline";
+      }
+
+      relayBtn.classList.remove("disconnected", "standby", "on");
+      if (!deviceOnline) {
+        relayBtn.disabled = true;
+        relayBtn.classList.add("disconnected");
+        sub.textContent = "Offline";
+        sub.className = "ctrl-sub off-txt";
+        row.textContent = "Offline";
+        row.className = "off-txt";
+      } else {
+        relayBtn.disabled = false;
+        if (relayOn) {
+          relayBtn.classList.add("on");
+          sub.textContent = "ON (Active)";
+          sub.className = "ctrl-sub blue-txt";
+          row.textContent = "ON";
+          row.className = "blue-txt";
+        } else {
+          relayBtn.classList.add("standby");
+          sub.textContent = "Standby";
+          sub.className = "ctrl-sub warn";
+          row.textContent = "Standby (OFF)";
+          row.className = "warn";
+        }
+      }
+
+      if (!deviceOnline) {
+        pwrBtn.disabled = true;
+        pwrBtn.classList.add("locked");
+        pwrSubText.textContent = "Offline";
+        pwrSubText.className = "ctrl-sub off-txt";
+        pwrRow.textContent = "Offline";
+        pwrRow.className = "off-txt";
+      } else if (!relayOn) {
+        pwrBtn.disabled = true;
+        pwrBtn.classList.add("locked");
+        pwrSubText.textContent = "Need 220V";
+        pwrSubText.className = "ctrl-sub warn";
+        pwrRow.textContent = "Locked (Need 220V)";
+        pwrRow.className = "warn";
+      } else if (!isPulsing) {
+        pwrBtn.disabled = false;
+        pwrBtn.classList.remove("locked");
+        pwrSubText.textContent = "500ms Pulse";
+        pwrSubText.className = "ctrl-sub ok";
+        pwrRow.textContent = "Ready (500ms Pulse)";
+        pwrRow.className = "ok";
+      }
+
+      monBtn.classList.remove("disconnected", "standby", "on");
+      if (!deviceOnline) {
+        monBtn.disabled = true;
+        monBtn.classList.add("disconnected");
+        monSub.textContent = "Offline";
+        monSub.className = "ctrl-sub off-txt";
+        monRow.textContent = "Offline";
+        monRow.className = "off-txt";
+      } else if (!relayOn) {
+        monBtn.disabled = true;
+        monBtn.classList.add("disconnected");
+        monSub.textContent = "Need 220V";
+        monSub.className = "ctrl-sub warn";
+        monRow.textContent = "OFF (Locked)";
+        monRow.className = "off-txt";
+      } else {
+        monBtn.disabled = false;
+        if (monOn) {
+          monBtn.classList.add("on");
+          monSub.textContent = "ON (Active)";
+          monSub.className = "ctrl-sub teal-txt";
+          monRow.textContent = "ON";
+          monRow.className = "teal-txt";
+        } else {
+          monBtn.classList.add("standby");
+          monSub.textContent = "Standby";
+          monSub.className = "ctrl-sub warn";
+          monRow.textContent = "Standby (OFF)";
+          monRow.className = "warn";
+        }
+      }
+
+      spkBtn.classList.remove("disconnected", "standby", "on");
+      if (!deviceOnline) {
+        spkBtn.disabled = true;
+        spkBtn.classList.add("disconnected");
+        spkSub.textContent = "Offline";
+        spkSub.className = "ctrl-sub off-txt";
+        spkRow.textContent = "Offline";
+        spkRow.className = "off-txt";
+      } else if (!relayOn) {
+        spkBtn.disabled = true;
+        spkBtn.classList.add("disconnected");
+        spkSub.textContent = "Need 220V";
+        spkSub.className = "ctrl-sub warn";
+        spkRow.textContent = "OFF (Locked)";
+        spkRow.className = "off-txt";
+      } else {
+        spkBtn.disabled = false;
+        if (spkOn) {
+          spkBtn.classList.add("on");
+          spkSub.textContent = "ON (Active)";
+          spkSub.className = "ctrl-sub purp-txt";
+          spkRow.textContent = "ON";
+          spkRow.className = "purp-txt";
+        } else {
+          spkBtn.classList.add("standby");
+          spkSub.textContent = "Standby";
+          spkSub.className = "ctrl-sub warn";
+          spkRow.textContent = "Standby (OFF)";
+          spkRow.className = "warn";
+        }
+      }
+    }
+
+    function startLrpListener() {
+      if (unsubscribeLrp) unsubscribeLrp();
+      unsubscribeLrp = onValue(lrpRef, (snap) => {
+        const d = snap.val();
+        if (!d) {
+          actionStatus.textContent = "Waiting for ESP8266-01 to write LRP...";
+          return;
+        }
+
+        const dev = d.device || {};
+        const rel = d.RELAY || {};
+        const st  = d.status || {};
+        const hist = d.history || {};
+
+        const upStr = d.uptime || "";
+        if (upStr && upStr !== lastUptimeSeen) {
+          lastUptimeSeen = upStr;
+          lastUptimeChangeMs = Date.now();
+          deviceOnline = true;
+        }
+
+        relayOn = Boolean(rel.relay1);
+        monOn   = relayOn ? Boolean(rel.relay3) : false;
+        spkOn   = relayOn ? Boolean(rel.relay2) : false;
+
+        topSsid.textContent = dev.ssid || "jahangir_net";
+        topDrops.textContent = "Drop: " + Number(dev.reconnects || 0);
+        if (deviceOnline) {
+          topQuality.textContent = dev.quality || (dev.signalStrength ? dev.signalStrength + " dBm" : "Online");
+          topDuration.textContent = dev.connDuration || "00:00:00";
+          document.getElementById("uptimeBadge").textContent = upStr || "Online";
+        }
+
+        document.getElementById("boardName").textContent = dev.model || "ESP8266-01";
+        document.getElementById("fwVersion").textContent = dev.firmwareVersion || "-";
+        document.getElementById("bootTimeVal").textContent = st.last_boot || "-";
+        document.getElementById("lastUpdateVal").textContent = d.lastUpdateHuman || "-";
+        document.getElementById("ipAddr").textContent = dev.ip || "-";
+        document.getElementById("macAddr").textContent = dev.mac || "-";
+
+        const dropEl = document.getElementById("lastDropVal");
+        const dropTxt = dev.lastDrop || "None";
+        dropEl.textContent = dropTxt;
+        dropEl.className = (dropTxt === "None") ? "val ok" : "val warn";
+
+        renderStateHistory("chargerHistoryList", hist.charger || new Array(), "No 220V actions recorded yet");
+        renderPowerHistory(hist.power || new Array());
+        renderStateHistory("monHistoryList", hist.monitor || new Array(), "No Monitor actions recorded yet");
+        renderStateHistory("spkHistoryList", hist.speakers || new Array(), "No PC Speaker actions recorded yet");
+
+        syncControlStates();
+        if (deviceOnline && !isPulsing) {
+          actionStatus.textContent = relayOn
+            ? "Cloud Synced — 220V ON (Laptop & Speakers ready)"
+            : "Cloud Synced — 220V in Standby";
+        }
+      });
+    }
+
+    setInterval(() => {
+      if (deviceOnline && (Date.now() - lastUptimeChangeMs > 20000)) {
+        deviceOnline = false;
+        syncControlStates();
+        actionStatus.textContent = "ESP8266-01 Offline (No heartbeat > 40s)";
+      }
+    }, 5000);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    relayBtn.addEventListener("click", () => {
+      if (!deviceOnline) return;
+      pendingModalAction = "relay";
+      confirmTitle.textContent = "Are you sure?";
+      if (relayOn) {
+        confirmMsg.textContent = "Cutting 220V will also turn OFF Monitor and PC Speakers. Are you sure?";
+        confirmOk.textContent = "Yes, Cut 220V";
+        confirmOk.classList.add("cut");
+      } else {
+        confirmMsg.textContent = "Do you want to turn ON 220V Charger power?";
+        confirmOk.textContent = "Yes, Turn ON";
+        confirmOk.classList.remove("cut");
+      }
+      confirmModal.classList.add("show");
+    });
+
+    // document.getElementById("restartBtn").addEventListener("click", () => {
+    //   if (!deviceOnline) return;
+    //   pendingModalAction = "restart";
+    //   confirmTitle.textContent = "Restart ESP8266?";
+    //   confirmMsg.textContent = "This will reboot the Laptop Remote Power controller.";
+    //   confirmOk.textContent = "Yes, Restart";
+    //   confirmOk.classList.add("cut");
+    //   confirmModal.classList.add("show");
+    // });
+
+    confirmCancel.addEventListener("click", () => {
+      confirmModal.classList.remove("show");
+      pendingModalAction = null;
+      actionStatus.textContent = "Action cancelled";
+    });
+
+    confirmModal.addEventListener("click", (e) => {
+      if (e.target === confirmModal) {
+        confirmModal.classList.remove("show");
+        pendingModalAction = null;
+      }
+    });
+
+    confirmOk.addEventListener("click", async () => {
+      confirmModal.classList.remove("show");
+      const act = pendingModalAction;
+      pendingModalAction = null;
+      if (!deviceOnline) return;
+
+      if (act === "relay") {
+        const nextVal = !relayOn;
+        actionStatus.textContent = nextVal ? "Sending 220V ON to LRP..." : "Sending 220V OFF to LRP...";
+        const updates = { "RELAY/relay1": nextVal };
+        if (!nextVal) {
+          updates["RELAY/relay2"] = false;
+          updates["RELAY/relay3"] = false;
+        }
+        await update(lrpRef, updates);
+        if (!chargerHistCard.open) chargerHistCard.open = true;
+      } else if (act === "restart") {
+        actionStatus.textContent = "Sending restart command to LRP...";
+        await update(lrpRef, { "device/rest": true });
+      }
+    });
+
+    pwrBtn.addEventListener("click", async () => {
+      if (!deviceOnline || !relayOn || isPulsing) return;
+      isPulsing = true;
+      pwrBtn.classList.add("pressing");
+      pwrBtn.disabled = true;
+      actionStatus.textContent = "Sending 500ms Power Pulse via Cloud...";
+
+      await update(lrpRef, { "RELAY/press": true });
+
+      setTimeout(() => {
+        isPulsing = false;
+        pwrBtn.classList.remove("pressing");
+        syncControlStates();
+        if (!histCard.open) histCard.open = true;
+      }, 2500);
+    });
+
+    monBtn.addEventListener("click", async () => {
+      if (!deviceOnline || !relayOn) return;
+      const nextMon = !monOn;
+      actionStatus.textContent = nextMon ? "Turning Monitor Power ON..." : "Turning Monitor Power OFF...";
+      await update(lrpRef, { "RELAY/relay3": nextMon });
+      if (!monHistCard.open) monHistCard.open = true;
+    });
+
+    spkBtn.addEventListener("click", async () => {
+      if (!deviceOnline || !relayOn) return;
+      const nextSpk = !spkOn;
+      actionStatus.textContent = nextSpk ? "Turning PC Speakers ON..." : "Turning PC Speakers OFF...";
+      await update(lrpRef, { "RELAY/relay2": nextSpk });
+      if (!spkHistCard.open) spkHistCard.open = true;
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginView.style.display = "none";
+        appView.style.display = "block";
+        userEmailLbl.textContent = user.email;
+        scheduleNetFold();
+        startLrpListener();
+      } else {
+        appView.style.display = "none";
+        loginView.style.display = "block";
+      }
+    });
+
+
+
+
+
+const wifiBox = document.getElementById("wifiBox");
+const ssidInput = document.getElementById("ssidInput");
+const passInput = document.getElementById("newWifiPass");
+
+document.getElementById("openWifiBtn").addEventListener("click", () => {
+  wifiBox.style.display = (wifiBox.style.display === "block") ? "none" : "block";
+});
+
+document.getElementById("cancelWifiBtn").addEventListener("click", () => {
+  wifiBox.style.display = "none";
+});
+
+// The password visibility toggle for the new Wi-Fi input is handled via inline onclick, 
+// but we also add the login password toggle listener (already present above).
+// The old listener for "togglePassBtn" that referenced a non-existent passInput was removed.
+// The inline onclick on the eye button now handles newWifiPass visibility.
+
+
+
+//wifi save button
+document.getElementById("saveWifiBtn")?.addEventListener("click", async () => {
+  const ssid = document.getElementById("ssidInput").value.trim();
+  const pass = document.getElementById("newWifiPass").value;
+  if (!ssid) {
+    alert("Please enter a Wi-Fi SSID");
+    return;
+  }
+  const btn = document.getElementById("saveWifiBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+
+  try {
+    await update(ref(db, "LRP/wifi_cfg"), { ssid, pass, apply: true });
+    document.getElementById("wifiBox").style.display = "none";
+    document.getElementById("ssidInput").value = "";
+    document.getElementById("newWifiPass").value = "";
+    alert("Wi-Fi credentials sent! ESP8266 will switch to '" + ssid + "' within 2 seconds.");
+  } catch (err) {
+    alert("Failed to send Wi-Fi config: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save & Connect";
+  }
+});
+
+
+
+
+
+window.scanLocalWifi = async function() {
+  const btn = document.getElementById('scanWifiBtn');
+  const sel = document.getElementById('wifiScanSelect');
+  btn.disabled = true;
+  btn.textContent = 'Scanning...';
+
+  try {
+    const scanRef = ref(db, 'LRP/wifi_scan');
+
+    // 1. Trigger scan request using update() (already imported in lrp2.html)
+    await update(scanRef, { request: true, list: [] });
+
+    // 2. Wait for ESP8266 to write request: false using onValue()
+    const foundList = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        unsubscribe();
+        reject(new Error('Scan timed out. Check if ESP8266 is online.'));
+      }, 10000);
+
+      const unsubscribe = onValue(scanRef, (snap) => {
+        const val = snap.val();
+        if (val && val.request === false) {
+          clearTimeout(timer);
+          unsubscribe();
+          resolve(Array.isArray(val.list) ? val.list : []);
+        }
+      });
+    });
+
+    if (!foundList.length) {
+      alert('No Wi-Fi networks found.');
+    } else {
+      sel.innerHTML = '<option value="">-- Select Scanned Network (' + foundList.length + ') --</option>';
+      foundList.forEach(net => {
+        if (net.ssid) {
+          const opt = document.createElement('option');
+          opt.value = net.ssid;
+          opt.textContent = `${net.ssid} (${net.quality}%)`;
+          sel.appendChild(opt);
+        }
+      });
+      sel.style.display = 'block';
+    }
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Scan Wi-Fi';
+  }
+};
+
+
+
+
+
+
+
+  </script>
+</body>
+</html>
