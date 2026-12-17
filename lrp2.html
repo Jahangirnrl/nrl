@@ -1,7 +1,3 @@
-<!-- LRP FOR 4 RELAY  -->
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,7 +46,7 @@
     }
     .container {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: #1e1e1e;
       border-radius: 16px;
       padding: 22px 18px 16px;
@@ -220,7 +216,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       width: 100%;
     }
 
@@ -233,7 +229,7 @@
       flex-wrap: nowrap;
       white-space: nowrap;
       max-width: 100%;
-      gap: 6px;
+      gap: 4px;
       padding: 5px 08px;
       border-radius: 999px;
       background: #252525;
@@ -267,23 +263,65 @@
       background: #f44336;
       box-shadow: 0 0 8px #f44336;
     }
-
-    /*top wifi status bar*/
     .sep { opacity: 0.45; flex-shrink: 0; }
-    #topSsid { display: inline-block; max-width: 50ch; overflow: hidden; text-overflow: ellipsis; }
-    #topQuality { display: inline-block; width: 17.0ch; text-align: center; }
-    #topDuration { display: inline-block; width: 13.0ch; text-align: center; }
-    @media (max-width: 399px) {
-      .conn-pill { font-size: 9.5px; gap: 4px; padding: 5px 8px; }
+
+    /* FIXED-WIDTH STATUS ITEMS (no cut for normal SSID) */
+    #topSsid {
+      display: inline-block;
+      width: 14.5ch;               /* fixed width, fits jahangir_net fully */
+      min-width: 14.5ch;
+      max-width: 14.5ch;
+      overflow: hidden;            /* only cuts extremely long SSIDs */
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: left;
+      flex-shrink: 0;
+      font-size: 10.5px;
+    }
+    #topDrops {
+      display: inline-block;
+      width: 11.5ch;               /* fits "Drop: 100" */
+      min-width: 11.5ch;
+      max-width: 11.5ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      flex-shrink: 0;
+      font-size: 10.5px;
+    }
+    #topQuality {
+      display: inline-block;
+      width: 15.5ch;               /* fits "Quality: Excellent" */
+      min-width: 15.5ch;
+      max-width: 15.5ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      flex-shrink: 0;
+      font-size: 10.5px;
+    }
+    #topDuration {
+      display: inline-block;
+      width: 8.5ch;                /* fits "00:00:00" */
+      min-width: 8.5ch;
+      max-width: 8.5ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+      flex-shrink: 0;
+      font-size: 10.5px;
     }
 
-    /* FOUR Circular Hardware Controls (added Monitor Power) */
+    /* Four Circular Hardware Controls (added Monitor Power) */
     .controls {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 5px;
-      margin: 7px 0;
+      gap: 6px;
+      margin: 8px 0;
       padding-top: 3px; /* 3px down shift for the four buttons */
     }
     .ctrl-box { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 0; }
